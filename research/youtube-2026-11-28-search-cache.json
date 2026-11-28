@@ -1977,6 +1977,299 @@
     }
    ],
    "outside_list": 0
+  },
+  "seohae": {
+   "model": "gemini-web-app",
+   "picks": [
+    {
+     "id": "rFHf8Ta9rkA",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    }
+   ],
+   "outside_list": 0
+  },
+  "wirye": {
+   "model": "gemini-web-app",
+   "picks": [
+    {
+     "id": "lk0rNHdU-F8",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "XM0DqyzHyL4",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "7wGDCGms5M0",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "UkB55CIJA9E",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "mEy2UjIt2_Y",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    }
+   ],
+   "outside_list": 0
+  },
+  "daejang-hongdae": {
+   "model": "gemini-web-app",
+   "picks": [
+    {
+     "id": "n1_HuyK5I-s",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "f1I7H7_Tzcw",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "i6qxO_mCJf4",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "DIh-TwdR06g",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "YfMUeAfm3Ms",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    }
+   ],
+   "outside_list": 0
+  },
+  "dongtan-indeogwon": {
+   "model": "gemini-web-app",
+   "picks": [
+    {
+     "id": "q7FZ332XhKQ",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "yCaq1LVRhrE",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "XzX3wnMVIQc",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "bIL7dnu78H8",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "tMns4KTNnn4",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    }
+   ],
+   "outside_list": 0
+  },
+  "wolgot-pangyo": {
+   "model": "gemini-web-app",
+   "picks": [
+    {
+     "id": "uvRVSocWWbI",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "0827CE99Vx8",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "VpI8aa_XCtA",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "XM8fOHT0yX0",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "Vf_1eN83DrA",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    }
+   ],
+   "outside_list": 0
+  },
+  "line7-ext": {
+   "model": "gemini-web-app",
+   "picks": [
+    {
+     "id": "gerMU-mzQrU",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "Y6PWPFfCf5M",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "IJDDeJBaEJ4",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "UXluplqM4zc",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "cY4d7-WPYXw",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    }
+   ],
+   "outside_list": 0
+  },
+  "line9-ext": {
+   "model": "gemini-web-app",
+   "picks": [
+    {
+     "id": "I7rfXIcZ728",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "hH6Zu_P-6eU",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "o4rNpsIwgDM",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "Rs78ZyWGhug",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "wCdYvdOPQr4",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    }
+   ],
+   "outside_list": 0
+  },
+  "sinbundang-ext": {
+   "model": "gemini-web-app",
+   "picks": [
+    {
+     "id": "SjVjYnx_rZM",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "n8JEgCWRMoQ",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "e0lZtpoYhqM",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "F6w4_X3L3Z8",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "lHxEn9MUuTY",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    }
+   ],
+   "outside_list": 0
+  },
+  "suseo-gwangju": {
+   "model": "gemini-web-app",
+   "picks": [
+    {
+     "id": "wKf8120Ew3o",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "gDqV_kzyT9k",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "lqvnckySCkE",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "Y2jsicUTEic",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    }
+   ],
+   "outside_list": 0
+  },
+  "gyeonggang-ext": {
+   "model": "gemini-web-app",
+   "picks": [],
+   "outside_list": 0
+  },
+  "incheon-ktx": {
+   "model": "gemini-web-app",
+   "picks": [
+    {
+     "id": "Vc1Q7pP9H6Q",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "PcztPLshdvQ",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "jWrTMXAadNY",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "Fc1cOXRjkb4",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "WjSxMGj8OzQ",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    }
+   ],
+   "outside_list": 0
+  },
+  "suwon-ktx": {
+   "model": "gemini-web-app",
+   "picks": [
+    {
+     "id": "z2nDGjwvItU",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "2oUaX0MNb7A",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "hd1gY5chfBU",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "5SCIbx7PTJc",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "FDpGRlteB5U",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    }
+   ],
+   "outside_list": 0
+  },
+  "gyeongbu-hsr-quad": {
+   "model": "gemini-web-app",
+   "picks": [
+    {
+     "id": "lPzG7TBXMmM",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "x3hqGjPJsGU",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "sT2Kp9fhHKk",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    },
+    {
+     "id": "sTYEFixe10s",
+     "why": "Gemini 웹 앱이 검색 결과 목록에서 고름"
+    }
+   ],
+   "outside_list": 0
   }
  }
 }

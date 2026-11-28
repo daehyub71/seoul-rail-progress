@@ -188,6 +188,25 @@ def test_build_lines_videos_merged_by_line_id() -> None:
     assert result.doc["lines"][1]["videos"] == [video]
 
 
+def test_build_lines_videos_with_progress_figure_in_title_are_dropped() -> None:
+    keep = {
+        "title": "가상선 현장",
+        "channel": "c",
+        "url": "https://youtu.be/x",
+        "published": "2026-11-01",
+    }
+    drop = {
+        "title": "가상선 공정률 75% 돌파",
+        "channel": "c",
+        "url": "https://youtu.be/y",
+        "published": "2026-11-02",
+    }
+    result = build(
+        _inputs([_row(0, "가상선", "가", "나")], videos={"line-a": [keep, drop]}), _config()
+    )
+    assert result.doc["lines"][0]["videos"] == [keep]
+
+
 def test_build_lines_videos_unknown_line_id_raises() -> None:
     with pytest.raises(ValueError, match="line-z"):
         build(_inputs([_row(0, "가상선", "가", "나")], videos={"line-z": []}), _config())

@@ -104,9 +104,7 @@ class _Stub:
         return sum(1 for url, _, _ in self.calls if urllib.parse.urlsplit(url).netloc == host)
 
 
-def _client(
-    stub: _Stub, budget: int = SEARCH_BUDGET, sleeps: list[float] | None = None
-) -> Client:
+def _client(stub: _Stub, budget: int = SEARCH_BUDGET, sleeps: list[float] | None = None) -> Client:
     waits = sleeps if sleeps is not None else []
     return Client(
         youtube_key=YT_KEY,
@@ -321,9 +319,7 @@ def test_youtube_gemini_retry_schedule_and_fallback_model() -> None:
 
 
 def test_youtube_client_select_waits_20_40_80_on_503_and_429() -> None:
-    stub = _Stub(
-        gemini=[(503, b"{}"), (429, b"{}"), (503, b"{}"), (200, _gemini_body(["aaa"]))]
-    )
+    stub = _Stub(gemini=[(503, b"{}"), (429, b"{}"), (503, b"{}"), (200, _gemini_body(["aaa"]))])
     sleeps: list[float] = []
     client = _client(stub, sleeps=sleeps)
     kept, _, model = client.select("신안산선", _cands("aaa"))

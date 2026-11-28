@@ -64,6 +64,19 @@ _AS_OF_DAY_RE: Final[re.Pattern[str]] = re.compile(r"\d{4}-\d{2}-\d{2}")
 # 공정률 숫자는 싣지 않는다 (프로젝트 CLAUDE.md 데이터 원칙)
 _PROGRESS_RE: Final[re.Pattern[str]] = re.compile(r"공정률|\d\s*[%％]")
 
+
+def has_progress_figure(text: str) -> bool:
+    """글에 공정률 문구나 "숫자%" 가 들어 있는지 본다.
+
+    Args:
+        text: 살펴볼 글.
+
+    Returns:
+        들어 있으면 True.
+    """
+    return _PROGRESS_RE.search(text) is not None
+
+
 _TOP_KEYS: Final[frozenset[str]] = frozenset({"as_of", "note", "lines"})
 _LINE_KEYS: Final[frozenset[str]] = frozenset({"id", "name", "videos", "sections"})
 _SECTION_KEYS: Final[frozenset[str]] = frozenset(

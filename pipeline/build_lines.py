@@ -709,7 +709,12 @@ def build(inputs: BuildInputs, config: BuildConfig = DEFAULT_CONFIG) -> BuildRes
             {
                 "id": line_id,
                 "name": row["line"],
-                "videos": [dict(v) for v in inputs.videos.get(line_id, [])],
+                # 제목에 공정률 숫자가 든 영상은 싣지 않는다 (데이터 원칙: 공정률 숫자 금지)
+                "videos": [
+                    dict(v)
+                    for v in inputs.videos.get(line_id, [])
+                    if not lines_schema.has_progress_figure(str(v.get("title", "")))
+                ],
                 "sections": [],
             },
         )
@@ -776,9 +781,7 @@ def build(inputs: BuildInputs, config: BuildConfig = DEFAULT_CONFIG) -> BuildRes
     sections = feature_collection([feature for _, feature in features])
 
     used = {
-        key[0]
-        for key, members in group_rows.items()
-        if any(kind_of(n) != "none" for n in members)
+        key[0] for key, members in group_rows.items() if any(kind_of(n) != "none" for n in members)
     }
     all_names = sorted({f["properties"]["name"] for f in inputs.osm.get("features", [])})
     unused = [name for name in all_names if name not in used]
@@ -787,9 +790,7 @@ def build(inputs: BuildInputs, config: BuildConfig = DEFAULT_CONFIG) -> BuildRes
     return BuildResult(doc, sections, _unverified_md(rows, ids, inputs.as_of), report)
 
 
-def _stations_from_json(
-    data: object, groups: Sequence[str] = ("existing", "new")
-) -> list[Station]:
+def _stations_from_json(data: object, groups: Sequence[str] = ("existing", "new")) -> list[Station]:
     """stations.json({"existing": [...], "new": [...]})에서 고른 묶음을 Station 목록으로 읽는다."""
     if not isinstance(data, dict):
         raise ValueError("stations.json 의 최상위가 객체가 아니다")
