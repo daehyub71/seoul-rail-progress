@@ -1,0 +1,59 @@
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+
+import { TEST_DATA } from "@/lib/testdata";
+
+import RailApp from "./RailApp";
+
+// 지도는 jsdom 에서 그리지 않는다 — 껍데기가 상태를 내려주는지만 본다.
+vi.mock("next/dynamic", () => ({
+  default: () =>
+    function MapStub(props: { state: { selectedLineId: string | null; selectedSectionId: string | null } }) {
+      return <div data-testid="map">{`${props.state.selectedLineId}/${props.state.selectedSectionId}`}</div>;
+    },
+}));
+
+describe("RailApp", () => {
+  it("제목 · OSM 출처 · 데이터 기준일을 보여 준다 (F9)", () => {
+    render(<RailApp data={TEST_DATA} />);
+    expect(screen.getByRole("heading", { level: 1, name: "수도권 철도 공사 현황" })).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: "OpenStreetMap" })[0]).toHaveAttribute(
+      "href",
+      "https://www.openstreetmap.org/copyright",
+    );
+    expect(screen.getAllByText(/데이터 기준일 2026년 11월 28일/).length).toBeGreaterThan(0);
+  });
+
+  it("기본 노선(신안산선)이 데이터에 없으면 공사 중 첫 노선을 골라 둔다", () => {
+    render(<RailApp data={TEST_DATA} />);
+    expect(screen.getByTestId("map")).toHaveTextContent("garam/null");
+    expect(screen.getByText("· 가람선")).toBeInTheDocument();
+  });
+
+  it("개통 일정 표에 데이터 기준일(meta.as_of)을 넘긴다", () => {
+    render(<RailApp data={{ ...TEST_DATA, meta: { ...TEST_DATA.meta, as_of: "2026-12-05" } }} />);
+    expect(screen.getByTestId("timeline-asof")).toHaveTextContent("데이터 기준일 2026년 12월 5일");
+  });
+
+  it("노선을 고르면 같은 상태가 지도와 제목에 내려간다", async () => {
+    render(<RailApp data={TEST_DATA} />);
+    const picker = screen.getByRole("navigation", { name: "신규 노선 고르기" });
+    await userEvent.click(within(picker).getByRole("button", { name: "나루선" }));
+    expect(screen.getByTestId("map")).toHaveTextContent("naru/naru-1");
+    expect(screen.getByText("· 나루선")).toBeInTheDocument();
+    expect(screen.getByRole("complementary", { name: "구간 상세" })).toHaveTextContent("나루선");
+  });
+
+  it("일정 표에서 구간을 고르면 구간 상세가 열리고, 닫으면 노선은 남는다", async () => {
+    render(<RailApp data={TEST_DATA} />);
+    expect(screen.queryByRole("complementary", { name: "구간 상세" })).not.toBeInTheDocument();
+    const timeline = screen.getByRole("region", { name: "개통 일정" });
+    await userEvent.click(within(timeline).getByRole("button", { name: /garam-2 시점/ }));
+    expect(screen.getByTestId("map")).toHaveTextContent("garam/garam-2");
+    const detail = screen.getByRole("complementary", { name: "구간 상세" });
+    expect(detail).toHaveTextContent("확정 계획 · 기본계획 고시 · 개통 목표 2031");
+    await userEvent.click(within(detail).getByRole("button", { name: "닫기" }));
+    expect(screen.getByTestId("map")).toHaveTextContent("garam/null");
+  });
+});

@@ -1,0 +1,17 @@
+SAVE TO: docs/images/spec-stages.png
+
+CONTENT: a horizontal process diagram of seven stages grouped into three tiers.
+One row of seven rounded boxes joined left to right by arrows, each box numbered and labeled exactly:
+  "1 Listed in plan"
+  "2 Feasibility study"
+  "3 Master plan notice"
+  "4 Design"
+  "5 Construction"
+  "6 Test run"
+  "7 Open"
+Below the row, three wide brackets grouping the boxes:
+  bracket under boxes 1 and 2 labeled "Tier 3 Concept" with a light dotted line sample next to the label
+  bracket under boxes 3 and 4 labeled "Tier 2 Approved plan" with a dashed line sample
+  bracket under boxes 5 and 6 labeled "Tier 1 Under construction" with a thick solid line sample
+Box 7 has no bracket; instead a small muted grey label under it: "moves to existing lines".
+Boxes 1-2 use muted fill, boxes 3-4 use the primary fill, boxes 5-6 use a stronger blue fill #BFD0F2, box 7 is outlined only.

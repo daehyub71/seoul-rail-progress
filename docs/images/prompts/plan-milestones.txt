@@ -1,0 +1,13 @@
+SAVE TO: docs/images/plan-milestones.png
+
+CONTENT: a milestone roadmap, one horizontal row of seven rounded boxes joined left to right by arrows, in this exact order:
+  "M0" second line "Data survey"
+  "M1" second line "Geometry pipeline"
+  "M2" second line "lines.json"
+  "M3" second line "Design mockups"
+  "M4" second line "Map screen"
+  "M5" second line "Diagram screen"
+  "M6" second line "Security check · Deploy"
+All arrows point left to right. Under each arrow between boxes, a tiny muted grey diamond labeled "user check".
+Above boxes M0 to M2, a bracket labeled "Data". Above M3 to M5, a bracket labeled "Screens". Above M6, a bracket labeled "Release".
+Box "M3" has an accent red border #B91C1C with a small note under it: "agree before building screens".

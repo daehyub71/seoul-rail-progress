@@ -1,0 +1,31 @@
+[project]
+name = "seoul-rail-progress-pipeline"
+version = "0.1.0"
+description = "수도권 철도 공사 현황 지도 — 선형 파이프라인"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+# docs/mockups 는 시안용 임시 스크립트라 검사하지 않는다
+extend-exclude = ["venv", "docs", "node_modules", "data", "research"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ANN", "SIM", "RUF"]
+# 한국어 주석·docstring 의 전각·유사 문자 경고는 끈다
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["pipeline"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["pipeline", "tests"]
+exclude = ["^venv/", "^docs/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"

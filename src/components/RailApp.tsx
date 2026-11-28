@@ -1,0 +1,103 @@
+"use client";
+
+/**
+ * RailApp — 화면 껍데기. 표시 상태(useReducer 하나)를 들고 다섯 컴포넌트에 내려준다.
+ * 배치는 DESIGN §2 IA 와 합의된 시안을 따른다. 공유 파일이다 — 레인 혼자 고치지 않는다.
+ */
+import dynamic from "next/dynamic";
+import { useMemo, useReducer } from "react";
+
+import LayerPanel from "@/components/LayerPanel";
+import LinePicker from "@/components/LinePicker";
+import OpeningTimeline from "@/components/OpeningTimeline";
+import SectionDetail from "@/components/SectionDetail";
+import { existingLineColor } from "@/lib/colors";
+import { createLayerState, layersReducer } from "@/lib/layers";
+import { defaultLineId, flattenSections, formatAsOf, yearRange } from "@/lib/lines";
+import type { AppData } from "@/lib/types";
+
+import type { ExistingLineInfo } from "./props";
+
+// Leaflet 은 window 가 있어야 하므로 서버에서 그리지 않는다.
+const RailMap = dynamic(() => import("@/components/RailMap"), {
+  ssr: false,
+  loading: () => <p className="stage-loading">지도 데이터를 불러오는 중…</p>,
+});
+
+/** 처음에 골라 둘 노선 — 시안과 같다. 데이터에 없으면 공사 중 첫 노선을 고른다. */
+const DEFAULT_LINE_ID = "sinansan";
+
+export interface RailAppProps {
+  data: AppData;
+}
+
+export default function RailApp({ data }: RailAppProps) {
+  const lines = data.lines.lines;
+  const [state, dispatch] = useReducer(layersReducer, lines, (all) =>
+    createLayerState({ selectedLineId: defaultLineId(all, DEFAULT_LINE_ID) }),
+  );
+
+  const sections = useMemo(() => flattenSections(lines), [lines]);
+  const range = useMemo(() => yearRange(sections), [sections]);
+  const existingLines = useMemo<ExistingLineInfo[]>(
+    () =>
+      data.existing.features
+        .filter((feature) => feature.properties.kind === "line")
+        .map((feature) => ({ name: feature.properties.name, color: existingLineColor(feature.properties.name) })),
+    [data.existing],
+  );
+  const selectedLine = lines.find((line) => line.id === state.selectedLineId) ?? null;
+
+  const attribution = (
+    <>
+      노선: © <a href={data.meta.osm.copyright_url}>OpenStreetMap</a> 기여자 · 데이터 기준일{" "}
+      {formatAsOf(data.meta.as_of)}
+    </>
+  );
+
+  return (
+    <main>
+      <div className="stage">
+        <RailMap
+          sections={sections}
+          sectionFeatures={data.sectionFeatures}
+          existing={data.existing}
+          stations={data.stations}
+          state={state}
+          dispatch={dispatch}
+        />
+        <header className="over slot-title">
+          <h1>수도권 철도 공사 현황</h1>
+          {selectedLine !== null && <span className="now">· {selectedLine.name}</span>}
+        </header>
+        <p className="over slot-attr m-0">{attribution}</p>
+        <div className="over slot-panel">
+          <LayerPanel
+            existingLines={existingLines}
+            yearRange={range}
+            sections={sections}
+            state={state}
+            dispatch={dispatch}
+          />
+        </div>
+        <div className="over slot-detail">
+          <SectionDetail line={selectedLine} sectionId={state.selectedSectionId} state={state} dispatch={dispatch} />
+        </div>
+        <div className="over slot-picker">
+          <LinePicker lines={lines} sections={sections} state={state} dispatch={dispatch} />
+        </div>
+      </div>
+      <div className="below">
+        {/* 좁은 화면에서는 지도 위 출처 표기가 숨으므로 여기서 대신 보인다 */}
+        <p className="below-attr">{attribution}</p>
+        <OpeningTimeline
+          sections={sections}
+          asOf={data.meta.as_of}
+          osmCopyrightUrl={data.meta.osm.copyright_url}
+          state={state}
+          dispatch={dispatch}
+        />
+      </div>
+    </main>
+  );
+}

@@ -1,0 +1,17 @@
+{
+  "note": "손으로 만든 가상 픽스처. 좌표는 동해 위(위도 37, 경도 131)이고 이름은 실제 지명이 아니다.",
+  "elements": [
+    {"type": "way", "id": 101, "tags": {"railway": "construction", "name": "가상선", "opening_date": "2028"},
+     "geometry": [{"lat": 37.0, "lon": 131.0}, {"lat": 37.0, "lon": 131.005}, {"lat": 37.0, "lon": 131.01}]},
+    {"type": "way", "id": 102, "tags": {"railway": "construction", "name": "가상선", "opening_date": "2028"},
+     "geometry": [{"lat": 37.0, "lon": 131.02}, {"lat": 37.0, "lon": 131.01}]},
+    {"type": "way", "id": 103, "tags": {"railway": "construction", "name": "가상선", "opening_date": "2030"},
+     "geometry": [{"lat": 37.0, "lon": 131.020005}, {"lat": 37.001, "lon": 131.025}, {"lat": 37.0, "lon": 131.03}]},
+    {"type": "way", "id": 104, "tags": {"railway": "proposed", "name": "가상선"},
+     "geometry": [{"lat": 37.0, "lon": 131.04}, {"lat": 37.0, "lon": 131.05}]},
+    {"type": "way", "id": 105, "tags": {"railway": "proposed", "name": "가상지선"},
+     "geometry": [{"lat": 37.0, "lon": 131.01}, {"lat": 37.005, "lon": 131.01}, {"lat": 37.01, "lon": 131.01}]},
+    {"type": "way", "id": 106, "tags": {"railway": "subway", "name": "기존1호선"},
+     "geometry": [{"lat": 36.99, "lon": 131.02}, {"lat": 37.0, "lon": 131.02}, {"lat": 37.01, "lon": 131.02}]}
+  ]
+}

@@ -1,0 +1,16 @@
+You are doing web research. Use web search for every claim; do not answer from memory. Today is 2026-11-28.
+
+GOAL: Build a candidate list of NEW rail projects in the Seoul metropolitan area (Seoul, Gyeonggi, Incheon) that are not yet fully open, split into OPENING SECTIONS (구간 = a stretch that official sources give its own opening target or its own stage; NOT construction lots/공구). Include: GTX-A remaining sections, GTX-B, GTX-C, 신안산선, 동북선, 위례선, 위례신사선, 대장홍대선, 동탄인덕원선(인덕원~동탄), 월곶판교선, 7호선 연장(도봉산옥정선, 옥정포천선, 청라연장), 9호선 4단계 연장, 신분당선 연장(광교~호매실, 용산~신사), 송파하남선(3호선 연장), 강동하남남양주선(9호선 연장), 서해선 관련 미개통 구간, 수도권 전철 1호선 연장, 8호선 연장 계획, 고양은평선, 서부선, 면목선, 난곡선, 목동선, 강북횡단선, 인천 2호선 고양 연장, 인천 순환3호선, 동탄 트램, 수원/성남 트램 등, plus any other project you find in 국가철도공단, 국토교통부, 대도시권광역교통위원회, 서울시, 경기도, 인천시 sources.
+
+For EACH section give one table row with:
+- 노선 (line), 구간 (from ~ to), 종류 (GTX / 광역철도 / 도시철도 / 경전철 / 트램 / 일반철도)
+- 단계 (pick exactly one): 1 계획 반영 / 2 예타 / 3 기본계획 고시(or 실시협약 for 민자) / 4 설계 / 5 착공·공사 / 6 시운전 / 7 개통
+- 단계 근거: the event and its date that puts it at that stage (e.g. "2024-01-25 착공식")
+- 개통 목표: the officially stated target (year or year-month), or "미정" if no official source states one. Do NOT estimate. If sources conflict or a target was officially postponed, give the latest official one and note the older one.
+- 출처 URL: the official page you actually opened (government / agency / operator press release or project page preferred; news article only if no official page) 
+- 출처 기준일: date of that source
+- 확인 상태: "opened and confirmed" or "search result only, not opened"
+
+RULES: One row per section. If a line has sections at different stages or with different opening targets, split them — that difference is the main point of this research. If you cannot find an official source for a section, still list it with 개통 목표 "미정" and say what is missing. Never invent a URL.
+
+OUTPUT: Write the report in Korean as Markdown to research/web-2026-11-28-lines-sections.md (create it; do not touch any other file). Start with a 5-line summary (how many lines, how many sections, how many with an official opening target, how many confirmed by opening the source), then the table grouped by line, then a "확인하지 못한 것" section. Reply with the saved path only.

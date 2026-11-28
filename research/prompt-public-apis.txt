@@ -1,0 +1,18 @@
+You are doing web research. Use web search for every claim; do not answer from memory. Today is 2026-11-28.
+
+GOAL: Find Korean public open APIs or open datasets that could supply base data for a website showing rail/subway lines in the Seoul metropolitan area (Seoul, Gyeonggi, Incheon): existing operating lines AND new lines that are under construction, approved, or planned, per section, with stage and target opening date.
+
+Check at least these and anything else you find:
+- data.go.kr (공공데이터포털): 국가철도공단, 국토교통부, 대도시권광역교통위원회, 서울교통공사, 코레일 datasets (철도 건설사업 현황, 사업별 공정/개통 예정, 노선/역 정보)
+- 서울 열린데이터광장 (data.seoul.go.kr): 지하철 노선·역 좌표, 도시철도 건설 현황
+- 경기데이터드림 (data.gg.go.kr), 인천 데이터포털
+- 철도산업정보센터 KRIC (data.kric.go.kr) open API
+- 브이월드 VWorld / 국가공간정보포털 / 국토지리정보원: 철도 중심선(선형) layers, including planned/under-construction lines if any
+- 국가철도공단 사업현황 pages, 레일포털
+- OpenStreetMap as fallback for geometry
+
+For each source report: name, URL (the actual dataset/API page you opened), what it provides, format (REST API / file download / WMS-WFS), whether it covers (a) existing line geometry, (b) existing stations with coordinates, (c) new-line project list, (d) per-section stage or progress, (e) target opening date, update frequency if stated, API key / license terms, and any limits you noticed.
+
+Be explicit about what you could NOT find. If no API provides construction stage or opening targets per section, say so plainly. Mark each row "opened and confirmed" or "search result only, not opened".
+
+OUTPUT: Write the report in Korean as Markdown to the file research/web-2026-11-28-public-apis.md (create it; do not touch any other file). Start with a 5-line summary, then a table, then per-source notes with URLs, then a "못 찾은 것" section. Reply with the saved path only.

@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+/*
+ * 디자인 토큰 — DESIGN §3 · 합의된 시안(docs/mockups/concept-ui-preview.html)의 :root.
+ * 어두운 한 가지 테마로 고정한다. 같은 색이 src/lib/colors.ts 에도 있다(지도용).
+ * 공유 파일이다 — 레인은 고치지 않고, 필요한 스타일은 자기 컴포넌트의 CSS 모듈이나 Tailwind 클래스로 쓴다.
+ */
+:root {
+  color-scheme: dark;
+  --bg: #0a0c10;
+  --map: #0e1116;
+  --card: rgba(9, 11, 15, 0.9);
+  --raised: #14161c;
+  --hover: #1a1d25;
+  --ink: #f4f1e8;
+  --muted: #969dab;
+  --rule: #2a303b;
+  --amber: #f5a524;
+  --amber-pale: #ffdfa0;
+  --on-amber: #17130a;
+  --river: #152238;
+  --warn: #ff8a65;
+  --sans: var(--font-plex-sans-kr), "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  /* 화면 가장자리 여백 — 노치가 있으면 그만큼 더 */
+  --edge-left: max(16px, env(safe-area-inset-left, 0px));
+  --edge-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Tailwind 클래스로 토큰을 쓴다: bg-card · text-muted · border-rule · text-amber · font-mono 등 */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-map: var(--map);
+  --color-card: var(--card);
+  --color-raised: var(--raised);
+  --color-hover: var(--hover);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-amber: var(--amber);
+  --color-amber-pale: var(--amber-pale);
+  --color-on-amber: var(--on-amber);
+  --color-river: var(--river);
+  --color-warn: var(--warn);
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+:focus-visible { outline: 2px solid var(--amber-pale); outline-offset: 2px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── 화면 껍데기 (RailApp) — DESIGN §2 IA ───────────────────────────── */
+
+/* 지도가 화면을 채우고, 제목·출처·표시 설정·구간 상세·노선 고르기가 그 위에 뜬다 */
+.stage {
+  position: relative;
+  height: clamp(560px, 84vh, 920px);
+  background: var(--map);
+  overflow: hidden;
+}
+/* z-index 0 으로 쌓임 맥락을 만든다 — Leaflet 안쪽 층(이름표 650 · 버튼 1000)이 위에 뜨는 칸(.over)을 덮지 않게 */
+.stage-map { position: absolute; inset: 0; z-index: 0; background: var(--map); }
+.stage-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.over { position: absolute; z-index: 500; }
+
+.slot-title {
+  top: 12px;
+  left: var(--edge-left);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  max-width: calc(100% - 32px);
+  /* 바탕을 불투명하게 — 지도의 연도 표식이 제목 밑으로 비치지 않게 한다 */
+  background: var(--bg);
+  border-radius: 6px;
+  padding: 4px 10px;
+  pointer-events: none;
+}
+.slot-title h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.slot-title h1::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+.slot-title .now { color: var(--muted); font-size: 14px; }
+.slot-attr {
+  top: 12px;
+  right: var(--edge-right);
+  /* 불투명 바탕 — 지도 연도 표식이 출처 표기 밑으로 비치지 않게 한다 */
+  background: var(--bg);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  color: var(--muted);
+  max-width: min(520px, 46%);
+}
+
+/* 표시 설정 — 왼쪽. 크기는 LayerPanel 이 정한다(시안: 폭 236px) */
+.slot-panel {
+  top: 52px;
+  left: var(--edge-left);
+  max-width: calc(100% - 32px);
+  max-height: calc(100% - 130px);
+  overflow-y: auto;
+}
+
+/* 구간 상세 — 오른쪽 패널. 고른 구간이 없으면 SectionDetail 이 아무것도 그리지 않는다 */
+.slot-detail {
+  top: 52px;
+  right: var(--edge-right);
+  width: min(340px, calc(100% - 32px));
+  /* 아래는 확대·축소 버튼 윗변(아래에서 약 154px, --picker-h 기준)보다 위에서 끝난다 */
+  max-height: calc(100% - 52px - 166px);
+  overflow-y: auto;
+}
+/* 패널 밑의 지도 연도 표식이 비치지 않게 불투명한 바탕을 쓴다 */
+.slot-detail > aside { background: var(--bg); }
+
+/* 노선 고르기 — 지도 아래쪽 버튼 줄(가로 스크롤). 높이 약 68px */
+.slot-picker {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 26px var(--edge-right) calc(12px + env(safe-area-inset-bottom, 0px)) var(--edge-left);
+  background: linear-gradient(to top, var(--bg) 35%, transparent);
+}
+
+/* 확대·축소 버튼은 노선 버튼 줄 위로 올린다 — 줄에 가리지 않고, 구간 상세 패널 밑에 붙는다 */
+.stage .leaflet-bottom.leaflet-right { bottom: 82px; }
+
+/* 지도 아래 — 개통 일정 표 */
+.below {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-block: 24px 48px;
+  padding-left: var(--edge-left);
+  padding-right: var(--edge-right);
+  display: grid;
+  gap: 14px;
+}
+
+@media (max-width: 720px) {
+  /* 좁은 화면: 출처 표기는 지도 아래로 내리고, 구간 상세는 아래에서 올라오는 판 (N3) */
+  .slot-attr { display: none; }
+  .slot-detail {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-height: 55%;
+    z-index: 600;
+  }
+  /* 판이 열리면 지도 칸이 좁아 설명 상자가 잘린다 — 같은 내용이 판에 있으므로 상자는 숨긴다 */
+  .stage:has(.slot-detail aside) .leaflet-tooltip.callout { display: none; }
+  /* 판이 열려 있으면 확대·축소 버튼을 판 위로 올린다 — 판이 버튼을 덮지 않게 */
+  .stage:has(.slot-detail aside) .leaflet-bottom.leaflet-right { bottom: calc(55% + 8px); }
+}
+/* 지도 아래 출처 표기 — 지도 위 표기(.slot-attr)가 숨는 좁은 화면에서만 보인다 */
+.below-attr { display: none; color: var(--muted); font-size: 12px; margin: 0; }
+@media (max-width: 720px) {
+  .below-attr { display: block; }
+}
+
+/* ── Leaflet 위에 얹는 모양 (RailMap 이 className 으로 쓴다) ─────────── */
+
+.leaflet-container { background: var(--map); font-family: var(--sans); }
+
+/* 역 이름표 — 주황 바탕 알약 */
+.leaflet-tooltip.pill {
+  background: var(--amber);
+  color: var(--on-amber);
+  border: 0;
+  border-radius: 5px;
+  padding: 1px 7px;
+  font-weight: 600;
+  font-size: 12.5px;
+  box-shadow: none;
+}
+.leaflet-tooltip.pill.new { background: var(--amber-pale); }
+
+/* 가까운 기존 역 · 점 구간 표식 (Leaflet divIcon) — 흰 점, 고리는 여러 노선과 만남, 점 구간은 등급 모양 고리 */
+.stn-hit { background: transparent; border: 0; }
+.stn-dot {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--map);
+  box-sizing: border-box;
+}
+.stn-dot[data-ring="true"] { left: 0; top: 0; width: 14px; height: 14px; border: 3px solid var(--amber); }
+.stn-dot.stn-point { left: 0; top: 0; width: 16px; height: 16px; border-width: 3px; border-color: var(--amber); border-style: solid; }
+.stn-dot.stn-point[data-tier="2"] { border-style: dashed; border-color: var(--amber-pale); }
+.stn-dot.stn-point[data-tier="3"] { border-style: dotted; border-color: var(--amber-pale); }
+.stn-hit:focus-visible { outline: none; }
+.stn-hit:focus-visible .stn-dot { outline: 2px solid var(--amber-pale); outline-offset: 2px; }
+
+/* 구간 설명 상자 — 공사 중은 실선 테두리, 계획(.plan)은 파선, 구상(.idea)은 점선 */
+.leaflet-tooltip.callout {
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--amber);
+  border-radius: 7px;
+  padding: 7px 11px;
+  box-shadow: none;
+  white-space: nowrap;
+}
+.leaflet-tooltip.callout.plan { border-style: dashed; border-color: var(--amber-pale); }
+.leaflet-tooltip.callout.idea { border-style: dotted; border-color: var(--amber-pale); }
+.leaflet-tooltip.callout b { display: block; font-size: 14px; }
+.leaflet-tooltip.callout span { color: var(--muted); font-size: 12px; }
+
+/* 지도 구간 가운데의 작은 연도 표식 (F13) */
+.leaflet-tooltip.year-mark {
+  background: var(--map);
+  color: var(--amber-pale);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0 5px;
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 11.5px;
+  box-shadow: none;
+}
+.leaflet-tooltip.pill::before,
+.leaflet-tooltip.callout::before,
+.leaflet-tooltip.year-mark::before { display: none; }
+
+.leaflet-container .leaflet-control-zoom a {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--rule);
+}
+.leaflet-bar { border: 1px solid var(--rule) !important; }
+
+/* ── 여러 컴포넌트가 함께 쓰는 작은 모양 ───────────────────────────── */
+
+/* 등급 꼬리표 — 테두리 모양으로도 등급을 구분한다 (N4) */
+.tier-tag {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 4px;
+  border: 1.5px solid var(--amber);
+  color: var(--amber);
+  white-space: nowrap;
+}
+.tier-tag[data-tier="2"] { border-style: dashed; border-color: var(--amber-pale); color: var(--amber-pale); }
+.tier-tag[data-tier="3"] { border-style: dotted; border-color: var(--amber-pale); color: var(--amber-pale); opacity: 0.8; }
+
+/* 연도 — 고정폭 글꼴 */
+.year { font-family: var(--mono); font-weight: 600; white-space: nowrap; }

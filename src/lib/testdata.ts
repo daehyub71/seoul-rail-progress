@@ -1,0 +1,129 @@
+/**
+ * 테스트용 작은 데이터 — 가상의 노선이다(실제 노선·일정이 아니다).
+ * 세 레인의 컴포넌트 테스트가 같이 쓴다. 공유 파일이므로 혼자 고치지 않는다.
+ */
+import type { AppData, Line, Section, Stage } from "./types";
+
+/** 가상 구간을 만든다. 필요한 값만 덮어쓴다. */
+export function makeSection(
+  id: string,
+  stage: Stage,
+  targetOpen: string | null,
+  extra: Partial<Section> = {},
+): Section {
+  return {
+    id,
+    from: `${id} 시점`,
+    to: `${id} 종점`,
+    kind: "광역철도",
+    stage,
+    target_open: targetOpen,
+    sources: [{ title: `${id} 출처`, url: `https://example.com/${id}` }],
+    as_of: "2026-09",
+    geometry_kind: "none",
+    nearby_stations: [],
+    research_row: 0,
+    ...extra,
+  };
+}
+
+export const TEST_LINES: Line[] = [
+  {
+    id: "garam",
+    name: "가람선",
+    videos: [
+      { title: "가람선 영상", channel: "채널", url: "https://example.com/v1", published: "2026-10-01" },
+    ],
+    sections: [
+      makeSection("garam-1", 5, "2028-12", {
+        geometry_kind: "osm",
+        osm_name: "가람선",
+        nearby_stations: [{ station: "다솔", lines: ["경부선", "2호선"] }],
+      }),
+      makeSection("garam-2", 3, "2031"),
+      makeSection("garam-3", 1, null),
+    ],
+  },
+  {
+    id: "naru",
+    name: "나루선",
+    videos: [],
+    sections: [
+      makeSection("naru-1", 6, "2027", { geometry_kind: "osm-line", osm_name: "나루선" }),
+      makeSection("naru-2", 5, null, { geometry_kind: "osm-line", osm_name: "나루선" }),
+    ],
+  },
+  {
+    id: "maru",
+    name: "마루선",
+    videos: [],
+    sections: [makeSection("maru-1", 2, null)],
+  },
+];
+
+export const TEST_DATA: AppData = {
+  lines: { as_of: "2026-11-28", note: "테스트", lines: TEST_LINES },
+  sectionFeatures: {
+    type: "FeatureCollection",
+    features: [
+      {
+        type: "Feature",
+        geometry: {
+          type: "MultiLineString",
+          coordinates: [[[131.0, 37.0], [131.01, 37.0], [131.02, 37.0]]],
+        },
+        properties: { geometry_kind: "osm", line_id: "garam", section_id: "garam-1" },
+      },
+      {
+        type: "Feature",
+        geometry: { type: "MultiLineString", coordinates: [[[131.0, 37.01], [131.02, 37.01]]] },
+        properties: {
+          geometry_kind: "osm-line",
+          line_id: "naru",
+          section_id: null,
+          section_ids: ["naru-1", "naru-2"],
+        },
+      },
+    ],
+  },
+  existing: {
+    type: "FeatureCollection",
+    features: [
+      {
+        type: "Feature",
+        geometry: { type: "MultiLineString", coordinates: [[[131.02, 36.99], [131.02, 37.02]]] },
+        properties: { kind: "line", name: "1호선" },
+      },
+      {
+        type: "Feature",
+        geometry: { type: "MultiLineString", coordinates: [[[131.0, 36.99], [131.03, 36.99]]] },
+        properties: { kind: "line", name: "2호선" },
+      },
+      {
+        type: "Feature",
+        geometry: { type: "MultiLineString", coordinates: [[[130.99, 37.005], [131.03, 37.005]]] },
+        properties: { kind: "river", name: "한강" },
+      },
+    ],
+  },
+  stations: {
+    existing: [{ name: "다솔", lat: 37.0, lon: 131.02 }],
+    new: [
+      { name: "가람", lat: 37.0, lon: 131.0, osm_kind: "construction", osm_opening_date: null },
+    ],
+  },
+  meta: {
+    as_of: "2026-11-28",
+    coordinate_precision: 5,
+    counts: {},
+    osm: {
+      attribution: "© OpenStreetMap contributors",
+      copyright_url: "https://www.openstreetmap.org/copyright",
+      license: "ODbL 1.0",
+      license_url: "https://opendatacommons.org/licenses/odbl/1-0/",
+      note: "테스트",
+      timestamp_osm_base: "2026-11-28T02:01:04Z",
+    },
+    simplify_tol_m: {},
+  },
+};

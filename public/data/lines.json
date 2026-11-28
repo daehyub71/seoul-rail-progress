@@ -1,0 +1,2712 @@
+{
+  "as_of": "2026-11-28",
+  "note": "구간 값은 research/verify-part-*.json 에서 verified=true 인 행을 그대로 옮긴 것이다. 등급은 stage 에서 계산한다. 선형(geometry_kind·osm_name)과 nearby_stations 는 pipeline.build_lines 가 채운다. nearby_stations 는 구간 선형 가까이에 있는 운영 역 후보이며 확정된 환승역이 아니다.",
+  "lines": [
+    {
+      "id": "gtx-a",
+      "name": "GTX-A",
+      "videos": [
+        {
+          "title": "파주·동탄 주민들 분통! GTX-A 삼성역 무정차 통과도 물 건너가나(700억청구서)",
+          "channel": "감정평가사 부~엉",
+          "url": "https://www.youtube.com/watch?v=gBbegtqHmFU",
+          "published": "2026-11-24"
+        },
+        {
+          "title": "GTX-A 삼성역 무정차 통과 지연, 기둥 보강 공사와 개통 일정 정리 (2026.11)",
+          "channel": "개발현장 리포트",
+          "url": "https://www.youtube.com/watch?v=ULkphZmDh08",
+          "published": "2026-11-18"
+        },
+        {
+          "title": "강남 영동대로에서 무심코 지나치는 이 공사 가림막, GTX-A 삼성역 현장",
+          "channel": "센이의 도토리창고",
+          "url": "https://www.youtube.com/watch?v=Cpmm9wvaG7E",
+          "published": "2026-10-26"
+        },
+        {
+          "title": "내가 타는 GTX-A에 철근 178톤이 통째로 빠졌다?! 감리도 몰랐던 충격의 부실시공 국감 폭로 #GTXA #부실시공",
+          "channel": "여의도 맹수(?) 수사본부",
+          "url": "https://www.youtube.com/watch?v=5rKo4B1rG7w",
+          "published": "2026-10-21"
+        },
+        {
+          "title": "GTX-A 삼성역, 언제 지나갈 수 있을까 | 올해 목표였던 무정차 통과, 철근 누락부터 10월 국감까지 #용인 #동탄 #강남",
+          "channel": "GTX구성플랫폼시티",
+          "url": "https://www.youtube.com/watch?v=M-6z4G3CBTU",
+          "published": "2026-10-19"
+        }
+      ],
+      "sections": [
+        {
+          "id": "gtx-a-1",
+          "from": "서울역",
+          "to": "수서역",
+          "kind": "GTX",
+          "stage": 5,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "화성시의회 제253회 임시회 제3차 도시건설위원회 회의록(2026.07.23.)",
+              "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2584307409094187&collection=minutes"
+            },
+            {
+              "title": "경기도의회 제392회 제2차 건설교통위원회 회의록(2026.07.21.) — 철도항만물류국 업무보고",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            },
+            {
+              "title": "서울특별시의회 제335회 임시회 교통위원회 현안업무보고 — 지티엑스에이운영(주)(2026.4.)",
+              "url": "https://ms.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0071678.pdf?time=20260513120248"
+            },
+            {
+              "title": "국가철도공단 — 광역철도 주요사업현황('26.9월 기준)",
+              "url": "https://www.kr.or.kr/sub/info.do?m=05010402"
+            }
+          ],
+          "as_of": "2026-07-23",
+          "geometry_kind": "osm",
+          "osm_name": "GTX-A",
+          "nearby_stations": [
+            {
+              "station": "봉은사",
+              "lines": [
+                "9호선2~3단계"
+              ]
+            },
+            {
+              "station": "삼성",
+              "lines": [
+                "2호선"
+              ]
+            },
+            {
+              "station": "수서",
+              "lines": [
+                "3호선",
+                "분당선"
+              ]
+            }
+          ],
+          "research_row": 0
+        },
+        {
+          "id": "gtx-a-2",
+          "from": "삼성역",
+          "to": "삼성역",
+          "kind": "GTX",
+          "stage": 5,
+          "target_open": "2028",
+          "sources": [
+            {
+              "title": "국가철도공단 사업소개 — 광역철도 주요사업현황('26.9월 기준)",
+              "url": "https://www.kr.or.kr/sub/info.do?m=05010402"
+            },
+            {
+              "title": "경기도의회 제392회 제2차 건설교통위원회 회의록(2026-07-21, 철도항만물류국 업무보고)",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            }
+          ],
+          "as_of": "2026-09",
+          "geometry_kind": "point",
+          "nearby_stations": [],
+          "research_row": 1
+        },
+        {
+          "id": "gtx-a-3",
+          "from": "창릉역",
+          "to": "창릉역",
+          "kind": "GTX",
+          "stage": 5,
+          "target_open": "2030",
+          "sources": [
+            {
+              "title": "고양시의회 제302회(임시회) 본회의 회의록 제2호 (2026-03-06)",
+              "url": "https://goyangcouncil.go.kr/viewer/minutes.do?con_idx_sch=187&mem_sch=08140&schwrd=&uid=15491"
+            },
+            {
+              "title": "LH 보도자료 — 3기 신도시 고양창릉에 '고양은평선 광역철도' 본격 추진 (2026-09-30)",
+              "url": "https://xn--3-3u6ey6lv7rsa.kr/kor/CMS/Board/Board.do?board_seq=516&mCode=MN024&mgr_seq=12&mode=view&page=1"
+            },
+            {
+              "title": "고양시의회 건설교통위원회 행정사무감사 회의록 제5호 (2024-12-03)",
+              "url": "https://www.goyangcouncil.go.kr/viewer/minutes.do?uid=14592"
+            }
+          ],
+          "as_of": "2026-09-30",
+          "geometry_kind": "point",
+          "nearby_stations": [],
+          "research_row": 2
+        },
+        {
+          "id": "gtx-a-4",
+          "from": "동탄역",
+          "to": "평택지제역",
+          "kind": "GTX",
+          "stage": 4,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "경기도의회 제392회 제2차 건설교통위원회 회의록(2026.07.21.) — 철도항만물류국 업무보고",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            },
+            {
+              "title": "서울특별시의회 제333회 정례회 교통위원회 주요업무보고 — 지티엑스에이운영(주)(2025.11.)",
+              "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0069864.pdf?time=20260622111017"
+            }
+          ],
+          "as_of": "2026-07-21",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 3
+        }
+      ]
+    },
+    {
+      "id": "gtx-b",
+      "name": "GTX-B",
+      "videos": [
+        {
+          "title": "GTXB인천시청역 공사현장",
+          "channel": "인천모두TV-부동산 행정사업무",
+          "url": "https://www.youtube.com/watch?v=_7FJ8Rejz6Y",
+          "published": "2026-11-22"
+        },
+        {
+          "title": "인천대입구역 GTX-B 공사 현장 모습",
+          "channel": "우리 동네 복덕방",
+          "url": "https://www.youtube.com/watch?v=JIYIJUaKuzU",
+          "published": "2026-11-19"
+        },
+        {
+          "title": "GTX-B 노선도 완전정리 — 송도~마석 14개 역, 언제 타나?",
+          "channel": "정론직설TV",
+          "url": "https://www.youtube.com/watch?v=llgmP8T15bc",
+          "published": "2026-11-06"
+        },
+        {
+          "title": "서울 중랑구 지하 34m, 바위 깎는 기계가 GTX-B 전철 굴을 팝니다",
+          "channel": "돈의 구조물",
+          "url": "https://www.youtube.com/watch?v=Ei-s7J3OSX0",
+          "published": "2026-10-31"
+        },
+        {
+          "title": "[5분 자유발언] 김미주 의원 \"안전진단 중인 고척돔, 바로 옆 GTX-B 굴착? 환기구 공사 부지 사용료 3억 6천만원 감면해준 서울시, 안전은 ‘나 몰라라’?\"",
+          "channel": "서울시의회",
+          "url": "https://www.youtube.com/watch?v=xfzj8sBtjP4",
+          "published": "2026-11-24"
+        }
+      ],
+      "sections": [
+        {
+          "id": "gtx-b-1",
+          "from": "인천대입구역",
+          "to": "마석역",
+          "kind": "GTX",
+          "stage": 5,
+          "target_open": "2031",
+          "sources": [
+            {
+              "title": "경기도의회 제392회 제2차 건설교통위원회 회의록(2026-07-21, 철도항만물류국 업무보고)",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            },
+            {
+              "title": "국가철도공단 사업소개 — 광역철도 주요사업현황('26.9월 기준)",
+              "url": "https://www.kr.or.kr/sub/info.do?m=05010402"
+            },
+            {
+              "title": "경기도 누리집 — 광역급행철도(GTX) 안내(게시일 미표기)",
+              "url": "https://web1.gg.go.kr/contents/contents.do?ciIdx=497&menuId=1850"
+            }
+          ],
+          "as_of": "2026-09",
+          "geometry_kind": "osm-partial",
+          "osm_name": "GTX-B",
+          "nearby_stations": [
+            {
+              "station": "동암",
+              "lines": [
+                "경인선"
+              ]
+            },
+            {
+              "station": "백운",
+              "lines": [
+                "경인선"
+              ]
+            },
+            {
+              "station": "부평",
+              "lines": [
+                "경인선"
+              ]
+            },
+            {
+              "station": "상동",
+              "lines": [
+                "7호선"
+              ]
+            },
+            {
+              "station": "부천시청",
+              "lines": [
+                "7호선"
+              ]
+            },
+            {
+              "station": "신중동",
+              "lines": [
+                "7호선"
+              ]
+            },
+            {
+              "station": "춘의",
+              "lines": [
+                "7호선"
+              ]
+            },
+            {
+              "station": "부천종합운동장",
+              "lines": [
+                "7호선",
+                "서해선"
+              ]
+            },
+            {
+              "station": "까치울",
+              "lines": [
+                "7호선"
+              ]
+            },
+            {
+              "station": "개봉",
+              "lines": [
+                "경인선"
+              ]
+            },
+            {
+              "station": "구일",
+              "lines": [
+                "경인선"
+              ]
+            },
+            {
+              "station": "구로",
+              "lines": [
+                "경부선"
+              ]
+            },
+            {
+              "station": "신도림",
+              "lines": [
+                "2호선",
+                "경부선"
+              ]
+            },
+            {
+              "station": "영등포",
+              "lines": [
+                "경부선"
+              ]
+            },
+            {
+              "station": "여의도",
+              "lines": [
+                "5호선",
+                "9호선"
+              ]
+            },
+            {
+              "station": "샛강",
+              "lines": [
+                "9호선",
+                "신림선"
+              ]
+            },
+            {
+              "station": "노량진",
+              "lines": [
+                "9호선",
+                "경부선"
+              ]
+            },
+            {
+              "station": "용산",
+              "lines": [
+                "경부선"
+              ]
+            }
+          ],
+          "research_row": 4
+        },
+        {
+          "id": "gtx-b-2",
+          "from": "용산역",
+          "to": "상봉역",
+          "kind": "GTX",
+          "stage": 5,
+          "target_open": "2031",
+          "sources": [
+            {
+              "title": "국가철도공단 — 광역철도 주요사업현황",
+              "url": "https://www.kr.or.kr/sub/info.do?m=05010402"
+            },
+            {
+              "title": "국토교통부 업무보고 서면자료 (2025-12-12)",
+              "url": "https://www.molit.go.kr/2026plan/251212%28%EC%9E%90%EB%A3%8C%29_%EA%B5%AD%ED%86%A0%EA%B5%90%ED%86%B5%EB%B6%80_%EC%97%85%EB%AC%B4%EB%B3%B4%EA%B3%A0_%EC%84%9C%EB%A9%B4%EC%9E%90%EB%A3%8C.pdf"
+            },
+            {
+              "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            }
+          ],
+          "as_of": "2026-09",
+          "geometry_kind": "osm",
+          "osm_name": "GTX-B",
+          "nearby_stations": [
+            {
+              "station": "용산",
+              "lines": [
+                "경부선"
+              ]
+            },
+            {
+              "station": "남영",
+              "lines": [
+                "경부선"
+              ]
+            },
+            {
+              "station": "숙대입구",
+              "lines": [
+                "4호선"
+              ]
+            },
+            {
+              "station": "서울",
+              "lines": [
+                "1호선",
+                "4호선",
+                "경부선",
+                "경의선",
+                "공항철도 1호선"
+              ]
+            },
+            {
+              "station": "시청",
+              "lines": [
+                "1호선",
+                "2호선"
+              ]
+            },
+            {
+              "station": "을지로입구",
+              "lines": [
+                "2호선"
+              ]
+            },
+            {
+              "station": "회기",
+              "lines": [
+                "중앙선"
+              ]
+            },
+            {
+              "station": "중랑",
+              "lines": [
+                "중앙선"
+              ]
+            }
+          ],
+          "research_row": 5
+        }
+      ]
+    },
+    {
+      "id": "gtx-c",
+      "name": "GTX-C",
+      "videos": [
+        {
+          "title": "양재역 GTX C 공사 현장",
+          "channel": "부동산알리미",
+          "url": "https://www.youtube.com/watch?v=eXYQfQNLWzU",
+          "published": "2026-11-14"
+        },
+        {
+          "title": "GTX-C 어떻게 지어질까 | 덕정~수원 선행공사부터 터널 굴착까지",
+          "channel": "레서판다건축경제학",
+          "url": "https://www.youtube.com/watch?v=XhZsZJcF_Oc",
+          "published": "2026-11-13"
+        },
+        {
+          "title": "GTX-C 2024년 착공식, 본착공은 2026년?",
+          "channel": "부동산뉴우스",
+          "url": "https://www.youtube.com/watch?v=JH0kuw9BuIk",
+          "published": "2026-11-08"
+        },
+        {
+          "title": "인덕원사거리 공사 235일 단축 | GTX-C·인텐스퀘어 상수도관 한 번에 옮긴다",
+          "channel": "인덕원서박사의 똑똑한 부동산세상",
+          "url": "https://www.youtube.com/watch?v=jeCKpw7uy44",
+          "published": "2026-11-20"
+        },
+        {
+          "title": "한화, GTX-C 공사 1,528억 원 발주…우원개발은 뭘 맡았나?",
+          "channel": "Jarita TV",
+          "url": "https://www.youtube.com/watch?v=icIjfFWBNyw",
+          "published": "2026-11-26"
+        }
+      ],
+      "sections": [
+        {
+          "id": "gtx-c-1",
+          "from": "덕정역",
+          "to": "수원역",
+          "kind": "GTX",
+          "stage": 5,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "국토교통부 보도자료 — GTX C노선 15일 착공, 수원역·의정부역에서 미리 만나 보세요(2026.09.14., KDI 경제교육·정보센터 게재)",
+              "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=286783"
+            },
+            {
+              "title": "토지이음 고시정보 — 수도권광역급행철도 C노선 민간투자사업 실시계획 변경(2차) 승인(국토교통부 고시 제2026-432호)",
+              "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?chrgorg=&enddt=&geul_yn=Y&gihyung_yn=&gosino=&mobile_yn=&pageNo=71&prj_cat_cd=&prj_nm=&selSggCd=&select2=&select_3=&seq=640472&silsi_yn=&startdt=&zonenm="
+            },
+            {
+              "title": "경기도의회 제392회 제2차 건설교통위원회 회의록(2026.07.21.) — 철도항만물류국 업무보고",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            },
+            {
+              "title": "국가철도공단 — 광역철도 주요사업현황('26.9월 기준)",
+              "url": "https://www.kr.or.kr/sub/info.do?m=05010402"
+            }
+          ],
+          "as_of": "2026-09-14",
+          "geometry_kind": "osm-partial",
+          "osm_name": "GTX-C",
+          "nearby_stations": [
+            {
+              "station": "창동",
+              "lines": [
+                "4호선",
+                "경원선"
+              ]
+            },
+            {
+              "station": "방학",
+              "lines": [
+                "경원선"
+              ]
+            },
+            {
+              "station": "도봉",
+              "lines": [
+                "경원선"
+              ]
+            },
+            {
+              "station": "도봉산",
+              "lines": [
+                "7호선",
+                "경원선"
+              ]
+            },
+            {
+              "station": "녹천",
+              "lines": [
+                "경원선"
+              ]
+            },
+            {
+              "station": "월계",
+              "lines": [
+                "경원선"
+              ]
+            },
+            {
+              "station": "광운대",
+              "lines": [
+                "경원선"
+              ]
+            },
+            {
+              "station": "석계",
+              "lines": [
+                "6호선",
+                "경원선"
+              ]
+            },
+            {
+              "station": "신이문",
+              "lines": [
+                "경원선"
+              ]
+            },
+            {
+              "station": "외대앞",
+              "lines": [
+                "경원선"
+              ]
+            },
+            {
+              "station": "회기",
+              "lines": [
+                "중앙선"
+              ]
+            },
+            {
+              "station": "왕십리",
+              "lines": [
+                "2호선",
+                "5호선",
+                "경원선"
+              ]
+            },
+            {
+              "station": "봉은사",
+              "lines": [
+                "9호선2~3단계"
+              ]
+            },
+            {
+              "station": "삼성",
+              "lines": [
+                "2호선"
+              ]
+            },
+            {
+              "station": "대치",
+              "lines": [
+                "3호선"
+              ]
+            },
+            {
+              "station": "도곡",
+              "lines": [
+                "3호선",
+                "분당선"
+              ]
+            },
+            {
+              "station": "매봉",
+              "lines": [
+                "3호선"
+              ]
+            },
+            {
+              "station": "양재",
+              "lines": [
+                "3호선"
+              ]
+            },
+            {
+              "station": "선바위",
+              "lines": [
+                "과천선"
+              ]
+            },
+            {
+              "station": "과천",
+              "lines": [
+                "과천선"
+              ]
+            },
+            {
+              "station": "정부과천청사",
+              "lines": [
+                "과천선"
+              ]
+            }
+          ],
+          "research_row": 6
+        }
+      ]
+    },
+    {
+      "id": "sinansan",
+      "name": "신안산선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "sinansan-1",
+          "from": "한양대(안산)",
+          "to": "여의도",
+          "kind": "광역철도",
+          "stage": 5,
+          "target_open": "2028-12",
+          "sources": [
+            {
+              "title": "국가철도공단 사업소개 — 광역철도 주요사업현황('26.9월 기준)",
+              "url": "https://www.kr.or.kr/sub/info.do?m=05010402"
+            },
+            {
+              "title": "화성시의회 제253회 제3차 도시건설위원회 회의록(2026-07-23, 2026년도 주요업무계획 보고)",
+              "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2584307409094187&collection=minutes"
+            },
+            {
+              "title": "대한민국 정책브리핑 — 국토부 '신안산선 개통시기 조정은 전문적 검토 거쳐 결정'(2025-04-23)",
+              "url": "https://www.korea.kr/briefing/actuallyView.do?newsId=148942307"
+            }
+          ],
+          "as_of": "2026-07-23",
+          "geometry_kind": "osm",
+          "osm_name": "신안산선",
+          "nearby_stations": [
+            {
+              "station": "중앙",
+              "lines": [
+                "안산선"
+              ]
+            },
+            {
+              "station": "석수",
+              "lines": [
+                "경부선"
+              ]
+            },
+            {
+              "station": "영등포",
+              "lines": [
+                "경부선"
+              ]
+            },
+            {
+              "station": "여의도",
+              "lines": [
+                "5호선",
+                "9호선"
+              ]
+            }
+          ],
+          "research_row": 7
+        },
+        {
+          "id": "sinansan-3",
+          "from": "서화성역",
+          "to": "향남역",
+          "kind": "광역철도",
+          "stage": 4,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "화성시의회 제253회 임시회 제3차 도시건설위원회 회의록(2026.07.23.)",
+              "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2584307409094187&collection=minutes"
+            },
+            {
+              "title": "국가철도공단 — 광역철도 주요사업현황('26.9월 기준)",
+              "url": "https://www.kr.or.kr/sub/info.do?m=05010402"
+            }
+          ],
+          "as_of": "2026-07-23",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 9
+        }
+      ]
+    },
+    {
+      "id": "seohae",
+      "name": "서해선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "seohae-1",
+          "from": "서화성역",
+          "to": "원시역",
+          "kind": "일반철도",
+          "stage": 5,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "경기도교통정보센터 게시 — [국토교통부] 백원국 2차관, '26년 3월 서해선 단절구간 우선 개통'(2025-03-21)",
+              "url": "https://gits.gg.go.kr/web/newboard/3386.do?idx=196596047&mode=view&pageIndex=1&pageUnit=8&schBcode=&schCon=&schStr=&schType=list"
+            },
+            {
+              "title": "당진시의회 제130회 제5차 행정사무감사특별위원회 회의록(2026-09-16)",
+              "url": "https://council.dangjin.go.kr/minutes/svc/web/cms/mnts/SvcMntsViewer.php?agndNo=&mode=spkr1&schSn=3373&spkrCd=MBR8050"
+            }
+          ],
+          "as_of": "2026-09-16",
+          "geometry_kind": "osm-partial",
+          "osm_name": "서해선 연장",
+          "nearby_stations": [],
+          "research_row": 10
+        },
+        {
+          "id": "seohae-2",
+          "from": "평택 청북(서해선)",
+          "to": "화성 향남(경부고속선)",
+          "kind": "일반철도",
+          "stage": 2,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "KDI 경제정보센터 — 기획재정부 보도자료 '서해선~경부고속선 연결철도 등 예타 통과' (2025-01-23)",
+              "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=262699&pg=1&pp=20&topic=C"
+            },
+            {
+              "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            }
+          ],
+          "as_of": "2026-07-21",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 11
+        }
+      ]
+    },
+    {
+      "id": "dongbuk",
+      "name": "동북선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "dongbuk-1",
+          "from": "왕십리역",
+          "to": "상계역",
+          "kind": "경전철",
+          "stage": 5,
+          "target_open": "2027-11",
+          "sources": [
+            {
+              "title": "서울특별시의회 제334회 임시회 교통위원회 주요업무보고 — 도시기반시설본부 도시철도국(2026.2.)",
+              "url": "https://ms.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0071025.pdf?time=20260625134803"
+            },
+            {
+              "title": "서울특별시의회 면목선 건설사업 조속 추진을 위한 특별위원회 활동결과보고서(2026.2.) — 참고3 도시철도 노선별 사업 추진 현황(2025.3월말 기준)",
+              "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0070802.pdf?time=20260608112528"
+            }
+          ],
+          "as_of": "2026-02",
+          "geometry_kind": "osm",
+          "osm_name": "동북선",
+          "nearby_stations": [
+            {
+              "station": "왕십리",
+              "lines": [
+                "2호선",
+                "5호선",
+                "경원선"
+              ]
+            },
+            {
+              "station": "용두",
+              "lines": [
+                "2호선"
+              ]
+            },
+            {
+              "station": "고려대",
+              "lines": [
+                "6호선"
+              ]
+            },
+            {
+              "station": "하계",
+              "lines": [
+                "7호선"
+              ]
+            },
+            {
+              "station": "상계",
+              "lines": [
+                "4호선"
+              ]
+            }
+          ],
+          "research_row": 12
+        }
+      ]
+    },
+    {
+      "id": "wirye",
+      "name": "위례선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "wirye-1",
+          "from": "마천역",
+          "to": "복정역·남위례역",
+          "kind": "트램",
+          "stage": 6,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "서울시 보도자료 — 위례선 트램 교통안전진단 본격 착수… 개통 지연 최소화 총력(2026-10-28)",
+              "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&cntPerPage=10&curPage=1&nttNo=468981&srchText=%ED%8A%B8%EB%9E%A8"
+            },
+            {
+              "title": "서울시의회 제334회 임시회 교통위원회 — 도시기반시설본부(도시철도국) 주요업무보고(2026.2.)",
+              "url": "https://ms.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0071025.pdf?time=20260625134803"
+            }
+          ],
+          "as_of": "2026-10-28",
+          "geometry_kind": "osm-partial",
+          "osm_name": "위례선",
+          "nearby_stations": [
+            {
+              "station": "복정",
+              "lines": [
+                "8호선",
+                "분당선"
+              ]
+            }
+          ],
+          "research_row": 13
+        }
+      ]
+    },
+    {
+      "id": "wirye-sinsa",
+      "name": "위례신사선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "wirye-sinsa-1",
+          "from": "위례신도시",
+          "to": "신사역",
+          "kind": "경전철",
+          "stage": 2,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "서울시 보도자료 — 위례신사선 신속예타 통과…기본계획 즉시 공고 (2026-03-10)",
+              "url": "https://www.seoul.go.kr/news/news_report.do?nttNo=453805"
+            },
+            {
+              "title": "서울시의회 제335회 임시회 교통위원회 교통실 주요 현안 업무보고 (2026-04)",
+              "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0071789.pdf?time=20260622111008"
+            },
+            {
+              "title": "서울시 내 손안에 서울 — 예비타당성조사 앞둔 경전철 4개 노선에 거는 기대",
+              "url": "https://mediahub.seoul.go.kr/news/article/newsArticlePrintPopup.do?articleNo=2006868"
+            }
+          ],
+          "as_of": "2026-04",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 14
+        }
+      ]
+    },
+    {
+      "id": "daejang-hongdae",
+      "name": "대장홍대선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "daejang-hongdae-1",
+          "from": "부천 대장신도시",
+          "to": "홍대입구역",
+          "kind": "광역철도",
+          "stage": 5,
+          "target_open": "2031",
+          "sources": [
+            {
+              "title": "부천시 — 대장~홍대선 사업 안내(추진 경과·향후 계획)",
+              "url": "https://www.bucheon.go.kr/site/program/print/printPopup?thref=http%3A%2F%2Fwww.bucheon.go.kr%2Fsite%2Fhomepage%2Fmenu%2FviewMenu%40menuid%3D148006006003004"
+            },
+            {
+              "title": "국가철도공단 — 광역철도 주요사업현황('26.9월 기준)",
+              "url": "https://www.kr.or.kr/sub/info.do?m=05010402"
+            },
+            {
+              "title": "경기도의회 제392회 제2차 건설교통위원회 회의록(2026.07.21.) — 철도항만물류국 업무보고",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            },
+            {
+              "title": "연합뉴스 — 부천 대장∼홍대 27분에 잇는 대장홍대선 착공…2031년 개통(2025.12.15.)",
+              "url": "https://www.yna.co.kr/view/AKR20251215093200003"
+            }
+          ],
+          "as_of": "2026-09",
+          "geometry_kind": "osm",
+          "osm_name": "대장홍대선",
+          "nearby_stations": [
+            {
+              "station": "홍대입구",
+              "lines": [
+                "2호선",
+                "경의선",
+                "공항철도 1호선"
+              ]
+            },
+            {
+              "station": "가양",
+              "lines": [
+                "9호선"
+              ]
+            },
+            {
+              "station": "화곡",
+              "lines": [
+                "5호선"
+              ]
+            },
+            {
+              "station": "원종",
+              "lines": [
+                "서해선"
+              ]
+            }
+          ],
+          "research_row": 15
+        }
+      ]
+    },
+    {
+      "id": "dongtan-indeogwon",
+      "name": "동탄인덕원선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "dongtan-indeogwon-1",
+          "from": "인덕원역",
+          "to": "동탄역",
+          "kind": "일반철도",
+          "stage": 5,
+          "target_open": "2029",
+          "sources": [
+            {
+              "title": "화성시의회 제253회 제3차 도시건설위원회 회의록(2026-07-23, 2026년도 주요업무계획 보고)",
+              "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2584307409094187&collection=minutes"
+            },
+            {
+              "title": "국가철도공단 사업소개 — 일반철도 건설현황(착공·개통일 표, 게시일 미표기)",
+              "url": "https://www.kr.or.kr/sub/info.do?m=05010102"
+            },
+            {
+              "title": "국가철도공단 보도참고자료 — 월판선·인동선 빨라야 '2030년' 개통 관련(2023-10-27)",
+              "url": "https://www.kr.or.kr/boardCnts/view.do?boardID=52&boardSeq=1118632&page=21"
+            }
+          ],
+          "as_of": "2026-07-23",
+          "geometry_kind": "osm",
+          "osm_name": "동탄인덕원선",
+          "nearby_stations": [
+            {
+              "station": "영통",
+              "lines": [
+                "분당선"
+              ]
+            },
+            {
+              "station": "인덕원",
+              "lines": [
+                "과천선"
+              ]
+            }
+          ],
+          "research_row": 16
+        }
+      ]
+    },
+    {
+      "id": "wolgot-pangyo",
+      "name": "월곶판교선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "wolgot-pangyo-1",
+          "from": "월곶역",
+          "to": "판교역",
+          "kind": "일반철도",
+          "stage": 5,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "국가철도공단 — 일반·광역철도 건설 연혁(착공·개통일 표)",
+              "url": "https://www.kr.or.kr/sub/info.do?m=05010102"
+            },
+            {
+              "title": "국가철도공단 보도참고 — 월판선·인동선 '2030년' 개통 관련 (2023-10-27)",
+              "url": "https://www.kr.or.kr/boardCnts/view.do?boardID=52&boardSeq=1118632&page=21"
+            },
+            {
+              "title": "국가철도공단 — 일반철도 사업계획(공사 중인 사업 표)",
+              "url": "https://www.kr.or.kr/sub/info.do?m=05010301"
+            },
+            {
+              "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            }
+          ],
+          "as_of": "2026-07-21",
+          "geometry_kind": "osm",
+          "osm_name": "경강선 연장",
+          "nearby_stations": [
+            {
+              "station": "인덕원",
+              "lines": [
+                "과천선"
+              ]
+            },
+            {
+              "station": "월곶",
+              "lines": [
+                "수인선"
+              ]
+            }
+          ],
+          "research_row": 17
+        }
+      ]
+    },
+    {
+      "id": "line7-ext",
+      "name": "7호선 연장",
+      "videos": [],
+      "sections": [
+        {
+          "id": "line7-ext-1",
+          "from": "도봉산역",
+          "to": "양주 고읍지구",
+          "kind": "광역철도",
+          "stage": 5,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "경기도 보도자료 — '도봉산~옥정 광역철도' 전 구간 관통, 후속공정 가속(2026.01.08.)",
+              "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s017&number=68938"
+            },
+            {
+              "title": "경기도 뉴스 — 7호선 장암역 10월 2~30일까지 휴업(2026.09.14.)",
+              "url": "https://gnews.gg.go.kr/news/news_detail.do?number=202609140858087642C048&s_code=C401"
+            },
+            {
+              "title": "경기도 보도자료 — 임시 장암역 10월 31일 첫차부터 영업(2026.10.30.)",
+              "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s017&number=71861"
+            }
+          ],
+          "as_of": "2026-10-30",
+          "geometry_kind": "osm",
+          "osm_name": "도봉산옥정선",
+          "nearby_stations": [
+            {
+              "station": "장암",
+              "lines": [
+                "7호선"
+              ]
+            }
+          ],
+          "research_row": 18
+        },
+        {
+          "id": "line7-ext-2",
+          "from": "양주 고읍지구",
+          "to": "포천 군내면",
+          "kind": "광역철도",
+          "stage": 5,
+          "target_open": "2030",
+          "sources": [
+            {
+              "title": "국토교통부 2025년도 성과관리 시행계획(2025.4.)",
+              "url": "https://www.evaluation.go.kr/upload2/atch/eval/20250508092732377.pdf"
+            },
+            {
+              "title": "경기도 보도자료 — 옥정~포천 광역철도 전 구간 사업계획 승인, 사업 추진 본격화(2025-06-27)",
+              "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s017&number=66542"
+            },
+            {
+              "title": "경기도의회 제392회 제2차 건설교통위원회 회의록(2026-07-21, 철도항만물류국 업무보고)",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            }
+          ],
+          "as_of": "2026-07-21",
+          "geometry_kind": "osm",
+          "osm_name": "옥정포천선",
+          "nearby_stations": [],
+          "research_row": 19
+        },
+        {
+          "id": "line7-ext-3",
+          "from": "석남역",
+          "to": "청라국제업무단지",
+          "kind": "도시철도",
+          "stage": 5,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "인천시 도시철도건설본부 — 청라국제도시 연장선 건설공사 공정현황(2026. 9. 30. 기준)",
+              "url": "https://www.incheon.go.kr/iurail/IU020201/3092669"
+            },
+            {
+              "title": "인천광역시의회 제312회(임시회) 환경교통위원회 회의록 제1호 (2026-07-20)",
+              "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2600352372631623&collection=minutes"
+            },
+            {
+              "title": "연합뉴스 — 7호선 청라연장선 개통 지연 (2026-07-10)",
+              "url": "https://www.yna.co.kr/amp/view/AKR20260710058300065"
+            }
+          ],
+          "as_of": "2026-09-30",
+          "geometry_kind": "osm-line",
+          "osm_name": "7호선 연장",
+          "nearby_stations": [],
+          "research_row": 20
+        },
+        {
+          "id": "line7-ext-4",
+          "from": "청라국제업무단지",
+          "to": "청라국제도시역",
+          "kind": "도시철도",
+          "stage": 5,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "인천광역시의회 제312회 임시회 제1차 환경교통위원회 회의록(2026.07.20.)",
+              "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2600352372631623&collection=minutes"
+            },
+            {
+              "title": "인천광역시 보도자료 — 서울7호선 청라연장선 추가정거장 연말 착공 위해 박차(2024.06.19.)",
+              "url": "https://www.incheon.go.kr/IC010205/view?curPage=265&repSeq=DOM_0000000010149233"
+            },
+            {
+              "title": "인천광역시도시철도건설본부 공고 제2026-1호 — 청라국제도시 연장 추가정거장(005-1) 건설공사 폐기물 처리용역 입찰공고",
+              "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01503760&bidPbancOrd=000&fileSeq=4&fileType=&prcmBsneSeCd=03"
+            },
+            {
+              "title": "연합뉴스 — 7호선 청라연장선 개통 지연(2026.07.10.)",
+              "url": "https://www.yna.co.kr/amp/view/AKR20260710058300065"
+            }
+          ],
+          "as_of": "2026-07-20",
+          "geometry_kind": "osm-line",
+          "osm_name": "7호선 연장",
+          "nearby_stations": [],
+          "research_row": 21
+        }
+      ]
+    },
+    {
+      "id": "line9-ext",
+      "name": "9호선 연장",
+      "videos": [],
+      "sections": [
+        {
+          "id": "line9-ext-1",
+          "from": "중앙보훈병원역",
+          "to": "고덕강일1지구",
+          "kind": "도시철도",
+          "stage": 5,
+          "target_open": "2028-07",
+          "sources": [
+            {
+              "title": "서울시의회 면목선 건설사업 조속 추진 특별위원회 활동결과보고서(2026.2., 참고3 노선별 추진 현황은 2025.3월말 기준)",
+              "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0070802.pdf?time=20260608112528"
+            },
+            {
+              "title": "서울시의회 제334회 임시회 교통위원회 — 도시기반시설본부(도시철도국) 주요업무보고(2026.2.)",
+              "url": "https://ms.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0071025.pdf?time=20260625134803"
+            }
+          ],
+          "as_of": "2026-02",
+          "geometry_kind": "osm",
+          "osm_name": "9호선 연장",
+          "nearby_stations": [],
+          "research_row": 22
+        },
+        {
+          "id": "line9-ext-2",
+          "from": "고덕강일1지구",
+          "to": "남양주 왕숙·진접",
+          "kind": "광역철도",
+          "stage": 4,
+          "target_open": "2031",
+          "sources": [
+            {
+              "title": "서울시의회 제334회 임시회 교통위원회 도시기반시설본부(도시철도국) 주요업무보고 (2026-02)",
+              "url": "https://ms.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0071025.pdf?time=20260625134803"
+            },
+            {
+              "title": "경기도 보도자료 — '강동하남남양주선' 기본계획 대광위 승인, 2031년 개통 목표 (2024-12-24)",
+              "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s017&number=64209"
+            },
+            {
+              "title": "서울신문 — 이대한 경기도의원, 강동하남남양주선 추진상황 점검 (2026-09-14)",
+              "url": "https://m.go.seoul.co.kr/news/publicnews/local_govern/kyungki_do/2026/09/14/20260914500268"
+            },
+            {
+              "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            }
+          ],
+          "as_of": "2026-09-14",
+          "geometry_kind": "osm",
+          "osm_name": "강동하남남양주선",
+          "nearby_stations": [],
+          "research_row": 23
+        }
+      ]
+    },
+    {
+      "id": "sinbundang-ext",
+      "name": "신분당선 연장",
+      "videos": [],
+      "sections": [
+        {
+          "id": "sinbundang-ext-1",
+          "from": "광교",
+          "to": "호매실",
+          "kind": "광역철도",
+          "stage": 5,
+          "target_open": "2029-12",
+          "sources": [
+            {
+              "title": "대한민국 정책브리핑 — 신분당선 5개 역 연장! 호매실에서 강남까지 40분대 진입?(2026.09.17.)",
+              "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148972101"
+            },
+            {
+              "title": "국가철도공단 — 광역철도 주요사업현황('26.9월 기준)",
+              "url": "https://www.kr.or.kr/sub/info.do?m=05010402"
+            },
+            {
+              "title": "국가철도공단 — 주요 철도건설 연혁(착공일·개통일)",
+              "url": "https://www.kr.or.kr/sub/info.do?m=05010102"
+            },
+            {
+              "title": "경기도의회 제392회 제2차 건설교통위원회 회의록(2026.07.21.) — 철도항만물류국 업무보고",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            }
+          ],
+          "as_of": "2026-09-17",
+          "geometry_kind": "osm",
+          "osm_name": "신분당선 연장",
+          "nearby_stations": [],
+          "research_row": 24
+        },
+        {
+          "id": "sinbundang-ext-2",
+          "from": "용산역",
+          "to": "신사역",
+          "kind": "광역철도",
+          "stage": 4,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "국가철도공단 사업소개 — 광역철도 주요사업현황('26.9월 기준)",
+              "url": "https://www.kr.or.kr/sub/info.do?m=05010402"
+            },
+            {
+              "title": "한국교통연구원 민자철도관리지원센터 — 민자철도 사업 현황(게시일 미표기)",
+              "url": "https://cppr.koti.re.kr/site/biz"
+            }
+          ],
+          "as_of": "2026-09",
+          "geometry_kind": "osm",
+          "osm_name": "신분당선 연장",
+          "nearby_stations": [
+            {
+              "station": "용산",
+              "lines": [
+                "경부선"
+              ]
+            },
+            {
+              "station": "신용산",
+              "lines": [
+                "4호선"
+              ]
+            },
+            {
+              "station": "한남",
+              "lines": [
+                "경원선"
+              ]
+            }
+          ],
+          "research_row": 25
+        },
+        {
+          "id": "sinbundang-ext-3",
+          "from": "호매실",
+          "to": "봉담",
+          "kind": "광역철도",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "수원시 교통 분야 — 철도사업 추진현황",
+              "url": "https://www.suwon.go.kr/sw-www/deptHome/dep_traffic/traffic01/traffic01_03.jsp"
+            },
+            {
+              "title": "화성시의회 제253회(임시회) 도시건설위원회 회의록 제3차 (2026-07-23, 국회도서관 뷰어)",
+              "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2584307409094187&collection=minutes"
+            }
+          ],
+          "as_of": "2026-07-23",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 26
+        },
+        {
+          "id": "sinbundang-ext-4",
+          "from": "용산",
+          "to": "삼송",
+          "kind": "광역철도",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "경기연구원 정책연구 2026-54 — 경기도 철도사업 추진을 위한 예비타당성조사 대응 방안 연구(경기도 뉴스포털 게재 PDF)",
+              "url": "https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202610/20261013105711620879796.pdf"
+            },
+            {
+              "title": "경기도의회 제392회 제2차 건설교통위원회 회의록(2026.07.21.) — 철도항만물류국 업무보고",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            }
+          ],
+          "as_of": "2026-10",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 27
+        }
+      ]
+    },
+    {
+      "id": "line3-ext",
+      "name": "3호선 연장",
+      "videos": [],
+      "sections": [
+        {
+          "id": "line3-ext-1",
+          "from": "오금역",
+          "to": "하남시청역",
+          "kind": "광역철도",
+          "stage": 3,
+          "target_open": "2032",
+          "sources": [
+            {
+              "title": "경기도 보도자료 — 대광위 송파하남선 기본계획 승인 환영(2025-07-22)",
+              "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s017&number=66964"
+            },
+            {
+              "title": "경기도교통정보센터 게시 — [국토교통부] 대광위, '송파하남선(서울3호선 연장)' 기본계획 승인(2025-07-21)",
+              "url": "https://gits.gg.go.kr/web/newboard/3386.do?idx=197539164&mode=view"
+            },
+            {
+              "title": "경기도의회 제392회 제2차 건설교통위원회 회의록(2026-07-21, 철도항만물류국 업무보고)",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            }
+          ],
+          "as_of": "2026-07-21",
+          "geometry_kind": "osm",
+          "osm_name": "송파하남선",
+          "nearby_stations": [
+            {
+              "station": "하남시청",
+              "lines": [
+                "5호선"
+              ]
+            }
+          ],
+          "research_row": 28
+        }
+      ]
+    },
+    {
+      "id": "line8-ext",
+      "name": "8호선 연장",
+      "videos": [],
+      "sections": [
+        {
+          "id": "line8-ext-1",
+          "from": "별내역",
+          "to": "별내별가람역",
+          "kind": "광역철도",
+          "stage": 2,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "남양주시 보도자료 — 남양주시, 별내선 연장 예타 대상 선정… 교통망 확충 '청신호'(2026.08.26.)",
+              "url": "https://www.nyj.go.kr/www/selectBbsNttView.do?bbsNo=320&key=2498&nttNo=547599&pageIndex=1&pageUnit=8&searchCnd=all&searchCtgry=%EB%8C%80%ED%91%9C%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80"
+            }
+          ],
+          "as_of": "2026-08-26",
+          "geometry_kind": "osm",
+          "osm_name": "별내선 연장",
+          "nearby_stations": [],
+          "research_row": 30
+        },
+        {
+          "id": "line8-ext-2",
+          "from": "모란역",
+          "to": "판교역",
+          "kind": "도시철도",
+          "stage": 2,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "비전성남(성남시 시정소식지) — '집 앞에서 바로 타는 지하철' 시대 연다!(2026-07-09)",
+              "url": "https://snvision.seongnam.go.kr/23043"
+            },
+            {
+              "title": "비전성남(성남시 시정소식지) — 지하철 8호선 모란~판교 연장, 예비타당성조사 대상사업 선정(2026-03-30)",
+              "url": "https://snvision.seongnam.go.kr/22591"
+            },
+            {
+              "title": "경기도의회 제392회 제2차 건설교통위원회 회의록(2026-07-21, 철도항만물류국 업무보고)",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            }
+          ],
+          "as_of": "2026-07-21",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 31
+        }
+      ]
+    },
+    {
+      "id": "pangyo-opo",
+      "name": "판교오포선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "pangyo-opo-1",
+          "from": "판교역",
+          "to": "오포",
+          "kind": "경전철",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "경기도 — 제2차 도시철도망 구축계획 관련 언론브리핑 (2025-12-12)",
+              "url": "https://gnews.gg.go.kr/news/news_detail_m.do?number=202512120856048508C117&s_code=C117"
+            }
+          ],
+          "as_of": "2025-12-12",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 32
+        }
+      ]
+    },
+    {
+      "id": "goyang-eunpyeong",
+      "name": "고양은평선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "goyang-eunpyeong-1",
+          "from": "새절역",
+          "to": "고양시청역",
+          "kind": "광역철도",
+          "stage": 4,
+          "target_open": "2031-12",
+          "sources": [
+            {
+              "title": "3기 신도시 누리집 보도자료 — LH, 고양창릉에 '고양은평선 광역철도' 본격 추진(2026.09.30.)",
+              "url": "https://xn--3-3u6ey6lv7rsa.kr/kor/CMS/Board/Board.do?board_seq=516&mCode=MN024&mgr_seq=12&mode=view&page=1"
+            },
+            {
+              "title": "경기도의회 제392회 제2차 건설교통위원회 회의록(2026.07.21.) — 철도항만물류국 업무보고",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            },
+            {
+              "title": "대한민국 정책브리핑 — 고양은평선 광역철도 기본계획 승인…오는 2031년 개통(2024.12.03.)",
+              "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148936986"
+            }
+          ],
+          "as_of": "2026-09-30",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 33
+        }
+      ]
+    },
+    {
+      "id": "seobu",
+      "name": "서부선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "seobu-1",
+          "from": "새절역",
+          "to": "서울대입구역",
+          "kind": "경전철",
+          "stage": 2,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "서울특별시 공고 제2026-3225호 — 서부선 도시철도 민간투자사업 제3자 제안 재공고(2026-11-26)",
+              "url": "https://www.seoul.go.kr/news/news_notice.do?nttNo=470975"
+            },
+            {
+              "title": "서울시 — 다시, 강북전성시대 2.0 기자설명회 자료(PDF 작성일 2026-02-13)",
+              "url": "https://uri.seoul.go.kr/resources/morenCMS/site/web/file/%EB%8B%A4%EC%8B%9C%EA%B0%95%EB%B6%81%EC%A0%84%EC%84%B1%EC%8B%9C%EB%8C%802.0_%EA%B8%B0%EC%9E%90%EC%84%A4%EB%AA%85%ED%9A%8C.pdf"
+            },
+            {
+              "title": "서울시의회 면목선 건설사업 조속 추진 특별위원회 활동결과보고서(2026.2., 참고3 노선별 추진 현황은 2025.3월말 기준)",
+              "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0070802.pdf?time=20260608112528"
+            }
+          ],
+          "as_of": "2026-11-26",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 34
+        }
+      ]
+    },
+    {
+      "id": "myeonmok",
+      "name": "면목선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "myeonmok-1",
+          "from": "청량리역",
+          "to": "신내역",
+          "kind": "경전철",
+          "stage": 2,
+          "target_open": "2033",
+          "sources": [
+            {
+              "title": "서울시의회 면목선 건설사업 조속 추진을 위한 특별위원회 활동결과보고서 (2026-02)",
+              "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0070802.pdf?time=20260608112528"
+            },
+            {
+              "title": "서울시 — 다시 강북전성시대 2.0 기자설명회 자료 (2026-02)",
+              "url": "https://uri.seoul.go.kr/resources/morenCMS/site/web/file/%EB%8B%A4%EC%8B%9C%EA%B0%95%EB%B6%81%EC%A0%84%EC%84%B1%EC%8B%9C%EB%8C%802.0_%EA%B8%B0%EC%9E%90%EC%84%A4%EB%AA%85%ED%9A%8C.pdf"
+            },
+            {
+              "title": "서울시 2026 주요 업무계획 (2026-02)",
+              "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0070803.pdf?time=20260623134536"
+            }
+          ],
+          "as_of": "2026-02",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 35
+        }
+      ]
+    },
+    {
+      "id": "nangok",
+      "name": "난곡선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "nangok-1",
+          "from": "보라매공원",
+          "to": "난향동",
+          "kind": "경전철",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "서울특별시 교통 — 제2차 서울특별시 도시철도망 구축계획 고시 안내",
+              "url": "https://news.seoul.go.kr/traffic/archives/506085"
+            },
+            {
+              "title": "서울특별시의회 면목선 건설사업 조속 추진을 위한 특별위원회 활동결과보고서(2026.2.) — 참고3 도시철도 노선별 사업 추진 현황(2025.3월말 기준)",
+              "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0070802.pdf?time=20260608112528"
+            },
+            {
+              "title": "내 손안에 서울 — 알아두면 도움되는 교통상식(233) 차기 경전철 4개 노선",
+              "url": "https://mediahub.seoul.go.kr/news/article/newsArticlePrintPopup.do?articleNo=2006868"
+            }
+          ],
+          "as_of": "2026-02",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 36
+        }
+      ]
+    },
+    {
+      "id": "mokdong",
+      "name": "목동선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "mokdong-1",
+          "from": "신월동",
+          "to": "당산역",
+          "kind": "경전철",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "서울시 보도자료 — 목동선 경전철 사업, 경제성·지역 주민 모두 만족하는 노선으로 재추진(2024-07-11)",
+              "url": "https://www.seoul.go.kr/news/news_report.do?nttNo=415662"
+            }
+          ],
+          "as_of": "2024-07-11",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 37
+        }
+      ]
+    },
+    {
+      "id": "gangbuk-hoengdan",
+      "name": "강북횡단선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "gangbuk-hoengdan-1",
+          "from": "목동역",
+          "to": "청량리역",
+          "kind": "경전철",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "서울시 설명자료 — 서울시 도시철도망 계획 1년 반 늑장…강북횡단선 등 차질 우려 관련 (2026-10-16)",
+              "url": "https://mediahub.seoul.go.kr/archives/2019744"
+            },
+            {
+              "title": "서울시의회 면목선 건설사업 조속 추진을 위한 특별위원회 활동결과보고서 (2026-02)",
+              "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0070802.pdf?time=20260608112528"
+            },
+            {
+              "title": "서울시 내 손안에 서울 — 예비타당성조사 앞둔 경전철 4개 노선에 거는 기대",
+              "url": "https://mediahub.seoul.go.kr/news/article/newsArticlePrintPopup.do?articleNo=2006868"
+            }
+          ],
+          "as_of": "2026-10-16",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 38
+        }
+      ]
+    },
+    {
+      "id": "incheon2-ext",
+      "name": "인천 2호선 연장",
+      "videos": [],
+      "sections": [
+        {
+          "id": "incheon2-ext-1",
+          "from": "독정역",
+          "to": "고양 중산지구",
+          "kind": "광역철도",
+          "stage": 2,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "경기도 보도자료 — 인천2호선 고양 연장 예타 통과 협조 요청 서한 전달(2026.11.11.)",
+              "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s017&number=71958"
+            },
+            {
+              "title": "인천광역시 공약 자료 — 13-7. 인천2호선 고양시 연장",
+              "url": "https://www.incheon.go.kr/humanframe/theme/mayor_8/data/elect/13-7.%20%EC%9D%B8%EC%B2%9C2%ED%98%B8%EC%84%A0%20%EA%B3%A0%EC%96%91%EC%8B%9C%20%EC%97%B0%EC%9E%A5.pdf"
+            }
+          ],
+          "as_of": "2026-11-11",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 39
+        },
+        {
+          "id": "incheon2-ext-2",
+          "from": "인천대공원 방면",
+          "to": "논현",
+          "kind": "도시철도",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "인천광역시 보도자료 — 제2차 도시철도망구축계획 확정, 7개 노선 123.96㎞(2026-02-13)",
+              "url": "https://www.incheon.go.kr/mayor_9/MA05010000/view?beginDt=&curPage=92&endDt=&repSeq=DOM_0000000014168594&srchMainManagerDeptNm=&srchRepContents=&srchRepTitle="
+            }
+          ],
+          "as_of": "2026-02-13",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 40
+        }
+      ]
+    },
+    {
+      "id": "incheon-loop3",
+      "name": "인천 순환3호선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "incheon-loop3-1",
+          "from": "송도달빛축제공원역",
+          "to": "검단신도시",
+          "kind": "도시철도",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "인천시 보도자료 — 인천 도시철도 사통팔달 교통망 완성(제2차 도시철도망구축계획 확정) (2026-02-13)",
+              "url": "https://www.incheon.go.kr/mayor_9/MA05010000/view?beginDt=&curPage=92&endDt=&repSeq=DOM_0000000014168594&srchMainManagerDeptNm=&srchRepContents=&srchRepTitle="
+            },
+            {
+              "title": "인천시 설명자료 — 인천1호선 송도8공구 연장 및 인천 순환3호선 통합 추진 우려 (2026-02-13)",
+              "url": "https://www.incheon.go.kr/IC010205/view?curPage=126&repSeq=DOM_0000000014168612"
+            }
+          ],
+          "as_of": "2026-02-13",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 41
+        }
+      ]
+    },
+    {
+      "id": "dongtan-tram",
+      "name": "동탄 트램",
+      "videos": [],
+      "sections": [
+        {
+          "id": "dongtan-tram-1",
+          "from": "망포역·병점역",
+          "to": "방교동·차량기지",
+          "kind": "트램",
+          "stage": 4,
+          "target_open": "2031-12",
+          "sources": [
+            {
+              "title": "화성특례시 보도자료 — 동탄 도시철도 우선시공분 착수식 개최(2026.11.02.)",
+              "url": "https://www.hscity.go.kr/www/user/bbs/BD_selectBbs.do?q_bbsCode=1051&q_bbscttSn=20261102155554023"
+            },
+            {
+              "title": "경기도의회 보도자료 — 신미숙 의원, 동탄트램 우선시공 착수 환영(2026.11.04.)",
+              "url": "https://www.ggc.go.kr/site/main/xb/lwmkr/lawmakerpressrelease/298968"
+            }
+          ],
+          "as_of": "2026-11-04",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 42
+        },
+        {
+          "id": "dongtan-tram-2",
+          "from": "방교동",
+          "to": "오산역",
+          "kind": "트램",
+          "stage": 3,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "토지이음 고시정보 — 동탄 도시철도 건설사업 기본계획(변경) 승인(대광위 고시 제2024-12호, 2024-12-03)",
+              "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?chrgorg=&enddt=&geul_yn=&gihyung_yn=&gosino=&mobile_yn=&pageNo=112&prj_cat_cd=&prj_nm=&selSggCd=4159011600&select2=4159011600&select_3=&seq=600721&silsi_yn=&startdt=&zonenm="
+            },
+            {
+              "title": "화성시 — 동탄 도시철도(트램) 사업 안내(게시일 미표기)",
+              "url": "https://www.hscity.go.kr/www/partInfo/trnsport/railPrjtInfo/dongtantramInfo.jsp"
+            },
+            {
+              "title": "경기도의회 보도자료 — 신미숙 의원, 동탄트램 우선시공 착수 환영(2026-11-04)",
+              "url": "https://www.ggc.go.kr/site/main/xb/lwmkr/lawmakerpressrelease/298968"
+            }
+          ],
+          "as_of": "2026-11-04",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 43
+        }
+      ]
+    },
+    {
+      "id": "suwon1",
+      "name": "수원 도시철도 1호선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "suwon1-1",
+          "from": "수원역",
+          "to": "한일타운 인근",
+          "kind": "트램",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "경기도 — 제2차 도시철도망 구축계획 관련 언론브리핑 (2025-12-12)",
+              "url": "https://gnews.gg.go.kr/news/news_detail_m.do?number=202512120856048508C117&s_code=C117"
+            },
+            {
+              "title": "경기도의회 제388회(임시회) 건설교통위원회 회의록 제2호 (2026-02-09)",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15514&spkrId=10509"
+            }
+          ],
+          "as_of": "2026-02-09",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 44
+        }
+      ]
+    },
+    {
+      "id": "seongnam1",
+      "name": "성남 도시철도 1호선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "seongnam1-1",
+          "from": "판교역",
+          "to": "상대원동 성남산업단지",
+          "kind": "트램",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "경기도 브리핑 — 제2차 경기도 도시철도망 구축계획(2026~2035) 승인·고시(2025.12.12.)",
+              "url": "https://gnews.gg.go.kr/news/news_detail_m.do?number=202512120856048508C117&s_code=C117"
+            }
+          ],
+          "as_of": "2025-12-12",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 45
+        }
+      ]
+    },
+    {
+      "id": "seongnam2",
+      "name": "성남 도시철도 2호선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "seongnam2-1",
+          "from": "금토동",
+          "to": "정자역",
+          "kind": "트램",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "경기도 — 제2차 도시철도망 구축계획 관련 언론브리핑(2025-12-12)",
+              "url": "https://gnews.gg.go.kr/news/news_detail_m.do?number=202512120856048508C117&s_code=C117"
+            }
+          ],
+          "as_of": "2025-12-12",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 46
+        }
+      ]
+    },
+    {
+      "id": "ui-sinseol-ext",
+      "name": "우이신설선 연장",
+      "videos": [],
+      "sections": [
+        {
+          "id": "ui-sinseol-ext-1",
+          "from": "솔밭공원역",
+          "to": "방학역",
+          "kind": "경전철",
+          "stage": 5,
+          "target_open": "2032",
+          "sources": [
+            {
+              "title": "서울시 — '우이신설 연장선' 사업 본격화 (2025-09-17)",
+              "url": "https://news.seoul.go.kr/citybuild/archives/528900"
+            },
+            {
+              "title": "서울시 내 손안에 서울 — 드디어 첫 삽! 우이신설 방학역 연장 (2025-11-25)",
+              "url": "https://mediahub.seoul.go.kr/archives/2016301"
+            },
+            {
+              "title": "서울시 — 다시 강북전성시대 2.0 기자설명회 자료 (2026-02)",
+              "url": "https://uri.seoul.go.kr/resources/morenCMS/site/web/file/%EB%8B%A4%EC%8B%9C%EA%B0%95%EB%B6%81%EC%A0%84%EC%84%B1%EC%8B%9C%EB%8C%802.0_%EA%B8%B0%EC%9E%90%EC%84%A4%EB%AA%85%ED%9A%8C.pdf"
+            },
+            {
+              "title": "서울시 2026 주요 업무계획 (2026-02)",
+              "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0070803.pdf?time=20260623134536"
+            },
+            {
+              "title": "서울시의회 제334회 임시회 교통위원회 도시기반시설본부(도시철도국) 주요업무보고 (2026-02)",
+              "url": "https://ms.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0071025.pdf?time=20260625134803"
+            }
+          ],
+          "as_of": "2026-02",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 47
+        }
+      ]
+    },
+    {
+      "id": "line5-ext",
+      "name": "5호선 연장",
+      "videos": [],
+      "sections": [
+        {
+          "id": "line5-ext-1",
+          "from": "방화역",
+          "to": "김포 한강2 콤팩트시티",
+          "kind": "광역철도",
+          "stage": 2,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "경기도 보도자료 — 서울 5호선 김포검단 연장 예비타당성 조사 통과(2026.03.10.)",
+              "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s017&number=69592&subject_Code=BO01"
+            },
+            {
+              "title": "인천광역시 보도자료 — 서울 5호선 검단 연장 예타 통과(2026.03.12.)",
+              "url": "https://www.incheon.go.kr/IC010205/view?repDt=2026-03-12&repSeq=DOM_0000000014331123"
+            }
+          ],
+          "as_of": "2026-03-12",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 48
+        }
+      ]
+    },
+    {
+      "id": "incheon1-ext",
+      "name": "인천 1호선 연장",
+      "videos": [],
+      "sections": [
+        {
+          "id": "incheon1-ext-1",
+          "from": "송도달빛축제공원역",
+          "to": "송도 8공구",
+          "kind": "도시철도",
+          "stage": 2,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "인천광역시 설명자료 — '인천1호선 송도8공구 연장 및 인천 순환3호선 통합 추진 우려'에 대한 설명자료(2026-02-13)",
+              "url": "https://www.incheon.go.kr/IC010205/view?curPage=126&repSeq=DOM_0000000014168612"
+            },
+            {
+              "title": "인천광역시의회 제312회 임시회 제1차 환경교통위원회 회의록(2026-07-20)",
+              "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2600352372631623&collection=minutes"
+            }
+          ],
+          "as_of": "2026-07-20",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 49
+        }
+      ]
+    },
+    {
+      "id": "seobu-express",
+      "name": "서부권 광역급행철도",
+      "videos": [],
+      "sections": [
+        {
+          "id": "seobu-express-1",
+          "from": "김포 장기",
+          "to": "부천종합운동장",
+          "kind": "GTX",
+          "stage": 2,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "경기도 — 수도권 광역급행철도(GTX) 사업 현황",
+              "url": "https://web1.gg.go.kr/contents/contents.do?ciIdx=497&menuId=1850"
+            },
+            {
+              "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            }
+          ],
+          "as_of": "2026-07-21",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 50
+        }
+      ]
+    },
+    {
+      "id": "wirye-gwacheon",
+      "name": "위례과천선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "wirye-gwacheon-1",
+          "from": "정부과천청사",
+          "to": "압구정·법조타운",
+          "kind": "광역철도",
+          "stage": 2,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "과천시 — 과천위례선 주암역, 과천대로역 신설(추진 경과)",
+              "url": "https://www.gccity.go.kr/portal/contents.do?mId=0305020400"
+            },
+            {
+              "title": "경기도 교통정보센터 게시판 — [과천시청] 위례과천선 주민 설명회 개최(2026.08.19.)",
+              "url": "https://gits.gg.go.kr/web/newboard/3386.do?idx=201402691&mode=view"
+            },
+            {
+              "title": "경기도의회 제392회 제2차 건설교통위원회 회의록(2026.07.21.) — 철도항만물류국 업무보고",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            }
+          ],
+          "as_of": "2026-08-19",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 51
+        }
+      ]
+    },
+    {
+      "id": "wirye-samdong",
+      "name": "위례삼동선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "wirye-samdong-1",
+          "from": "위례신도시",
+          "to": "광주 삼동역",
+          "kind": "광역철도",
+          "stage": 2,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "비전성남(성남시 시정소식지) — 지하철 8호선 모란~판교 연장, 예비타당성조사 대상사업 선정(2026-03-30)",
+              "url": "https://snvision.seongnam.go.kr/22591"
+            },
+            {
+              "title": "비전성남(성남시 시정소식지) — '집 앞에서 바로 타는 지하철' 시대 연다!(2026-07-09)",
+              "url": "https://snvision.seongnam.go.kr/23043"
+            }
+          ],
+          "as_of": "2026-07-09",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 52
+        }
+      ]
+    },
+    {
+      "id": "yongmun-hongcheon",
+      "name": "용문홍천선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "yongmun-hongcheon-1",
+          "from": "양평 용문역",
+          "to": "강원 홍천",
+          "kind": "광역철도",
+          "stage": 2,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "경기도 보도자료 — '용문~홍천 광역철도' 예비타당성조사 통과 (2025-12-23)",
+              "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s017&number=68836"
+            },
+            {
+              "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            }
+          ],
+          "as_of": "2026-07-21",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 53
+        }
+      ]
+    },
+    {
+      "id": "suin-bundang-ext",
+      "name": "수인분당선 연장",
+      "videos": [],
+      "sections": [
+        {
+          "id": "suin-bundang-ext-1",
+          "from": "기흥역",
+          "to": "오산",
+          "kind": "광역철도",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "화성시의회 제253회 임시회 제3차 도시건설위원회 회의록(2026.07.23.)",
+              "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2584307409094187&collection=minutes"
+            }
+          ],
+          "as_of": "2026-07-23",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 54
+        }
+      ]
+    },
+    {
+      "id": "suseo-gwangju",
+      "name": "수서광주선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "suseo-gwangju-1",
+          "from": "수서역",
+          "to": "경기광주역",
+          "kind": "일반철도",
+          "stage": 5,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "경기도의회 제392회 제2차 건설교통위원회 회의록(2026-07-21, 철도항만물류국 업무보고)",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            },
+            {
+              "title": "국가철도공단 사업소개 — 일반철도 추진 현황(공사 중인 사업 12개, 게시일 미표기)",
+              "url": "https://www.kr.or.kr/sub/info.do?m=05010301"
+            }
+          ],
+          "as_of": "2026-07-21",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 55
+        }
+      ]
+    },
+    {
+      "id": "gyeonggang-ext",
+      "name": "경강선 연장",
+      "videos": [],
+      "sections": [
+        {
+          "id": "gyeonggang-ext-1",
+          "from": "여주역",
+          "to": "서원주역",
+          "kind": "일반철도",
+          "stage": 5,
+          "target_open": "2028",
+          "sources": [
+            {
+              "title": "국가철도공단 — 일반·광역철도 건설 연혁(착공·개통일 표)",
+              "url": "https://www.kr.or.kr/sub/info.do?m=05010102"
+            },
+            {
+              "title": "강원특별자치도 도지사 공약사업 관리카드 4-88 여주~원주 복선전철 건설 (2025-09 현재)",
+              "url": "https://state.gwd.go.kr/page/gwprovin/download/pledge/2025/03/4-88.pdf"
+            },
+            {
+              "title": "국가철도공단 — 일반철도 사업계획(공사 중인 사업 표)",
+              "url": "https://www.kr.or.kr/sub/info.do?m=05010301"
+            },
+            {
+              "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            }
+          ],
+          "as_of": "2025-09",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 56
+        }
+      ]
+    },
+    {
+      "id": "poseung-pyeongtaek",
+      "name": "포승평택선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "poseung-pyeongtaek-1",
+          "from": "안중역",
+          "to": "포승(평택항)",
+          "kind": "일반철도",
+          "stage": 3,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "경기도의회 제392회 제2차 건설교통위원회 회의록(2026.07.21.) — 철도항만물류국 업무보고",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            },
+            {
+              "title": "국가철도공단 — 주요 철도건설 연혁(착공일·개통일)",
+              "url": "https://www.kr.or.kr/sub/info.do?m=05010102"
+            },
+            {
+              "title": "철도산업정보센터(KRIC) 철도뉴스 — 평택선 '안중-포승' 조기 추진되나(철도경제, 2024.12.10.)",
+              "url": "https://www.kric.go.kr/jsp/board/portal/sub01/railNewsDetail.jsp?p_id1=M01060101&p_id2=597091&p_id3=2024.12.10"
+            }
+          ],
+          "as_of": "2026-07-21",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 57
+        }
+      ]
+    },
+    {
+      "id": "incheon-ktx",
+      "name": "인천발 KTX 직결선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "incheon-ktx-1",
+          "from": "수인분당선 어천역 부근",
+          "to": "경부고속선",
+          "kind": "일반철도",
+          "stage": 5,
+          "target_open": "2026",
+          "sources": [
+            {
+              "title": "화성시의회 제253회 제3차 도시건설위원회 회의록(2026-07-23, 2026년도 주요업무계획 보고)",
+              "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2584307409094187&collection=minutes"
+            },
+            {
+              "title": "국가철도공단 사업소개 — 고속철도 추진 현황(게시일 미표기)",
+              "url": "https://www.kr.or.kr/sub/info.do?m=05010201"
+            },
+            {
+              "title": "국가철도공단 사업소개 — 고속철도 주요사업현황('26.9월 기준)",
+              "url": "https://www.kr.or.kr/sub/info.do?m=05010202"
+            },
+            {
+              "title": "경기도의회 제392회 제2차 건설교통위원회 회의록(2026-07-21, 철도항만물류국 업무보고)",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            }
+          ],
+          "as_of": "2026-09",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 58
+        }
+      ]
+    },
+    {
+      "id": "suwon-ktx",
+      "name": "수원발 KTX 직결선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "suwon-ktx-1",
+          "from": "서정리역",
+          "to": "평택지제역",
+          "kind": "일반철도",
+          "stage": 5,
+          "target_open": "2026",
+          "sources": [
+            {
+              "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            },
+            {
+              "title": "국가철도공단 — 고속철도 사업계획",
+              "url": "https://www.kr.or.kr/sub/info.do?m=05010201"
+            },
+            {
+              "title": "국가철도공단 — 고속철도 주요사업현황",
+              "url": "https://www.kr.or.kr/sub/info.do?m=05010202"
+            }
+          ],
+          "as_of": "2026-09",
+          "geometry_kind": "osm",
+          "osm_name": "평택고속연결선",
+          "nearby_stations": [],
+          "research_row": 59
+        }
+      ]
+    },
+    {
+      "id": "gyeongbu-hsr-quad",
+      "name": "경부고속선 2복선화",
+      "videos": [],
+      "sections": [
+        {
+          "id": "gyeongbu-hsr-quad-1",
+          "from": "평택",
+          "to": "오송",
+          "kind": "일반철도",
+          "stage": 5,
+          "target_open": "2028",
+          "sources": [
+            {
+              "title": "경기도의회 제392회 제2차 건설교통위원회 회의록(2026.07.21.) — 철도항만물류국 업무보고",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            },
+            {
+              "title": "국가철도공단 — 고속철도 주요사업현황('26.9월 기준)",
+              "url": "https://www.kr.or.kr/sub/info.do?m=05010202"
+            }
+          ],
+          "as_of": "2026-09",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 60
+        }
+      ]
+    },
+    {
+      "id": "gimpo-gold-hagun-ext",
+      "name": "김포골드라인 학운 연장",
+      "videos": [],
+      "sections": [
+        {
+          "id": "gimpo-gold-hagun-ext-1",
+          "from": "양촌역",
+          "to": "검단오류역",
+          "kind": "경전철",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "경기도 — 제2차 도시철도망 구축계획 관련 언론브리핑(2025-12-12)",
+              "url": "https://gnews.gg.go.kr/news/news_detail_m.do?number=202512120856048508C117&s_code=C117"
+            }
+          ],
+          "as_of": "2025-12-12",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 61
+        }
+      ]
+    },
+    {
+      "id": "dongbaek-sinbong",
+      "name": "동백신봉선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "dongbaek-sinbong-1",
+          "from": "동백역",
+          "to": "신봉",
+          "kind": "경전철",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "경기도 — 제2차 도시철도망 구축계획 관련 언론브리핑 (2025-12-12)",
+              "url": "https://gnews.gg.go.kr/news/news_detail_m.do?number=202512120856048508C117&s_code=C117"
+            }
+          ],
+          "as_of": "2025-12-12",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 62
+        }
+      ]
+    },
+    {
+      "id": "deokjeong-okjeong",
+      "name": "덕정옥정선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "deokjeong-okjeong-1",
+          "from": "덕정역",
+          "to": "옥정역",
+          "kind": "도시철도",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "경기도 브리핑 — 제2차 경기도 도시철도망 구축계획(2026~2035) 승인·고시(2025.12.12.)",
+              "url": "https://gnews.gg.go.kr/news/news_detail_m.do?number=202512120856048508C117&s_code=C117"
+            }
+          ],
+          "as_of": "2025-12-12",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 63
+        }
+      ]
+    },
+    {
+      "id": "gajwa-siksa",
+      "name": "가좌식사선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "gajwa-siksa-1",
+          "from": "고양 가좌지구",
+          "to": "식사지구",
+          "kind": "트램",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "경기도 — 제2차 도시철도망 구축계획 관련 언론브리핑(2025-12-12)",
+              "url": "https://gnews.gg.go.kr/news/news_detail_m.do?number=202512120856048508C117&s_code=C117"
+            },
+            {
+              "title": "경기도의회 제392회 제2차 건설교통위원회 회의록(2026-07-21, 철도항만물류국 업무보고)",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            }
+          ],
+          "as_of": "2026-07-21",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 64
+        }
+      ]
+    },
+    {
+      "id": "daegok-goyang-siksa",
+      "name": "대곡고양시청식사선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "daegok-goyang-siksa-1",
+          "from": "대곡역",
+          "to": "식사지구",
+          "kind": "트램",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "경기도 — 제2차 도시철도망 구축계획 관련 언론브리핑 (2025-12-12)",
+              "url": "https://gnews.gg.go.kr/news/news_detail_m.do?number=202512120856048508C117&s_code=C117"
+            },
+            {
+              "title": "고양시의회 제302회(임시회) 본회의 회의록 제2호 (2026-03-06)",
+              "url": "https://goyangcouncil.go.kr/viewer/minutes.do?con_idx_sch=187&mem_sch=08140&schwrd=&uid=15491"
+            }
+          ],
+          "as_of": "2026-03-06",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 65
+        }
+      ]
+    },
+    {
+      "id": "wolgot-baegot",
+      "name": "월곶배곧선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "wolgot-baegot-1",
+          "from": "월곶역",
+          "to": "배곧 R&D",
+          "kind": "트램",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "경기도 브리핑 — 제2차 경기도 도시철도망 구축계획(2026~2035) 승인·고시(2025.12.12.)",
+              "url": "https://gnews.gg.go.kr/news/news_detail_m.do?number=202512120856048508C117&s_code=C117"
+            },
+            {
+              "title": "경기도의회 제392회 제2차 건설교통위원회 회의록(2026.07.21.) — 철도항만물류국 업무보고",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            }
+          ],
+          "as_of": "2026-07-21",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 66
+        }
+      ]
+    },
+    {
+      "id": "yongin-everline-gwanggyo-ext",
+      "name": "용인경전철 광교 연장",
+      "videos": [],
+      "sections": [
+        {
+          "id": "yongin-everline-gwanggyo-ext-1",
+          "from": "기흥역",
+          "to": "광교중앙역",
+          "kind": "경전철",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "경기도 — 제2차 도시철도망 구축계획 관련 언론브리핑(2025-12-12)",
+              "url": "https://gnews.gg.go.kr/news/news_detail_m.do?number=202512120856048508C117&s_code=C117"
+            },
+            {
+              "title": "경기도의회 제392회 제2차 건설교통위원회 회의록(2026-07-21, 철도항만물류국 업무보고)",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            }
+          ],
+          "as_of": "2026-07-21",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 67
+        }
+      ]
+    },
+    {
+      "id": "yonghyeon-seochang",
+      "name": "용현서창선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "yonghyeon-seochang-1",
+          "from": "용현",
+          "to": "서창",
+          "kind": "도시철도",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "인천시 보도자료 — 인천 도시철도 사통팔달 교통망 완성(제2차 도시철도망구축계획 확정) (2026-02-13)",
+              "url": "https://www.incheon.go.kr/mayor_9/MA05010000/view?beginDt=&curPage=92&endDt=&repSeq=DOM_0000000014168594&srchMainManagerDeptNm=&srchRepContents=&srchRepTitle="
+            },
+            {
+              "title": "인천광역시의회 제312회(임시회) 환경교통위원회 회의록 제1호 (2026-07-20)",
+              "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2600352372631623&collection=minutes"
+            }
+          ],
+          "as_of": "2026-07-20",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 68
+        }
+      ]
+    },
+    {
+      "id": "songdo-tram",
+      "name": "송도트램",
+      "videos": [],
+      "sections": [
+        {
+          "id": "songdo-tram-1",
+          "from": "송도국제도시",
+          "to": "송도국제도시",
+          "kind": "트램",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "인천광역시 보도자료 — 제2차 인천 도시철도망 구축계획 확정, 7개 노선(2026.02.13.)",
+              "url": "https://www.incheon.go.kr/mayor_9/MA05010000/view?beginDt=&curPage=92&endDt=&repSeq=DOM_0000000014168594&srchMainManagerDeptNm=&srchRepContents=&srchRepTitle="
+            },
+            {
+              "title": "인천광역시의회 제312회 임시회 제1차 환경교통위원회 회의록(2026.07.20.)",
+              "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2600352372631623&collection=minutes"
+            }
+          ],
+          "as_of": "2026-07-20",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 69
+        }
+      ]
+    },
+    {
+      "id": "bupyeong-yeonanbudu",
+      "name": "부평연안부두선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "bupyeong-yeonanbudu-1",
+          "from": "부평",
+          "to": "연안부두",
+          "kind": "트램",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "인천광역시 보도자료 — 제2차 도시철도망구축계획 확정, 7개 노선 123.96㎞(2026-02-13)",
+              "url": "https://www.incheon.go.kr/mayor_9/MA05010000/view?beginDt=&curPage=92&endDt=&repSeq=DOM_0000000014168594&srchMainManagerDeptNm=&srchRepContents=&srchRepTitle="
+            }
+          ],
+          "as_of": "2026-02-13",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 70
+        }
+      ]
+    },
+    {
+      "id": "yeongjong-tram",
+      "name": "영종트램",
+      "videos": [],
+      "sections": [
+        {
+          "id": "yeongjong-tram-1",
+          "from": "영종국제도시",
+          "to": "영종국제도시",
+          "kind": "트램",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "인천시 보도자료 — 인천 도시철도 사통팔달 교통망 완성(제2차 도시철도망구축계획 확정) (2026-02-13)",
+              "url": "https://www.incheon.go.kr/mayor_9/MA05010000/view?beginDt=&curPage=92&endDt=&repSeq=DOM_0000000014168594&srchMainManagerDeptNm=&srchRepContents=&srchRepTitle="
+            }
+          ],
+          "as_of": "2026-02-13",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 71
+        }
+      ]
+    },
+    {
+      "id": "gajwa-songdo",
+      "name": "가좌송도선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "gajwa-songdo-1",
+          "from": "가좌",
+          "to": "송도",
+          "kind": "도시철도",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "인천광역시 보도자료 — 제2차 인천 도시철도망 구축계획 확정, 7개 노선(2026.02.13.)",
+              "url": "https://www.incheon.go.kr/mayor_9/MA05010000/view?beginDt=&curPage=92&endDt=&repSeq=DOM_0000000014168594&srchMainManagerDeptNm=&srchRepContents=&srchRepTitle="
+            }
+          ],
+          "as_of": "2026-02-13",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 72
+        }
+      ]
+    },
+    {
+      "id": "pyeongtaek-bubal",
+      "name": "평택부발선",
+      "videos": [],
+      "sections": [
+        {
+          "id": "pyeongtaek-bubal-1",
+          "from": "평택",
+          "to": "이천 부발",
+          "kind": "일반철도",
+          "stage": 1,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "경기도의회 제392회 제2차 건설교통위원회 회의록(2026-07-21, 철도항만물류국 업무보고)",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            },
+            {
+              "title": "KDI 예비타당성조사보고서 — 평택~부발 단선전철(2025-06-30)",
+              "url": "https://www.kdi.re.kr/research/reportView?pub_no=19042"
+            }
+          ],
+          "as_of": "2026-07-21",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 73
+        }
+      ]
+    },
+    {
+      "id": "dongtan-cheongju-airport",
+      "name": "동탄청주공항 광역철도",
+      "videos": [],
+      "sections": [
+        {
+          "id": "dongtan-cheongju-airport-1",
+          "from": "동탄",
+          "to": "청주공항",
+          "kind": "광역철도",
+          "stage": 2,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "화성시의회 제253회(임시회) 도시건설위원회 회의록 제3차 (2026-07-23, 국회도서관 뷰어)",
+              "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2584307409094187&collection=minutes"
+            },
+            {
+              "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
+              "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            }
+          ],
+          "as_of": "2026-07-23",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 74
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+SAVE TO: docs/images/plan-architecture.png
+
+CONTENT: system architecture in three horizontal lanes stacked top to bottom, each lane a thin outlined frame with a lane label at its left.
+Lane 1 label "Collect (manual, monthly)": boxes left to right joined by arrows: "codex exec" / "gemini -p" (two small boxes stacked) -> "research/" -> "Claude verify" -> cylinder "data/lines.json".
+Lane 2 label "Geometry pipeline (Python)": boxes left to right joined by arrows: "Overpass API" -> "overpass" -> "geometry" (second line "join · simplify · split by section") -> "transfers" (second line "match existing stations") -> "export". A cylinder "data/raw" (second line "gitignored", dashed outline) sits under "overpass" with an arrow from it. A cylinder "station coords CSV" has an arrow into "transfers". A small box "approx" (second line "lines missing in OSM") has an arrow into "export".
+Lane 3 label "Web (Next.js static)": cylinder "public/data" (second line "GeoJSON · JSON, committed") -> box "RailMap" -> box "LayerPanel" -> box "LineDetail" -> box "OpeningTimeline" -> box "Vercel".
+Cross-lane arrows: from "export" in lane 2 down to "public/data" in lane 3; from "data/lines.json" in lane 1 down to "public/data" in lane 3.
+Bottom-right small note box: "No external calls at build time".

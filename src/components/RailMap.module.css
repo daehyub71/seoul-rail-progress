@@ -1,0 +1,9 @@
+/* 지도 영역 — 자리(.stage-map)는 globals.css 가 정하고, 여기서는 Leaflet 안쪽만 다듬는다. */
+.map {
+  width: 100%;
+  height: 100%;
+  background: #0e1116;
+}
+
+/* 확대·축소 버튼의 높이는 globals.css(.stage .leaflet-bottom.leaflet-right)가 정한다 —
+   여기서 또 올리면 두 값이 더해져 넓은 화면에서 버튼이 구간 상세 패널 밑에 깔린다. */

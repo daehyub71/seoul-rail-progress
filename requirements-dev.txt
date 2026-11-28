@@ -1,0 +1,4 @@
+# 개발 의존성 (PLAN §5 합의: ruff, mypy, pytest)
+ruff>=0.8
+mypy>=1.13
+pytest>=8.3

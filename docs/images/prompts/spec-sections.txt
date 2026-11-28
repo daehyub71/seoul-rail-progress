@@ -1,0 +1,12 @@
+SAVE TO: docs/images/spec-sections.png
+
+CONTENT: a schematic transit diagram showing that ONE new rail line is split into sections, each with its own status and opening target. Hypothetical example, not a real map.
+Background layer: two existing lines drawn as thin muted grey #9CA3AF solid lines, one horizontal near the top third labeled "Existing Line 1" and one vertical on the right third labeled "Existing Line 2".
+Foreground: one long new line in dark blue #1E3A8A running left to right across the middle, with five small station dots. It is divided into three consecutive sections, each drawn in a different line style:
+  left section: thick solid line, with a label box above it reading "Section 1" second line "Under construction" third line "Opens 2027"
+  middle section: dashed line, label box "Section 2" second line "Approved plan" third line "Opens 2031"
+  right section: light dotted line, label box "Section 3" second line "Concept" third line "Opens TBD"
+Put a short vertical tick at each boundary between sections.
+Where the new line crosses "Existing Line 2", draw a larger ring marker in accent red #B91C1C labeled "Transfer station".
+Bottom-left legend box with three rows, each a short line sample and a label: thick solid "Under construction", dashed "Approved plan", dotted "Concept".
+Top-left small label: "New Line A (example)".
