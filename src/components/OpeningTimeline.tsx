@@ -116,7 +116,7 @@ export default function OpeningTimeline({
                       {/* 줄의 클릭 처리 하나로 모은다 — 버튼의 클릭·Enter 가 줄로 올라간다 */}
                       <button
                         type="button"
-                        className="cursor-pointer border-0 bg-transparent p-0 text-left font-[inherit] text-ink"
+                        className="cursor-pointer border-0 bg-transparent p-0 text-left font-[inherit] text-ink max-[720px]:min-h-7"
                       >
                         {rangeText(flat)}
                       </button>

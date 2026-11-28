@@ -232,6 +232,9 @@ describe("SectionDetail", () => {
     fireEvent.keyDown(detail(), { key: "Escape" });
     expect(dispatch).toHaveBeenCalledTimes(2);
     expect(dispatch).toHaveBeenLastCalledWith({ type: "section/clear" });
+    // 초점이 패널 밖(지도 등)에 있어도 Escape 로 닫힌다
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(dispatch).toHaveBeenCalledTimes(3);
   });
 
   it("공정률 숫자(%)를 쓰지 않는다", () => {

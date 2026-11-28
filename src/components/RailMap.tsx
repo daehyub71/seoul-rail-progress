@@ -88,6 +88,19 @@ function pointIcon(name: string, tier: Tier): L.DivIcon {
   });
 }
 
+/**
+ * 표식을 누르는 처리 — Leaflet 은 표식에서 Enter 를 눌러도 click 을 내지 않으므로(keypress 만 낸다)
+ * 키보드로도 같은 일을 하게 둘을 함께 건다.
+ */
+function onPress(action: () => void): L.LeafletEventHandlerFnMap {
+  return {
+    click: action,
+    keypress: (event: L.LeafletKeyboardEvent) => {
+      if (event.originalEvent.key === "Enter") action();
+    },
+  };
+}
+
 /** 툴팁을 붙일 자리 — react-leaflet 의 Tooltip 은 레이어 안에서만 붙는다. */
 function Anchor({ at, children }: { at: LatLng; children: React.ReactNode }) {
   return (
@@ -255,7 +268,7 @@ function MapLayers({ sections, sectionFeatures, existing, stations, state, dispa
             key={`station-${station.name}-${side}`}
             position={[station.lat, station.lon]}
             icon={stationIcon(station.name, ring)}
-            eventHandlers={{ click: () => pressStation(station) }}
+            eventHandlers={onPress(() => pressStation(station))}
           >
             {side !== null && (
               <Tooltip
@@ -289,9 +302,9 @@ function MapLayers({ sections, sectionFeatures, existing, stations, state, dispa
           key={`point-${mark.key}`}
           position={mark.at}
           icon={pointIcon(mark.name, mark.tier)}
-          eventHandlers={{
-            click: () => dispatch({ type: "section/select", lineId: mark.lineId, sectionId: mark.sectionId }),
-          }}
+          eventHandlers={onPress(() =>
+            dispatch({ type: "section/select", lineId: mark.lineId, sectionId: mark.sectionId }),
+          )}
         >
           <Tooltip permanent direction="right" offset={[STATION_LABEL_GAP, 0]} className="pill">
             {mark.name}

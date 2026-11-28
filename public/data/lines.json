@@ -693,9 +693,17 @@
           "from": "여의도",
           "to": "서울역",
           "kind": "광역철도",
-          "stage": 2,
+          "stage": 1,
           "target_open": null,
           "sources": [
+            {
+              "title": "대도시권광역교통위원회 — 제4차 대도시권 광역교통시행계획 수도권 대상사업",
+              "url": "https://www.molit.go.kr/mtc/USR/WPGE0201/m_37121/DTL.jsp"
+            },
+            {
+              "title": "머니투데이방송(MTN) — 포스코이앤씨, 신안산선 서울역 연장 '철회'(2026-07-28)",
+              "url": "https://news.mtn.co.kr/news-detail/2026072814280293997"
+            },
             {
               "title": "국토교통부 2025년도 성과관리 시행계획",
               "url": "https://www.evaluation.go.kr/upload2/atch/eval/20250508092732377.pdf"
@@ -705,7 +713,7 @@
               "url": "https://nabo.go.kr/board/file/down.do?fid=33318253"
             }
           ],
-          "as_of": "2025-04",
+          "as_of": "2026-07",
           "geometry_kind": "none",
           "nearby_stations": [],
           "research_row": 8
@@ -829,7 +837,7 @@
           "to": "상계역",
           "kind": "경전철",
           "stage": 5,
-          "target_open": null,
+          "target_open": "2028-08",
           "sources": [
             {
               "title": "서울특별시 보도참고자료 — 동북선 경전철 공사기간 연장 관련(2026-11-19)",

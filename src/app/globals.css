@@ -199,6 +199,8 @@ a { color: inherit; }
     max-height: 55%;
     z-index: 600;
   }
+  /* 좁은 화면에서는 표시 설정 밑의 지도 글자가 비치지 않게 불투명한 바탕을 쓴다 */
+  .slot-panel > section { background: var(--bg); }
   /* 판이 열리면 지도 칸이 좁아 설명 상자가 잘린다 — 같은 내용이 판에 있으므로 상자는 숨긴다 */
   .stage:has(.slot-detail aside) .leaflet-tooltip.callout { display: none; }
   /* 판이 열려 있으면 확대·축소 버튼을 판 위로 올린다 — 판이 버튼을 덮지 않게 */
@@ -229,6 +231,8 @@ a { color: inherit; }
 
 /* 가까운 기존 역 · 점 구간 표식 (Leaflet divIcon) — 흰 점, 고리는 여러 노선과 만남, 점 구간은 등급 모양 고리 */
 .stn-hit { background: transparent; border: 0; }
+/* 누르는 자리는 점보다 넓게(약 30px) — 손가락으로도 누를 수 있게 */
+.stn-hit::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
 .stn-dot {
   position: absolute;
   left: 2px;
@@ -257,6 +261,8 @@ a { color: inherit; }
   box-shadow: none;
   white-space: nowrap;
 }
+/* 역 상자는 구간 설명 상자 위에 불투명하게 얹는다 — 겹쳐도 글자가 비치지 않게 */
+.leaflet-tooltip.callout.station-box { background: var(--bg); z-index: 1; opacity: 1 !important; }
 .leaflet-tooltip.callout.plan { border-style: dashed; border-color: var(--amber-pale); }
 .leaflet-tooltip.callout.idea { border-style: dotted; border-color: var(--amber-pale); }
 .leaflet-tooltip.callout b { display: block; font-size: 14px; }

@@ -5,7 +5,7 @@
  * 데스크톱은 오른쪽 패널, 720px 이하는 아래에서 올라오는 판이다 — 자리는 `.slot-detail` 이 정하고
  * 여기서는 내용과 겉모양만 그린다. 공정률 숫자는 싣지 않는다(단계만).
  */
-import type { KeyboardEvent } from "react";
+import { useEffect } from "react";
 
 import { existingLineColor, existingLineNameOf } from "@/lib/colors";
 import { isExistingVisible } from "@/lib/layers";
@@ -119,20 +119,28 @@ function splitLines(station: NearbyStation): { known: string[]; unknown: string[
 
 export default function SectionDetail({ line, sectionId, state, dispatch }: SectionDetailProps) {
   const section = line?.sections.find((candidate) => candidate.id === sectionId);
+  const open = line !== null && section !== undefined;
+
+  // Escape 는 초점이 어디에 있든(지도 · 노선 버튼 줄) 상세를 닫는다 — 문서에서 듣는다
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") dispatch({ type: "section/clear" });
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open, dispatch]);
+
   if (line === null || section === undefined) return null;
 
   const tier = tierOf(section.stage);
   const geometryNote = GEOMETRY_NOTES[section.geometry_kind];
   const siblings = sectionsOfLine(line);
   const close = () => dispatch({ type: "section/clear" });
-  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-    if (event.key === "Escape") close();
-  };
 
   return (
     <aside
       aria-label="구간 상세"
-      onKeyDown={onKeyDown}
       className="rounded-lg border border-rule bg-card text-ink max-[720px]:rounded-b-none max-[720px]:border-x-0 max-[720px]:border-b-0"
     >
       <header className="sticky top-0 z-10 flex items-start justify-between gap-3 rounded-t-lg border-b border-rule bg-raised px-3.5 py-2.5">
@@ -236,7 +244,7 @@ export default function SectionDetail({ line, sectionId, state, dispatch }: Sect
                           aria-pressed={on}
                           title={on ? `${name} — 지도에 켜져 있음` : `${name} — 눌러서 지도에 켜기`}
                           onClick={() => dispatch({ type: "existing/set", name, on: true })}
-                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-rule px-2 py-px text-[12px] hover:bg-hover ${
+                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-rule px-2 py-px text-[12px] hover:bg-hover max-[720px]:min-h-7 ${
                             on ? "bg-raised text-ink" : "bg-transparent text-muted"
                           }`}
                         >

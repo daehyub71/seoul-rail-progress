@@ -69,7 +69,7 @@ vi.mock("react-leaflet", () => {
     }: {
       position?: unknown;
       icon?: { options?: { html?: string } };
-      eventHandlers?: { click?: () => void };
+      eventHandlers?: { click?: () => void; keypress?: (event: { originalEvent: { key: string } }) => void };
       children?: ReactNode;
     }) => (
       <span
@@ -79,6 +79,7 @@ vi.mock("react-leaflet", () => {
         data-center={JSON.stringify(position)}
         data-html={icon?.options?.html ?? ""}
         onClick={eventHandlers?.click}
+        onKeyPress={(event) => eventHandlers?.keypress?.({ originalEvent: { key: event.key } })}
       >
         {children}
       </span>
@@ -254,6 +255,14 @@ describe("RailMap", () => {
     expect(pill).toHaveTextContent("다솔");
     const dot = markerAt([37.0, 131.02]);
     expect(dot.dataset.html).toContain('data-ring="true"');
+  });
+
+  it("역 표식에 초점을 두고 Enter 를 눌러도 누른 것과 같다 — 다른 키는 아무 일도 하지 않는다", () => {
+    renderMap({ selectedLineId: "garam" });
+    fireEvent.keyPress(markerAt([37.0, 131.02]), { key: "a", charCode: 97 });
+    expect(tooltips("station-box")).toHaveLength(0);
+    fireEvent.keyPress(markerAt([37.0, 131.02]), { key: "Enter", charCode: 13 });
+    expect(tooltips("station-box")[0]).toHaveTextContent("다솔");
   });
 
   it("가까운 기존 역 표식을 누르면 만나는 노선 이름을 상자로 보여 주고 그 노선들을 켠다 — 환승역이라고 쓰지 않는다", () => {
