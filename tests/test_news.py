@@ -369,3 +369,93 @@ def test_news_curl_fetch_raises_oserror_on_failure(monkeypatch: Any) -> None:  #
     monkeypatch.setattr(subprocess, "run", fake_run)
     with pytest.raises(OSError):
         news._curl_fetch("https://example.go.kr/x", "GET")
+
+
+@pytest.mark.parametrize(
+    "publisher",
+    ["", "가" * 41, "공정률 30% 기사"],
+)
+def test_news_check_rejects_bad_publisher(publisher: str) -> None:
+    assert check_candidate(_item(publisher=publisher), {"gtx-a"}, TODAY) is not None
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://1.2.3.4/press/1",
+        "https://[2001:db8::1]/press/1",
+        "https://localhost/press/1",
+        "https://intranet/press/1",
+        "https://printer.local/press/1",
+        "https://api.internal/press/1",
+        "https://gw.lan/press/1",
+    ],
+)
+def test_news_check_rejects_internal_or_ip_hosts(url: str) -> None:
+    assert check_candidate(_item(url=url), {"gtx-a"}, TODAY) is not None
+
+
+def test_news_check_rejects_non_default_port_but_accepts_default_port() -> None:
+    assert check_candidate(_item(url="https://www.go.kr:8443/p"), {"gtx-a"}, TODAY) is not None
+    assert check_candidate(_item(url="https://www.go.kr:443/p"), {"gtx-a"}, TODAY) is None
+
+
+@pytest.mark.parametrize(
+    "url",
+    ["https://evil.example.com/p", "https://go.kr.evil.com/p", "https://xgo.kr/p"],
+)
+def test_news_check_rejects_domains_outside_allow_list(url: str) -> None:
+    assert check_candidate(_item(url=url), {"gtx-a"}, TODAY) == "도메인 미허용"
+
+
+def test_news_check_accepts_allow_listed_subdomain_and_bare_domain() -> None:
+    assert check_candidate(_item(url="https://news.edaily.co.kr/p"), {"gtx-a"}, TODAY) is None
+    assert check_candidate(_item(url="https://go.kr/p"), {"gtx-a"}, TODAY) is None
+
+
+def test_news_allow_list_contains_initial_domains() -> None:
+    for host in ("skbroadband.com", "mygoyang.com", "dailyguard.co.kr", "edaily.co.kr", "korea.kr"):
+        assert host in news.ALLOWED_HOST_SUFFIXES
+
+
+def test_news_curl_fetch_restricts_protocols_and_redirects(monkeypatch: Any) -> None:  # noqa: ANN401
+    seen: dict[str, Any] = {}
+
+    def fake_run(args: list[str], **kwargs: Any) -> Any:  # noqa: ANN401
+        seen["args"] = args
+
+        class Done:
+            returncode = 0
+            stdout = "200"
+
+        return Done()
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    news._curl_fetch("https://www.go.kr/p", "GET")
+    args = seen["args"]
+    assert args[args.index("--proto") + 1] == "=http,https"
+    assert args[args.index("--proto-redir") + 1] == "=http,https"
+    assert args[args.index("--max-redirs") + 1] == "5"
+
+
+def test_news_merge_drops_existing_items_failing_structural_rules() -> None:
+    existing = {
+        "updated": "2026-11-20",
+        "lines": {
+            "gtx-a": [
+                _entry("https://192.168.0.5/p/1", "2026-11-25"),
+                _entry("https://evil.example.com/p/2", "2026-11-24"),
+                _entry("https://www.go.kr/p/3", "2026-11-23"),
+            ]
+        },
+    }
+    doc = merge(existing, [], TODAY)
+    assert [it["url"] for it in doc["lines"]["gtx-a"]] == ["https://www.go.kr/p/3"]
+
+
+def test_news_validate_doc_flags_disallowed_stored_domain() -> None:
+    doc = {
+        "updated": "2026-11-28",
+        "lines": {"gtx-a": [_entry("https://evil.example.com/a", "2026-11-25")]},
+    }
+    assert any("도메인 미허용" in p for p in validate_doc(doc, {"gtx-a"}))

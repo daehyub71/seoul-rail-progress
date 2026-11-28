@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import ipaddress
 import json
 import re
 import subprocess
@@ -50,6 +51,64 @@ CANDIDATE_FIELDS: Final[tuple[str, ...]] = ("line_id", "title", "url", "publishe
 ITEM_FIELDS: Final[frozenset[str]] = frozenset(
     {"title", "url", "publisher", "published", "collected"}
 )
+# 기사 주소를 허용하는 도메인 끝부분 — 호스트가 이 값과 같거나 "." + 이 값으로 끝나야 한다
+ALLOWED_HOST_SUFFIXES: Final[tuple[str, ...]] = (
+    "go.kr",
+    "korea.kr",
+    "or.kr",
+    "kr.or.kr",
+    "yna.co.kr",
+    "yonhapnewstv.co.kr",
+    "newsis.com",
+    "news1.kr",
+    "kbs.co.kr",
+    "imbc.com",
+    "sbs.co.kr",
+    "jtbc.co.kr",
+    "ytn.co.kr",
+    "mbn.co.kr",
+    "chosun.com",
+    "joongang.co.kr",
+    "donga.com",
+    "hani.co.kr",
+    "khan.co.kr",
+    "hankookilbo.com",
+    "kmib.co.kr",
+    "seoul.co.kr",
+    "munhwa.com",
+    "segye.com",
+    "mk.co.kr",
+    "hankyung.com",
+    "sedaily.com",
+    "edaily.co.kr",
+    "mt.co.kr",
+    "mtn.co.kr",
+    "fnnews.com",
+    "heraldcorp.com",
+    "asiae.co.kr",
+    "ajunews.com",
+    "etnews.com",
+    "newspim.com",
+    "dnews.co.kr",
+    "kyeonggi.com",
+    "kyeongin.com",
+    "kgnews.co.kr",
+    "joongboo.com",
+    "incheonilbo.com",
+    "kihoilbo.co.kr",
+    "mygoyang.com",
+    "tf.co.kr",
+    "skbroadband.com",
+    "nocutnews.co.kr",
+    "ohmynews.com",
+    "pressian.com",
+    "dailyguard.co.kr",
+    "railnews.co.kr",
+    "redaily.co.kr",
+)
+MAX_PUBLISHER_LEN: Final[int] = 40
+_DEFAULT_PORTS: Final[dict[str, int]] = {"http": 80, "https": 443}
+_INTERNAL_SUFFIXES: Final[tuple[str, ...]] = (".local", ".internal", ".lan")
 _DAY_RE: Final[re.Pattern[str]] = re.compile(r"\d{4}-\d{2}-\d{2}")
 _FENCE_RE: Final[re.Pattern[str]] = re.compile(r"```[a-zA-Z]*\s*(.*?)```", re.DOTALL)
 
@@ -144,6 +203,67 @@ def parse_candidates(text: str) -> list[dict[str, str]]:
     return out
 
 
+def _url_reason(url: object) -> str | None:
+    """주소를 검사한다. 통과하면 None, 빠지면 사유(한국어)."""
+    if not _is_http_url(url):
+        return "주소 형식 오류"
+    assert isinstance(url, str)
+    parts = urllib.parse.urlsplit(url)
+    try:
+        port = parts.port
+    except ValueError:
+        return "주소 형식 오류"
+    host = (parts.hostname or "").lower()
+    if not host:
+        return "주소 형식 오류"
+    if port is not None and port != _DEFAULT_PORTS.get(parts.scheme):
+        return "비표준 포트"
+    try:
+        ipaddress.ip_address(host)
+    except ValueError:
+        pass
+    else:
+        return "IP 주소 직접 사용"
+    if host == "localhost" or host.endswith(_INTERNAL_SUFFIXES) or "." not in host:
+        return "내부 주소"
+    if not any(host == s or host.endswith("." + s) for s in ALLOWED_HOST_SUFFIXES):
+        return "도메인 미허용"
+    return None
+
+
+def _structural_reason(item: Mapping[str, Any]) -> str | None:
+    """항목의 모양 규칙(주소·제목·발행처·날짜 형식). 기간 규칙은 여기 없다.
+
+    Args:
+        item: 후보 또는 저장된 항목.
+
+    Returns:
+        거절 사유(한국어) 또는 None.
+    """
+    title = item.get("title")
+    publisher = item.get("publisher")
+    if not isinstance(title, str) or not isinstance(publisher, str):
+        return "형식 오류"
+    reason = _url_reason(item.get("url"))
+    if reason is not None:
+        return reason
+    if not title.strip():
+        return "제목 없음"
+    if len(title) > MAX_TITLE_LEN:
+        return "제목이 너무 김"
+    if not 1 <= len(publisher.strip()) <= MAX_PUBLISHER_LEN:
+        return "발행처 길이 오류"
+    if has_progress_figure(title) or has_progress_figure(publisher):
+        return "공정률 문구"
+    if _has_bad_chars(title) or _has_bad_chars(publisher):
+        return "꺾쇠·제어 문자"
+    if _parse_day(item.get("published")) is None:
+        return "날짜 형식 오류"
+    if "collected" in item and _parse_day(item["collected"]) is None:
+        return "날짜 형식 오류"
+    return None
+
+
 def check_candidate(
     item: Mapping[str, Any],
     known_line_ids: Collection[str],
@@ -162,22 +282,13 @@ def check_candidate(
         거절 사유(한국어) 또는 None.
     """
     line_id = item.get("line_id")
-    title = item.get("title")
-    publisher = item.get("publisher")
-    if not isinstance(line_id, str) or not isinstance(title, str) or not isinstance(publisher, str):
+    if not isinstance(line_id, str):
         return "형식 오류"
     if line_id not in known_line_ids:
         return "모르는 노선"
-    if not _is_http_url(item.get("url")):
-        return "주소 형식 오류"
-    if not title.strip():
-        return "제목 없음"
-    if len(title) > MAX_TITLE_LEN:
-        return "제목이 너무 김"
-    if has_progress_figure(title):
-        return "공정률 문구"
-    if _has_bad_chars(title) or _has_bad_chars(publisher):
-        return "꺾쇠·제어 문자"
+    reason = _structural_reason(item)
+    if reason is not None:
+        return reason
     published = _parse_day(item.get("published"))
     if published is None:
         return "날짜 형식 오류"
@@ -210,6 +321,12 @@ def _curl_fetch(url: str, method: str) -> int:
         "-o",
         "/dev/null",
         "-L",
+        "--proto",
+        "=http,https",
+        "--proto-redir",
+        "=http,https",
+        "--max-redirs",
+        "5",
         "--max-time",
         str(int(LINK_TIMEOUT_S)),
         "-A",
@@ -269,16 +386,9 @@ def _item_problems(items: Any, where: str, per_line: int) -> list[str]:  # noqa:
         if not isinstance(item, dict) or set(item) != ITEM_FIELDS:
             problems.append(f"{tag}: 항목 키가 맞지 않는다")
             continue
-        if not isinstance(item["title"], str) or not item["title"].strip():
-            problems.append(f"{tag}: 제목 없음")
-        if not _is_http_url(item["url"]):
-            problems.append(f"{tag}: 주소 형식 오류")
-        for key in ("publisher",):
-            if not isinstance(item[key], str):
-                problems.append(f"{tag}: {key} 가 문자열이 아니다")
-        for key in ("published", "collected"):
-            if _parse_day(item[key]) is None:
-                problems.append(f"{tag}: {key} 날짜 형식 오류")
+        reason = _structural_reason(item)
+        if reason is not None:
+            problems.append(f"{tag}: {reason}")
         published.append(str(item["published"]))
     if published != sorted(published, reverse=True):
         problems.append(f"{where}: 최신순이 아니다")
@@ -343,6 +453,7 @@ def merge(
         str(k): [dict(it) for it in v] for k, v in dict(existing_doc.get("lines", {})).items()
     }
     pooled: dict[str, list[dict[str, Any]]] = {k: list(v) for k, v in existing_lines.items()}
+    pooled = {k: [it for it in v if _structural_reason(it) is None] for k, v in pooled.items()}
     for item in accepted:
         entry = {
             "title": str(item["title"]),

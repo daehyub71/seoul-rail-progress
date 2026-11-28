@@ -12,3 +12,4 @@ data/raw/
 .env*
 .gemini/
 .vercel
+.daily.lock/
