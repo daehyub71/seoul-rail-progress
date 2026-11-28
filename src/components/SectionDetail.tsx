@@ -32,6 +32,11 @@ const GEOMETRY_NOTES: Readonly<Record<GeometryKind, string | null>> = {
   none: "지도에 그릴 선형이 아직 없습니다.",
 };
 
+/** 최근 소식은 최대 이만큼만 보인다. */
+const NEWS_LIMIT = 5;
+/** 진행률 숫자가 든 제목은 그리지 않는다 — 공정률은 싣지 않는다는 원칙의 두 번째 방어선. */
+const PERCENT_TEXT = /\d+(\.\d+)?\s*%/;
+
 const SUBHEAD = "m-0 mb-1.5 text-[11.5px] font-semibold tracking-wide text-muted";
 
 /** 구간 범위. 시점과 종점이 같으면(역 하나짜리 구간) 이름을 하나만 적는다. */
@@ -117,7 +122,7 @@ function splitLines(station: NearbyStation): { known: string[]; unknown: string[
   return { known, unknown };
 }
 
-export default function SectionDetail({ line, sectionId, state, dispatch }: SectionDetailProps) {
+export default function SectionDetail({ line, sectionId, state, dispatch, news }: SectionDetailProps) {
   const section = line?.sections.find((candidate) => candidate.id === sectionId);
   const open = line !== null && section !== undefined;
 
@@ -137,6 +142,7 @@ export default function SectionDetail({ line, sectionId, state, dispatch }: Sect
   const geometryNote = GEOMETRY_NOTES[section.geometry_kind];
   const siblings = sectionsOfLine(line);
   const close = () => dispatch({ type: "section/clear" });
+  const newsShown = news.filter((item) => !PERCENT_TEXT.test(item.title)).slice(0, NEWS_LIMIT);
 
   return (
     <aside
@@ -270,6 +276,28 @@ export default function SectionDetail({ line, sectionId, state, dispatch }: Sect
             <p className="m-0 mt-1.5 text-[11.5px] text-muted">
               선형에서 가까운 운영 역입니다. 환승역으로 확정된 것은 아닙니다. 노선 이름을 누르면 지도에 그 노선을
               켭니다.
+            </p>
+          </div>
+        )}
+
+        {newsShown.length > 0 && (
+          <div>
+            <h3 className={SUBHEAD}>최근 소식</h3>
+            <ul aria-label="최근 소식" className="m-0 grid list-none gap-1.5 p-0 text-[13px]">
+              {newsShown.map((item) => (
+                <li key={`${item.url}|${item.published}`}>
+                  <a href={item.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                    {item.title}
+                    <span className="visually-hidden"> (새 탭)</span>
+                  </a>
+                  <span className="block text-[11.5px] text-muted">
+                    {[item.publisher, formatAsOf(item.published)].filter((part) => part !== "").join(" · ")}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="m-0 mt-1.5 text-[11.5px] text-muted">
+              자동으로 모은 참고 링크입니다. 단계·개통 목표의 근거가 아닙니다.
             </p>
           </div>
         )}

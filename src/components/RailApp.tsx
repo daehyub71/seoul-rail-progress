@@ -5,11 +5,12 @@
  * 배치는 DESIGN §2 IA 와 합의된 시안을 따른다. 공유 파일이다 — 레인 혼자 고치지 않는다.
  */
 import dynamic from "next/dynamic";
-import { useMemo, useReducer } from "react";
+import { useMemo, useReducer, useState } from "react";
 
 import LayerPanel from "@/components/LayerPanel";
 import LinePicker from "@/components/LinePicker";
 import OpeningTimeline from "@/components/OpeningTimeline";
+import SchematicView from "@/components/SchematicView";
 import SectionDetail from "@/components/SectionDetail";
 import { existingLineColor } from "@/lib/colors";
 import { createLayerState, layersReducer } from "@/lib/layers";
@@ -26,6 +27,9 @@ const RailMap = dynamic(() => import("@/components/RailMap"), {
 
 /** 처음에 골라 둘 노선 — 시안과 같다. 데이터에 없으면 공사 중 첫 노선을 고른다. */
 const DEFAULT_LINE_ID = "sinansan";
+
+/** 화면 보기 방식 — 실제 지도(기본) 또는 도식 노선도 (F10). */
+type ViewMode = "map" | "diagram";
 
 export interface RailAppProps {
   data: AppData;
@@ -47,6 +51,7 @@ export default function RailApp({ data }: RailAppProps) {
     [data.existing],
   );
   const selectedLine = lines.find((line) => line.id === state.selectedLineId) ?? null;
+  const [viewMode, setViewMode] = useState<ViewMode>("map");
 
   const attribution = (
     <>
@@ -58,17 +63,30 @@ export default function RailApp({ data }: RailAppProps) {
   return (
     <main>
       <div className="stage">
-        <RailMap
-          sections={sections}
-          sectionFeatures={data.sectionFeatures}
-          existing={data.existing}
-          stations={data.stations}
-          state={state}
-          dispatch={dispatch}
-        />
+        {viewMode === "map" ? (
+          <RailMap
+            sections={sections}
+            sectionFeatures={data.sectionFeatures}
+            existing={data.existing}
+            stations={data.stations}
+            state={state}
+            dispatch={dispatch}
+          />
+        ) : (
+          <SchematicView schematic={data.schematic} sections={sections} state={state} dispatch={dispatch} />
+        )}
         <header className="over slot-title">
           <h1>수도권 철도 공사 현황</h1>
           {selectedLine !== null && <span className="now">· {selectedLine.name}</span>}
+          {/* 제목 칸은 클릭을 막으므로 단추 묶음만 다시 받는다 */}
+          <div className="view-switch" role="group" aria-label="보기 방식">
+            <button type="button" aria-pressed={viewMode === "map"} onClick={() => setViewMode("map")}>
+              실제 지도
+            </button>
+            <button type="button" aria-pressed={viewMode === "diagram"} onClick={() => setViewMode("diagram")}>
+              도식 노선도
+            </button>
+          </div>
         </header>
         <p className="over slot-attr m-0">{attribution}</p>
         <div className="over slot-panel">
@@ -81,10 +99,22 @@ export default function RailApp({ data }: RailAppProps) {
           />
         </div>
         <div className="over slot-detail">
-          <SectionDetail line={selectedLine} sectionId={state.selectedSectionId} state={state} dispatch={dispatch} />
+          <SectionDetail
+            line={selectedLine}
+            sectionId={state.selectedSectionId}
+            state={state}
+            dispatch={dispatch}
+            news={selectedLine === null ? [] : (data.news.lines[selectedLine.id] ?? [])}
+          />
         </div>
         <div className="over slot-picker">
-          <LinePicker lines={lines} sections={sections} state={state} dispatch={dispatch} />
+          <LinePicker
+            lines={lines}
+            sections={sections}
+            state={state}
+            dispatch={dispatch}
+            hideNoMapBadge={viewMode === "diagram"}
+          />
         </div>
       </div>
       <div className="below">

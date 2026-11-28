@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- 설치 때 __REPO__(저장소 경로)와 __HOME__(홈 디렉토리)를 실제 경로로 바꿔 ~/Library/LaunchAgents 에 둔다. 이 파일 자체는 로드하지 않는다. -->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.seoulrailprogress.monthly</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>__REPO__/scripts/monthly_leads.sh</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>__REPO__</string>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Day</key>
+        <integer>1</integer>
+        <key>Hour</key>
+        <integer>9</integer>
+        <key>Minute</key>
+        <integer>30</integer>
+    </dict>
+    <key>RunAtLoad</key>
+    <false/>
+    <key>StandardOutPath</key>
+    <string>__HOME__/Library/Logs/seoul-rail-progress/monthly.log</string>
+    <key>StandardErrorPath</key>
+    <string>__HOME__/Library/Logs/seoul-rail-progress/monthly.err.log</string>
+</dict>
+</plist>

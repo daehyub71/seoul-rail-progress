@@ -209,6 +209,53 @@ export interface Meta {
   simplify_tol_m: Record<string, number>;
 }
 
+/** 도식 노선도의 역 (점). `kind: end` 는 구간 끝점, `meet` 는 기존 노선과 만나는 역이다. */
+export interface SchematicNode {
+  id: string;
+  label: string;
+  /** 격자 좌표 (격자 한 칸 = `SchematicDoc.grid` 단위). */
+  gx: number;
+  gy: number;
+  kind: "end" | "meet";
+  /** 화면의 기존 노선 이름(existing.geojson 의 name). */
+  lines: string[];
+  /** 수도권 밖 끝점 — 가장자리에 "○○ 방면"으로 붙인다. */
+  outside: boolean;
+}
+
+/** 도식 노선도의 구간 — 역 id 의 나열이다. 한 역짜리면 역 하나만 그린다. */
+export interface SchematicSection {
+  section_id: string;
+  line_id: string;
+  path: string[];
+}
+
+/** public/data/schematic.json (docs/DESIGN.md §5). */
+export interface SchematicDoc {
+  grid: number;
+  /** [minGx, minGy, maxGx, maxGy] */
+  box: [number, number, number, number];
+  nodes: SchematicNode[];
+  sections: SchematicSection[];
+}
+
+/** 최근 소식 한 건 (F16). 매일 자동으로 모은 참고 링크다 — 단계·개통 목표의 근거가 아니다. */
+export interface NewsItem {
+  title: string;
+  url: string;
+  publisher: string;
+  /** 기사 게시일 "YYYY-MM-DD". */
+  published: string;
+  /** 모은 날짜 "YYYY-MM-DD". */
+  collected: string;
+}
+
+/** public/data/news.json — 노선 id 별, 새것이 앞이다. */
+export interface NewsDoc {
+  updated: string;
+  lines: Record<string, NewsItem[]>;
+}
+
 /** 화면에 내려주는 데이터 묶음 — page.tsx 가 빌드 때 읽어 RailApp 에 넘긴다. */
 export interface AppData {
   lines: LinesDoc;
@@ -216,4 +263,6 @@ export interface AppData {
   existing: ExistingFeatureCollection;
   stations: StationsDoc;
   meta: Meta;
+  schematic: SchematicDoc;
+  news: NewsDoc;
 }

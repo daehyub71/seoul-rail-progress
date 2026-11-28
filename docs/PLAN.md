@@ -65,6 +65,7 @@
 | M4 | 실제 지도 화면 (F1~F9·F11~F15) | lint·Vitest·build 통과, 화면 확인 |
 | M5 | 도식 노선도 (F10) | 시안 합의 뒤 구현, 같은 검증 |
 | M6 | 보안 점검 → README 2종 → 깃허브·Vercel 배포 | 배포 전 점검 4항목 |
+| M7 | 자동 갱신 (F16·N6) — 소식 데이터(`data/news.json`)·검사, 매일 수집 스크립트, 월 단서 스크립트, launchd 등록, 구간 상세 "최근 소식" | pytest·vitest·build 통과, 손 실행 1회 성공, 예약 실행 1회 확인 |
 
 각 마일스톤 끝에 사용자 확인 뒤 다음으로 넘어간다.
 
@@ -91,6 +92,22 @@
 | B5 배포 | M6 (T6-4·T6-5) | 저장소 생성·Vercel 설정. 조작 전 사용자 확인 |
 
 모델 원칙과의 관계: 브라우저 조작은 주 세션(Fable)이 대상·판정 기준을 정하고, 반복 열람은 Haiku, 판정이 갈리는 대조는 Opus가 본다.
+
+## 5.2 자동 갱신 (M7, SPEC N6)
+
+```
+launchd (매일 09:00, 이 맥)                      launchd (매월 1일 09:30)
+  └ scripts/daily_update.sh                        └ scripts/monthly_leads.sh
+      git pull                                         ChatGPT 웹 검색: 구간별 변화 단서
+      유튜브 검색(API) → Gemini API 선별 → 실재 확인       → research/monthly-YYYY-MM-leads.md
+      ChatGPT 웹 검색(최근 7일 소식) → pipeline.news 검사    → 맥 알림 "월 갱신 단서 준비됨"
+      build_lines(기준일 유지) → verify.sh                 (값 변경은 세션에서 출처 확인 뒤)
+      바뀐 것이 있으면 커밋·푸시 → Vercel 자동 배포
+```
+
+- 영상은 지금처럼 `lines.json`의 `videos`에, 소식은 따로 `data/news.json`(→ `public/data/news.json`)에 둔다 — 확인된 값과 자동 수집물을 파일로 가른다.
+- 자동 실행은 어느 단계든 실패하면 커밋하지 않고 끝낸다. 기록은 `~/Library/Logs/seoul-rail-progress/`(저장소 밖).
+- 키는 지금처럼 `.env.local`(Gemini)·`../utube-trend-tracer/.env`(유튜브, 읽기만). 기록에 값을 남기지 않는다.
 
 ## 6. 리스크
 

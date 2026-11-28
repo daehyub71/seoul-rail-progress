@@ -73,4 +73,9 @@ describe("DESIGN §3 상수", () => {
     expect(LINE_STYLE.existingWeight).toBe(1.6);
     expect(LINE_STYLE.existingOpacity).toBe(0.5);
   });
+
+  it("우이신설선·신림선은 경전철 묶음으로 본다", () => {
+    expect(existingLineNameOf("우이신설선")).toBe("경전철");
+    expect(existingLineNameOf("신림선")).toBe("경전철");
+  });
 });

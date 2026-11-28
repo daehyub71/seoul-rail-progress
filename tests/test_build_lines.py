@@ -747,3 +747,12 @@ def test_build_lines_default_links_point_to_known_slugs() -> None:
     for plan in DEFAULT_CONFIG.plans:
         assert all(r in DEFAULT_CONFIG.links for r in plan.rows if r is not None), plan.osm_name
         assert len(plan.rows) == len(plan.cuts) + 1
+
+
+def test_build_lines_youtube_date_defaults_to_as_of() -> None:
+    from pipeline.build_lines import _parse_args
+
+    args = _parse_args(["--as-of", "2026-11-28"])
+    assert args.youtube_date is None
+    args = _parse_args(["--as-of", "2026-11-28", "--youtube-date", "2026-11-29"])
+    assert args.youtube_date == "2026-11-29"

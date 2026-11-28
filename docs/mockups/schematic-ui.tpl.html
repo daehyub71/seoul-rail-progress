@@ -1,0 +1,117 @@
+<title>도식 노선도 시안</title>
+<style>
+/* 시안: 배포된 지도와 같은 어두운 화면. 왼쪽 표시 설정, 가운데 도식, 오른쪽 노선 상세 */
+:root { --bg:#0a0c10; --map:#0e1116; --card:#14161c; --ink:#f4f1e8; --muted:#969dab; --rule:#2a303b; --amber:#f5a524; --pale:#ffdfa0; --on:#17130a; color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0a0c10; } }
+:root[data-theme="dark"] { --bg:#0a0c10; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.5 "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif; }
+.app { display:grid; grid-template-columns: 230px minmax(0,1fr) 320px; grid-template-rows:auto minmax(0,1fr); height:100vh; min-height:560px; }
+header { grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; padding:10px 16px; border-bottom:1px solid var(--rule); }
+h1 { font-size:16px; margin:0; } h1::before { content:""; display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--amber); margin-right:8px; }
+.tabs { display:inline-flex; border:1px solid var(--rule); border-radius:999px; overflow:hidden; }
+.tabs span { padding:4px 14px; font-size:13px; color:var(--muted); } .tabs .on { background:var(--amber); color:var(--on); font-weight:700; }
+.note { color:var(--muted); font-size:12px; margin-left:auto; }
+aside { padding:14px 16px; overflow:auto; border-right:1px solid var(--rule); } aside.right { border-right:0; border-left:1px solid var(--rule); }
+h2 { font-size:12px; color:var(--muted); font-weight:600; margin:14px 0 6px; } h2:first-child { margin-top:0; }
+label { display:flex; align-items:center; gap:8px; padding:3px 0; cursor:pointer; } label small { margin-left:auto; color:var(--muted); font-variant-numeric:tabular-nums; }
+input { accent-color: var(--amber); }
+.stage { position:relative; background:var(--map); overflow:hidden; min-width:0; }
+svg { width:100%; height:100%; display:block; cursor:grab; touch-action:none; }
+.sec { fill:none; stroke-linecap:round; stroke-linejoin:round; cursor:pointer; }
+.t1 { stroke:var(--amber); stroke-width:5; } .t2 { stroke:var(--pale); stroke-width:3.5; stroke-dasharray:9 6; } .t3 { stroke:var(--pale); stroke-width:2.5; stroke-dasharray:1.5 6; opacity:.75; }
+.hit { stroke:transparent; stroke-width:16; fill:none; cursor:pointer; }
+.dim .sec:not(.sel) { opacity:.16; } .dim .nd:not(.sel) { opacity:.18; } .sel.sec { stroke:var(--amber); opacity:1; }
+.nd circle.dot { fill:var(--map); stroke:var(--ink); stroke-width:2; } .nd.meet circle.dot { stroke:var(--muted); stroke-width:1.5; }
+.nd text { fill:var(--ink); font-size:14px; paint-order:stroke; stroke:var(--map); stroke-width:3px; } .nd.meet text { display:none; fill:var(--muted); } .nd.meet.sel text { display:block; }
+.yr { font:600 13px ui-monospace,Menlo,monospace; fill:var(--pale); paint-order:stroke; stroke:var(--map); stroke-width:3px; pointer-events:none; }
+.card { border:1px solid var(--rule); border-radius:8px; padding:10px 12px; margin:8px 0; background:var(--card); }
+.card b { display:block; } .card .meta { color:var(--muted); font-size:12.5px; }
+.tag { display:inline-block; border:1.5px solid var(--amber); color:var(--amber); border-radius:4px; padding:0 6px; font-size:11.5px; font-weight:700; margin-right:6px; }
+.tag.t2x { border-style:dashed; border-color:var(--pale); color:var(--pale); } .tag.t3x { border-style:dotted; border-color:var(--pale); color:var(--pale); }
+.chips { display:flex; flex-wrap:wrap; gap:4px 6px; margin-top:6px; font-size:12px; } .chip { display:inline-flex; align-items:center; gap:5px; border:1px solid var(--rule); border-radius:999px; padding:0 8px; }
+.chip i { width:10px; height:4px; border-radius:2px; }
+.list button { display:block; width:100%; text-align:left; background:none; border:0; color:var(--ink); font:inherit; padding:4px 6px; border-radius:5px; cursor:pointer; } .list button:hover { background:var(--card); }
+.list small { color:var(--muted); float:right; }
+.lg { display:inline-block; width:26px; height:0; border-top:4px solid var(--amber); vertical-align:middle; } .lg.b { border-top:3px dashed var(--pale); } .lg.c { border-top:3px dotted var(--pale); }
+.hint { position:absolute; left:12px; bottom:10px; color:var(--muted); font-size:12px; background:rgba(10,12,16,.8); padding:3px 8px; border-radius:6px; }
+@media (max-width: 860px) { .app { grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto 60vh auto; height:auto; } aside, aside.right { border:0; border-top:1px solid var(--rule); } .stage { order:0; } }
+</style>
+<div class="app">
+  <header><h1>수도권 철도 공사 현황</h1><div class="tabs"><span>실제 지도</span><span class="on">도식 노선도</span></div><span class="note">시안 — 자리는 자동 배치 초안, 구현 때 손으로 다듬습니다</span></header>
+  <aside>
+    <h2>신규 노선</h2>
+    <label><input type="checkbox" data-tier="1" checked><span class="lg"></span>공사 중<small id="c1"></small></label>
+    <label><input type="checkbox" data-tier="2" checked><span class="lg b"></span>확정 계획<small id="c2"></small></label>
+    <label><input type="checkbox" data-tier="3" checked><span class="lg c"></span>구상<small id="c3"></small></label>
+    <h2>표시</h2>
+    <label><input type="checkbox" id="badges" checked>만나는 기존 노선 표식</label>
+    <label><input type="checkbox" id="years" checked>개통 목표 연도</label>
+    <h2>노선 고르기</h2><div class="list" id="list"></div>
+  </aside>
+  <div class="stage"><svg id="svg" role="img" aria-label="도식 노선도"><g id="edges"></g><g id="nodes"></g><g id="yrs"></g></svg><div class="hint">끌어서 이동 · 휠로 확대 · 선이나 노선 이름을 누르면 구간 정보</div></div>
+  <aside class="right" id="detail"></aside>
+</div>
+<script>
+const D = __DATA__;
+const G = D.grid, NS = "http://www.w3.org/2000/svg";
+const N = Object.fromEntries(D.nodes.map(n => [n.id, n]));
+const STAGES = ["", "계획 반영", "예타", "기본계획 고시", "설계", "착공·공사", "시운전", "개통"], TIERS = ["", "공사 중", "확정 계획", "구상"];
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const svg = document.getElementById("svg"), edges = document.getElementById("edges"), nodesG = document.getElementById("nodes"), yrs = document.getElementById("yrs");
+// 두 칸 사이를 대각선 한 번 + 직선으로 잇는다(45도 규칙)
+function leg(a, b) { const dx = b.gx - a.gx, dy = b.gy - a.gy, d = Math.min(Math.abs(dx), Math.abs(dy)); const mx = a.gx + Math.sign(dx) * d, my = a.gy + Math.sign(dy) * d; return (d && (mx !== b.gx || my !== b.gy)) ? [[mx, my], [b.gx, b.gy]] : [[b.gx, b.gy]]; }
+const fmt = t => t ? (t.length > 4 ? `${t.slice(0, 4)}년 ${+t.slice(5)}월` : `${t}년`) : "미정";
+let selected = null;
+const secEls = new Map();
+for (const s of D.sections) {
+  const pts = [[N[s.path[0]].gx, N[s.path[0]].gy]];
+  for (let i = 1; i < s.path.length; i++) pts.push(...leg(N[s.path[i - 1]], N[s.path[i]]));
+  const d = pts.map((p, i) => (i ? "L" : "M") + p[0] * G + " " + p[1] * G).join("");
+  if (pts.length > 1) {
+    const p = el("path", { d, class: `sec t${s.tier}`, "data-line": s.line_id, "data-tier": s.tier }, edges);
+    const h = el("path", { d, class: "hit", "data-tier": s.tier }, edges); h.addEventListener("click", () => select(s.line_id));
+    el("title", {}, h).textContent = `${s.line} ${s.from}~${s.to} · ${STAGES[s.stage]} · 개통 목표 ${fmt(s.target_open)}`;
+    secEls.set(s.id, [p, h]);
+    if (s.target_open) { const m = pts[Math.floor(pts.length / 2)], k = pts[Math.max(0, Math.floor(pts.length / 2) - 1)]; const t = el("text", { x: (m[0] + k[0]) / 2 * G, y: (m[1] + k[1]) / 2 * G - 6, class: "yr", "text-anchor": "middle", "data-tier": s.tier }, yrs); t.textContent = s.target_open.slice(0, 4); }
+  }
+}
+const nodeEls = new Map();
+for (const n of D.nodes) {
+  const g = el("g", { class: `nd ${n.kind}`, transform: `translate(${n.gx * G},${n.gy * G})` }, nodesG);
+  el("circle", { class: "dot", r: n.kind === "end" ? 5 : 3.2 }, g);
+  n.lines.slice(0, 5).forEach((name, i) => el("circle", { class: "bd", cx: -8 + i * 7 - (Math.min(n.lines.length, 5) - 1) * 3.5 + 8, cy: 11, r: 2.8, fill: D.colors[name] || D.other_color }, g));
+  const t = el("text", { x: 9, y: -6 }, g); t.textContent = n.label;
+  nodeEls.set(n.id, g);
+}
+function select(lineId) {
+  selected = selected === lineId ? null : lineId;
+  svg.classList.toggle("dim", !!selected);
+  const mine = D.sections.filter(s => s.line_id === selected), ids = new Set(mine.flatMap(s => s.path));
+  for (const [id, [p]] of secEls) p.classList.toggle("sel", mine.some(s => s.id === id));
+  for (const [id, g] of nodeEls) g.classList.toggle("sel", ids.has(id));
+  const box = document.getElementById("detail");
+  if (!selected) { box.innerHTML = `<h2>노선 상세</h2><p class="meta" style="color:var(--muted)">도식의 선이나 왼쪽 노선 이름을 누르면 구간별 단계와 개통 목표가 여기에 나옵니다.</p>`; return; }
+  box.innerHTML = `<h2>노선 상세</h2><b style="font-size:16px">${mine[0].line}</b><div class="meta" style="color:var(--muted)">구간 ${mine.length}개 · 기준 ${D.as_of}</div>` + mine.map(s => {
+    const meets = s.path.map(id => N[id]).filter(n => n.lines.length).map(n => `<span class="chip">${n.label} ${n.lines.map(l => `<i style="background:${D.colors[l] || D.other_color}" title="${l}"></i>`).join("")}</span>`).join("");
+    return `<div class="card"><b>${s.from} ~ ${s.to}</b><div class="meta"><span class="tag t${s.tier}x">${TIERS[s.tier]}</span>${s.stage}단계 ${STAGES[s.stage]}</div><div class="meta">개통 목표 <b style="display:inline;color:var(--ink)">${fmt(s.target_open)}</b> · ${s.kind}</div>${meets ? `<div class="chips">${meets}</div>` : ""}</div>`; }).join("");
+}
+// 목록
+const lines = [...new Map(D.sections.map(s => [s.line_id, s])).values()];
+const tierOfLine = id => Math.min(...D.sections.filter(s => s.line_id === id).map(s => s.tier));
+document.getElementById("list").innerHTML = lines.sort((a, b) => tierOfLine(a.line_id) - tierOfLine(b.line_id)).map(s => `<button data-id="${s.line_id}">${s.line}<small>${TIERS[tierOfLine(s.line_id)]}</small></button>`).join("");
+document.getElementById("list").addEventListener("click", e => { const b = e.target.closest("button"); if (b) select(b.dataset.id); });
+for (const t of [1, 2, 3]) document.getElementById("c" + t).textContent = D.sections.filter(s => s.tier === t).length + "구간";
+document.querySelectorAll("input[data-tier]").forEach(cb => cb.addEventListener("change", () => document.querySelectorAll(`#svg [data-tier="${cb.dataset.tier}"]`).forEach(e => e.style.display = cb.checked ? "" : "none")));
+document.getElementById("badges").addEventListener("change", e => document.querySelectorAll(".bd").forEach(b => b.style.display = e.target.checked ? "" : "none"));
+document.getElementById("years").addEventListener("change", e => yrs.style.display = e.target.checked ? "" : "none");
+// 이동·확대
+let vb = [D.box[0] * G, D.box[1] * G, (D.box[2] - D.box[0]) * G, (D.box[3] - D.box[1]) * G];
+const apply = () => svg.setAttribute("viewBox", vb.join(" ")); apply();
+svg.addEventListener("wheel", e => { e.preventDefault(); const r = svg.getBoundingClientRect(), k = e.deltaY > 0 ? 1.15 : 1 / 1.15, px = vb[0] + (e.clientX - r.left) / r.width * vb[2], py = vb[1] + (e.clientY - r.top) / r.height * vb[3]; vb = [px - (px - vb[0]) * k, py - (py - vb[1]) * k, vb[2] * k, vb[3] * k]; apply(); }, { passive: false });
+let drag = null;
+svg.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY]; });
+addEventListener("pointermove", e => { if (!drag) return; const r = svg.getBoundingClientRect(), s = Math.max(vb[2] / r.width, vb[3] / r.height); vb[0] -= (e.clientX - drag[0]) * s; vb[1] -= (e.clientY - drag[1]) * s; drag = [e.clientX, e.clientY]; apply(); });
+addEventListener("pointerup", () => drag = null);
+select(null);
+</script>

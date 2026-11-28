@@ -44,7 +44,7 @@ const BUTTON_CLASS = [
 /** 걸러진 노선의 글자는 흐리게 한다 — 고른 노선은 주황 바탕 글자를 흐리게 하지 않는다(걸러짐 표시만 단다). */
 const FILTERED_TEXT = "text-muted";
 
-export default function LinePicker({ lines, sections, state, dispatch }: LinePickerProps) {
+export default function LinePicker({ lines, sections, state, dispatch, hideNoMapBadge = false }: LinePickerProps) {
   const baseId = useId();
   const navRef = useRef<HTMLElement>(null);
 
@@ -100,7 +100,7 @@ export default function LinePicker({ lines, sections, state, dispatch }: LinePic
     >
       {ordered.map(({ line, tier }) => {
         const id = `${baseId}-${line.id}`;
-        const noMap = !line.sections.some(hasGeometry);
+        const noMap = !hideNoMapBadge && !line.sections.some(hasGeometry);
         const filtered = !visibleLineIds.has(line.id);
         const pressed = state.selectedLineId === line.id;
         const describedBy = [`${id}-tier`, noMap ? `${id}-nomap` : null, filtered ? `${id}-filtered` : null]

@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { createLayerState, type LayerAction, type LayerState } from "@/lib/layers";
 import { TEST_LINES, makeSection } from "@/lib/testdata";
-import type { Line } from "@/lib/types";
+import type { Line, NewsItem } from "@/lib/types";
 
 import SectionDetail from "./SectionDetail";
 
@@ -13,9 +13,16 @@ const NARU = TEST_LINES[1];
 const MARU = TEST_LINES[2];
 
 /** 상세를 그리고 dispatch 를 돌려준다. */
-function setup(line: Line | null, sectionId: string | null, state: LayerState = createLayerState()) {
+function setup(
+  line: Line | null,
+  sectionId: string | null,
+  state: LayerState = createLayerState(),
+  news: NewsItem[] = [],
+) {
   const dispatch = vi.fn<(action: LayerAction) => void>();
-  const view = render(<SectionDetail line={line} sectionId={sectionId} state={state} dispatch={dispatch} />);
+  const view = render(
+    <SectionDetail line={line} sectionId={sectionId} state={state} dispatch={dispatch} news={news} />,
+  );
   return { dispatch, ...view };
 }
 
@@ -240,5 +247,60 @@ describe("SectionDetail", () => {
   it("공정률 숫자(%)를 쓰지 않는다", () => {
     setup(GARAM, "garam-1");
     expect(detail().textContent).not.toMatch(/%|공정률/);
+  });
+
+  describe("최근 소식 (F16)", () => {
+    const item = (n: number, extra: Partial<NewsItem> = {}): NewsItem => ({
+      title: `가람선 소식 ${n}`,
+      url: `https://example.com/news/${n}`,
+      publisher: "가람뉴스",
+      published: "2026-11-27",
+      collected: "2026-11-28",
+      ...extra,
+    });
+
+    it("제목 링크(새 탭) · 출처 · 게시일을 보여 주고, 설명 한 줄을 붙인다", () => {
+      setup(GARAM, "garam-1", createLayerState(), [item(1)]);
+      const list = within(detail()).getByRole("list", { name: "최근 소식" });
+      const link = within(list).getByRole("link", { name: /가람선 소식 1/ });
+      expect(link).toHaveAttribute("href", "https://example.com/news/1");
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+      expect(link).toHaveTextContent("(새 탭)");
+      expect(list).toHaveTextContent("가람뉴스 · 2026년 11월 27일");
+      expect(within(detail()).getByText("자동으로 모은 참고 링크입니다. 단계·개통 목표의 근거가 아닙니다.")).toBeInTheDocument();
+    });
+
+    it("소식이 없으면 제목도 목록도 설명도 그리지 않는다", () => {
+      setup(GARAM, "garam-1", createLayerState(), []);
+      expect(within(detail()).queryByText("최근 소식")).not.toBeInTheDocument();
+      expect(within(detail()).queryByText(/자동으로 모은 참고 링크/)).not.toBeInTheDocument();
+    });
+
+    it("최대 5건만 보여 준다", () => {
+      setup(GARAM, "garam-1", createLayerState(), [1, 2, 3, 4, 5, 6, 7].map((n) => item(n)));
+      const list = within(detail()).getByRole("list", { name: "최근 소식" });
+      expect(within(list).getAllByRole("listitem")).toHaveLength(5);
+    });
+
+    it("제목에 진행률(%)이 들어간 소식은 그리지 않는다", () => {
+      setup(GARAM, "garam-1", createLayerState(), [item(1, { title: "공정률 45.5 % 달성" }), item(2)]);
+      expect(within(detail()).queryByText(/45\.5/)).not.toBeInTheDocument();
+      expect(within(detail()).getByRole("link", { name: /가람선 소식 2/ })).toBeInTheDocument();
+    });
+
+    it("출처 이름이 비어 있으면 게시일만 보여 준다", () => {
+      setup(GARAM, "garam-1", createLayerState(), [item(1, { publisher: "" })]);
+      const list = within(detail()).getByRole("list", { name: "최근 소식" });
+      expect(list).toHaveTextContent("2026년 11월 27일");
+      expect(list).not.toHaveTextContent("·");
+    });
+
+    it("관련 영상 블록 위에 놓인다", () => {
+      setup(GARAM, "garam-1", createLayerState(), [item(1)]);
+      const news = within(detail()).getByRole("list", { name: "최근 소식" });
+      const videos = within(detail()).getByRole("list", { name: "관련 영상" });
+      expect(news.compareDocumentPosition(videos) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
   });
 });

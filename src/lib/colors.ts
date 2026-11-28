@@ -85,6 +85,8 @@ const CSV_LINE_ALIASES: Readonly<Record<string, string>> = {
   "공항철도 1호선": "공항철도",
   // 신림선은 경전철 묶음 (pipeline/naming.py 의 경전철 표기와 같다)
   신림선: "경전철",
+  // 우이신설선은 경전철 묶음이다 (신림선과 같다)
+  우이신설선: "경전철",
 };
 
 /**

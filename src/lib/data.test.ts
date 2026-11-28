@@ -68,4 +68,14 @@ describe("public/data 계약", () => {
     expect(data.meta.osm.attribution).toContain("OpenStreetMap");
     expect(data.meta.osm.copyright_url).toMatch(/^https:\/\//);
   });
+
+  it("schematic.json 의 구간은 lines.json 구간과 id·노선이 맞고, 경로의 역은 모두 있다 (F10)", () => {
+    const byId = new Map(flat.map((f) => [f.section.id, f]));
+    const nodeIds = new Set(data.schematic.nodes.map((node) => node.id));
+    expect(nodeIds.size).toBe(data.schematic.nodes.length);
+    for (const item of data.schematic.sections) {
+      expect(byId.get(item.section_id)?.lineId, item.section_id).toBe(item.line_id);
+      for (const id of item.path) expect(nodeIds.has(id), `${item.section_id}: ${id}`).toBe(true);
+    }
+  });
 });

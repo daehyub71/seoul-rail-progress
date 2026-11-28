@@ -308,3 +308,131 @@ a { color: inherit; }
 
 /* 연도 — 고정폭 글꼴 */
 .year { font-family: var(--mono); font-weight: 600; white-space: nowrap; }
+
+/* ── 도식 노선도 ─────────────────────────────────────────────────────
+ * 격자 위 45도 선으로 그린 구간 그림(SchematicView). 등급은 선 모양으로 구분한다.
+ * 색은 위 토큰을 쓴다. 좁은 화면에서도 가로 페이지 스크롤이 생기지 않게 칸 안에만 둔다.
+ */
+
+/* 보기 방식 단추 — 제목 칸은 클릭을 막으므로 여기만 다시 받는다 */
+.view-switch {
+  pointer-events: auto;
+  display: inline-flex;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.view-switch button {
+  background: none;
+  border: 0;
+  padding: 4px 12px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.view-switch button[aria-pressed="true"] {
+  background: var(--amber);
+  color: var(--on-amber);
+  font-weight: 700;
+}
+
+/* 그림 칸 — 지도와 같이 stage 를 채우고 맨 아래 층에 둔다 */
+.sch-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  background: var(--map);
+  cursor: grab;
+  touch-action: none;
+}
+
+/* 누르는 선 — 투명하고 16px 폭이다. 면은 채우지 않는다(열린 선이라 안쪽이 눌리면 안 된다). */
+.sch-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 16;
+  cursor: pointer;
+  outline: none;
+  /* 선 굵기는 화면 px 로 둔다 — 확대해도 굵기가 변하지 않는다 */
+  vector-effect: non-scaling-stroke;
+}
+
+/* 보이는 선 — 누름을 받지 않는다. 등급별 모양: ① 실선 · ② 파선 · ③ 점선 */
+.sch-sec {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  vector-effect: non-scaling-stroke;
+}
+.sch-t1 { stroke: var(--amber); stroke-width: 5; }
+.sch-t2 { stroke: var(--amber-pale); stroke-width: 3.5; stroke-dasharray: 9 6; }
+.sch-t3 { stroke: var(--amber-pale); stroke-width: 2.5; stroke-dasharray: 1.5 6; opacity: 0.75; }
+/* 고른 구간은 굵게 */
+.sch-sel { stroke-width: 8; }
+/* 고른 노선이 아닌 것은 흐리게 — 등급 규칙보다 뒤에 둔다 */
+.sch-dim { opacity: 0.32; }
+/* 키보드 포커스: 누르는 선(앞 형제)이 포커스를 받으면 보이는 선을 밝고 굵게 한다 */
+.sch-hit:focus-visible + .sch-sec {
+  stroke: var(--amber-pale);
+  stroke-width: 9;
+  opacity: 1;
+}
+
+/* 역 — 끝점은 큰 고리와 이름, 만나는 역은 작은 고리 */
+.sch-ring { fill: var(--map); stroke: var(--ink); stroke-width: 2; }
+.sch-node.meet .sch-ring { stroke: var(--muted); stroke-width: 1.5; }
+.sch-label {
+  fill: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  /* 선 위에서도 읽히도록 바탕색 테두리를 먼저 그린다 */
+  paint-order: stroke;
+  stroke: var(--map);
+  stroke-width: 3px;
+}
+.sch-node.meet .sch-label { fill: var(--muted); }
+.sch-year {
+  fill: var(--amber-pale);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--map);
+  stroke-width: 3px;
+  pointer-events: none;
+}
+
+/* 확대·축소 단추 — 지도의 확대·축소와 같은 자리(노선 줄 위) */
+.sch-zoom {
+  right: var(--edge-right);
+  bottom: 82px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sch-zoom button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* 좁은 화면: 제목 줄에 노선 이름을 빼고 보기 단추를 줄여, 제목과 단추가 한 줄에 들게 한다.
+ * 그래도 넘치면 표시 설정 판을 92px 아래로 내려 단추를 가리지 않게 한다. (CSS 만 — 화면에서 확인한다)
+ * 구간 상세가 아래 판으로 올라오면 확대·축소도 판 위로 올린다. */
+@media (max-width: 720px) {
+  .slot-title .now { display: none; }
+  .slot-title h1 { font-size: 15px; }
+  .view-switch button { font-size: 12px; padding: 3px 10px; }
+  .slot-panel { top: 92px; }
+  .stage:has(.slot-detail aside) .sch-zoom { bottom: calc(55% + 8px); }
+}

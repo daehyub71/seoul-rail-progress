@@ -15,6 +15,7 @@ if [ "$mode" != web ]; then
   run pytest venv/bin/pytest -q
   run lines_schema venv/bin/python -m pipeline.lines_schema data/lines.json --osm public/data/new_osm.geojson --sections public/data/sections.geojson
   run lines_copy cmp data/lines.json public/data/lines.json
+  run schematic venv/bin/python -m pipeline.schematic --check
 fi
 if [ "$mode" != py ]; then
   run eslint npm run lint

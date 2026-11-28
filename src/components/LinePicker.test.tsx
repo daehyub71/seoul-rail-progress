@@ -177,4 +177,20 @@ describe("LinePicker", () => {
     const nav = screen.getByRole("navigation", { name: "신규 노선 고르기" });
     expect(within(nav).queryAllByRole("button")).toHaveLength(0);
   });
+
+  it("hideNoMapBadge 가 켜지면(도식 보기) 선형이 없는 노선에도 '지도 없음'을 달지 않는다", () => {
+    const dispatch = vi.fn();
+    render(
+      <LinePicker
+        lines={TEST_LINES}
+        sections={flattenSections(TEST_LINES)}
+        state={createLayerState()}
+        dispatch={dispatch}
+        hideNoMapBadge
+      />,
+    );
+    const maru = screen.getByRole("button", { name: "마루선" });
+    expect(within(maru).queryByText("지도 없음")).not.toBeInTheDocument();
+    expect(maru).not.toHaveAccessibleDescription(/지도 없음/);
+  });
 });

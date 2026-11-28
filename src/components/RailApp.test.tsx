@@ -56,4 +56,48 @@ describe("RailApp", () => {
     await userEvent.click(within(detail).getByRole("button", { name: "닫기" }));
     expect(screen.getByTestId("map")).toHaveTextContent("garam/null");
   });
+
+  it("보기 방식 단추로 실제 지도와 도식 노선도를 바꾼다 (F10)", async () => {
+    render(<RailApp data={TEST_DATA} />);
+    const group = screen.getByRole("group", { name: "보기 방식" });
+    const mapButton = within(group).getByRole("button", { name: "실제 지도" });
+    const diagramButton = within(group).getByRole("button", { name: "도식 노선도" });
+    expect(mapButton).toHaveAttribute("aria-pressed", "true");
+    expect(diagramButton).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByTestId("map")).toBeInTheDocument();
+
+    await userEvent.click(diagramButton);
+    expect(screen.getByRole("img", { name: "도식 노선도" })).toBeInTheDocument();
+    expect(screen.queryByTestId("map")).not.toBeInTheDocument();
+    expect(diagramButton).toHaveAttribute("aria-pressed", "true");
+    expect(mapButton).toHaveAttribute("aria-pressed", "false");
+
+    await userEvent.click(mapButton);
+    expect(screen.getByTestId("map")).toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: "도식 노선도" })).not.toBeInTheDocument();
+  });
+
+  it("도식 노선도에서도 노선 고르기 · 구간 상세가 같은 상태로 움직인다", async () => {
+    render(<RailApp data={TEST_DATA} />);
+    await userEvent.click(within(screen.getByRole("group", { name: "보기 방식" })).getByRole("button", { name: "도식 노선도" }));
+    const picker = screen.getByRole("navigation", { name: "신규 노선 고르기" });
+    await userEvent.click(within(picker).getByRole("button", { name: "나루선" }));
+    expect(screen.getByText("· 나루선")).toBeInTheDocument();
+    expect(screen.getByRole("complementary", { name: "구간 상세" })).toHaveTextContent("나루선");
+
+    const diagram = screen.getByRole("img", { name: "도식 노선도" });
+    await userEvent.click(within(diagram).getByRole("button", { name: /garam-2 시점/ }));
+    expect(screen.getByRole("complementary", { name: "구간 상세" })).toHaveTextContent("기본계획 고시 · 개통 목표 2031");
+  });
+
+  it("고른 노선의 최근 소식을 구간 상세에 싣고, 도식 보기에서는 '지도 없음' 표시를 달지 않는다", async () => {
+    render(<RailApp data={TEST_DATA} />);
+    const picker = screen.getByRole("navigation", { name: "신규 노선 고르기" });
+    await userEvent.click(within(picker).getByRole("button", { name: "가람선" }));
+    const news = within(screen.getByRole("complementary", { name: "구간 상세" })).getByRole("list", { name: "최근 소식" });
+    expect(within(news).getByRole("link", { name: /가람선 착공 소식/ })).toBeInTheDocument();
+
+    await userEvent.click(within(screen.getByRole("group", { name: "보기 방식" })).getByRole("button", { name: "도식 노선도" }));
+    expect(within(screen.getByRole("navigation", { name: "신규 노선 고르기" })).getByRole("button", { name: "마루선" })).not.toHaveTextContent("지도 없음");
+  });
 });

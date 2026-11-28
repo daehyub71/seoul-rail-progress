@@ -821,6 +821,10 @@ def _parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     parser.add_argument("--root", type=Path, default=Path("."), help="프로젝트 루트(입력 위치)")
     parser.add_argument("--out-root", type=Path, help="산출물을 쓸 루트 (기본: --root)")
     parser.add_argument(
+        "--youtube-date",
+        help="읽을 영상 파일의 기준일 research/youtube-<날짜>.json (기본: --as-of)",
+    )
+    parser.add_argument(
         "--stations-csv",
         type=Path,
         default=Path(DEFAULT_STATIONS_CSV),
@@ -860,7 +864,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                 osm=osm,
                 stations=[*osm_stations, *operating],
                 operating=operating,
-                videos=_load_videos(root / "research" / f"youtube-{as_of}.json"),
+                videos=_load_videos(
+                    root / "research" / f"youtube-{args.youtube_date or as_of}.json"
+                ),
                 as_of=as_of,
                 # 역 하나짜리 구간은 신규 역을 먼저 찾는다 (같은 이름이 떨어져 있을 때)
                 point_stations=(

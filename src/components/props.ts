@@ -12,6 +12,7 @@ import type {
   ExistingFeatureCollection,
   FlatSection,
   Line,
+  NewsItem,
   SectionFeatureCollection,
   StationsDoc,
 } from "@/lib/types";
@@ -56,9 +57,11 @@ export interface LinePickerProps {
   sections: FlatSection[];
   state: LayerState;
   dispatch: LayerDispatch;
+  /** 지도 대신 도식을 보는 중이면 true — 모든 노선이 도식에 있으므로 '지도 없음' 표시를 달지 않는다. */
+  hideNoMapBadge?: boolean;
 }
 
-/** 구간 상세 (F7·F8·F11·F12, F6 의 노선 켜기) — 레인 C */
+/** 구간 상세 (F7·F8·F11·F12·F16, F6 의 노선 켜기) — 레인 C */
 export interface SectionDetailProps {
   /** 고른 노선. 없으면 null. */
   line: Line | null;
@@ -66,6 +69,8 @@ export interface SectionDetailProps {
   sectionId: string | null;
   state: LayerState;
   dispatch: LayerDispatch;
+  /** 고른 노선의 최근 소식(새것이 앞). 없으면 빈 배열 — 목록을 그리지 않는다. */
+  news: NewsItem[];
 }
 
 /** 개통 일정 표 (F15) — 레인 C */
