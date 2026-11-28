@@ -6,6 +6,9 @@
 # 실패한 실행은 이번 실행이 만든 변경을 되돌린다 — 검증이 깨진 상태는 커밋하지 않는다.
 set -euo pipefail
 export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:/usr/bin:/bin"
+# node·npm·codex 는 nvm 아래에 있다 — launchd 는 셸 설정을 읽지 않으므로 가장 높은 버전의 bin 을 직접 넣는다
+for d in "$HOME"/.nvm/versions/node/*/bin; do [ -d "$d" ] && NVM_BIN="$d"; done
+[ -n "${NVM_BIN:-}" ] && export PATH="$NVM_BIN:$PATH"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
