@@ -31,6 +31,7 @@ CSV = REPO.parent / "basic_data2" / "station_coords_canonical.csv"
 # 2026-11-28 병합에서 정한 구간 id (line1-ext-1 은 미확인으로 내려 빠졌다). 바뀌면 안 된다.
 FROZEN_IDS: list[str] = [
     "gtx-a-1", "gtx-a-2", "gtx-a-3", "gtx-a-4", "gtx-b-1", "gtx-b-2", "gtx-c-1", "sinansan-1",
+    "sinansan-2",
     "sinansan-3", "seohae-1", "seohae-2", "dongbuk-1", "wirye-1", "wirye-sinsa-1",
     "daejang-hongdae-1", "dongtan-indeogwon-1", "wolgot-pangyo-1", "line7-ext-1", "line7-ext-2",
     "line7-ext-3", "line7-ext-4", "line9-ext-1", "line9-ext-2", "sinbundang-ext-1",

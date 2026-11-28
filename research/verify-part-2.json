@@ -1,646 +1,654 @@
 [
-  {
-    "row": 2,
-    "line": "GTX-A",
-    "from": "창릉역",
-    "to": "창릉역",
-    "kind": "GTX",
-    "stage": 5,
-    "stage_basis": "2026-03-06 고양시의회 본회의에서 교통국장이 'GTX-A 창릉역 신설 사업은 현재 공사 중, 30년 준공 예정'이라고 답변",
-    "target_open": "2030",
-    "sources": [
-      {
-        "title": "고양시의회 제302회(임시회) 본회의 회의록 제2호 (2026-03-06)",
-        "url": "https://goyangcouncil.go.kr/viewer/minutes.do?con_idx_sch=187&mem_sch=08140&schwrd=&uid=15491"
-      },
-      {
-        "title": "LH 보도자료 — 3기 신도시 고양창릉에 '고양은평선 광역철도' 본격 추진 (2026-09-30)",
-        "url": "https://xn--3-3u6ey6lv7rsa.kr/kor/CMS/Board/Board.do?board_seq=516&mCode=MN024&mgr_seq=12&mode=view&page=1"
-      },
-      {
-        "title": "고양시의회 건설교통위원회 행정사무감사 회의록 제5호 (2024-12-03)",
-        "url": "https://www.goyangcouncil.go.kr/viewer/minutes.do?uid=14592"
-      }
-    ],
-    "as_of": "2026-09-30",
-    "verified": true,
-    "changed": "",
-    "note": "개통 목표 2030은 LH 보도자료(2026-09-30)의 'GTX-A 창릉역(가칭, 2030년 개통 예정)' 문구. 2024-12-03 행정사무감사에서 광역교통개선대책 변경고시로 2026 → 2030으로 바뀌었다고 답변. 대곡역~연신내역 사이 신설역."
-  },
-  {
-    "row": 5,
-    "line": "GTX-B",
-    "from": "용산역",
-    "to": "상봉역",
-    "kind": "GTX",
-    "stage": 5,
-    "stage_basis": "2023-12 제4공구 우선시공분 착공, 2024-07 제1~3공구 착공 — 공단 사업현황 '(전공구) 공사중'",
-    "target_open": "2031",
-    "sources": [
-      {
-        "title": "국가철도공단 — 광역철도 주요사업현황",
-        "url": "https://www.kr.or.kr/sub/info.do?m=05010402"
-      },
-      {
-        "title": "국토교통부 업무보고 서면자료 (2025-12-12)",
-        "url": "https://www.molit.go.kr/2026plan/251212%28%EC%9E%90%EB%A3%8C%29_%EA%B5%AD%ED%86%A0%EA%B5%90%ED%86%B5%EB%B6%80_%EC%97%85%EB%AC%B4%EB%B3%B4%EA%B3%A0_%EC%84%9C%EB%A9%B4%EC%9E%90%EB%A3%8C.pdf"
-      },
-      {
-        "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
-        "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
-      }
-    ],
-    "as_of": "2026-09",
-    "verified": true,
-    "changed": "",
-    "note": "2031은 노선 전체 목표(경기도 2026-07-21 'B노선은 31년 개통을 목표로 공사 추진', 국토부 업무보고 'GTX-B: 25.8 착공(31 개통)'). 재정 구간만의 개통 목표는 문서에 없음. 공단 사업기간은 2022~2030년(개통 목표 아님). 경기도 GTX 현황 페이지(게시일 미표기)에는 '30년 개통 목표'로 남아 있어 서로 다름."
-  },
-  {
-    "row": 8,
-    "line": "신안산선",
-    "from": "여의도",
-    "to": "서울역",
-    "kind": "광역철도",
-    "stage": 1,
-    "stage_basis": "확인 못 함 — 안산시 페이지에는 '1단계: 송산차량기지~광명, 한양대~중앙~광명~여의도'만 있고 여의도~서울역(2단계) 서술이 없음",
-    "target_open": null,
-    "sources": [
-      {
-        "title": "안산시 — 철도사업안내 · 신안산선 복선전철",
-        "url": "https://ansan.go.kr/www/common/cntnts/selectContents.do?cntnts_id=C0001342"
-      }
-    ],
-    "as_of": "2026-11",
-    "verified": false,
-    "changed": "단서는 '안산시 사업현황에 2단계로 기재'라고 했으나 연 페이지 본문에 2단계·서울역 문구가 없음(노선도 그림 안의 글자는 확인 못 함)",
-    "note": "공단 광역철도 사업현황 페이지에도 '1단계(안산·시흥~여의도)' 표기만 있음. 공식 출처를 1회 검색했으나 여의도~서울역 구간을 다룬 정부·지자체 문서를 찾지 못함(언론 검색 결과에 2026-07 민간 제안 철회 보도가 보였으나 열어 확인하지 않음). 단계 1은 단서 값을 그대로 둔 것이며 확인된 값이 아님. 안산시 페이지는 게시일 미표기이고 '24년 개통 추진' 등 낡은 내용 — as_of는 열람 시점."
-  },
-  {
-    "row": 11,
-    "line": "서해선",
-    "from": "평택 청북(서해선)",
-    "to": "화성 향남(경부고속선)",
-    "kind": "일반철도",
-    "stage": 2,
-    "stage_basis": "2025-01-23 기획재정부 재정사업평가위원회에서 서해선~경부고속선 연결철도 예타 통과. 2026-07-21 경기도 '기본계획이 조속히 수립될 수 있도록 협의'(고시 전)",
-    "target_open": null,
-    "sources": [
-      {
-        "title": "KDI 경제정보센터 — 기획재정부 보도자료 '서해선~경부고속선 연결철도 등 예타 통과' (2025-01-23)",
-        "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=262699&pg=1&pp=20&topic=C"
-      },
-      {
-        "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
-        "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
-      }
-    ],
-    "as_of": "2026-07-21",
-    "verified": true,
-    "changed": "",
-    "note": "시점·종점 지명(평택 청북, 화성 향남)은 연 문서 본문에서 확인하지 못함(문서 표기는 '서해선~경부고속선 연결철도/연결선'). 단서의 '사업기간 종료 2031'도 확인 못 함. 세 번째 출처(cnportal.imeum.co.kr)는 503으로 열리지 않아 제외."
-  },
-  {
-    "row": 14,
-    "line": "위례신사선",
-    "from": "위례신도시",
-    "to": "신사역",
-    "kind": "경전철",
-    "stage": 2,
-    "stage_basis": "2026-03-10 신속예타 통과(B/C 1.06), 같은 날 기본계획 수립 용역 입찰공고, 용역 착수 2026-04 예정 — 기본계획 승인 고시 전",
-    "target_open": null,
-    "sources": [
-      {
-        "title": "서울시 보도자료 — 위례신사선 신속예타 통과…기본계획 즉시 공고 (2026-03-10)",
-        "url": "https://www.seoul.go.kr/news/news_report.do?nttNo=453805"
-      },
-      {
-        "title": "서울시의회 제335회 임시회 교통위원회 교통실 주요 현안 업무보고 (2026-04)",
-        "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0071789.pdf?time=20260622111008"
-      },
-      {
-        "title": "서울시 내 손안에 서울 — 예비타당성조사 앞둔 경전철 4개 노선에 거는 기대",
-        "url": "https://mediahub.seoul.go.kr/news/article/newsArticlePrintPopup.do?articleNo=2006868"
-      }
-    ],
-    "as_of": "2026-04",
-    "verified": true,
-    "changed": "",
-    "note": "개통 목표를 명시한 문장 없음. 교통실 업무보고(2026-04)는 '기본계획 15개월 → 기본 및 실시설계 1.5년 → 공사 6년' 일정만 제시. 서울시 2026 주요 업무계획(2026-02)에 '(예타 중) 위례신사선(35년)' 표기가 있으나 연도의 뜻이 문서에 적혀 있지 않아 넣지 않음. '경전철'·옛 2028 목표는 2023년 시민기자 칼럼 기준."
-  },
-  {
-    "row": 17,
-    "line": "월곶판교선",
-    "from": "월곶역",
-    "to": "판교역",
-    "kind": "일반철도",
-    "stage": 5,
-    "stage_basis": "2021-04-26 착공(공단 연혁 표). 2026-07-21 경기도 '월곶-판교 … 적기 개통을 목표로 공사 추진 중'",
-    "target_open": null,
-    "sources": [
-      {
-        "title": "국가철도공단 — 일반·광역철도 건설 연혁(착공·개통일 표)",
-        "url": "https://www.kr.or.kr/sub/info.do?m=05010102"
-      },
-      {
-        "title": "국가철도공단 보도참고 — 월판선·인동선 '2030년' 개통 관련 (2023-10-27)",
-        "url": "https://www.kr.or.kr/boardCnts/view.do?boardID=52&boardSeq=1118632&page=21"
-      },
-      {
-        "title": "국가철도공단 — 일반철도 사업계획(공사 중인 사업 표)",
-        "url": "https://www.kr.or.kr/sub/info.do?m=05010301"
-      },
-      {
-        "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
-        "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
-      }
-    ],
-    "as_of": "2026-07-21",
-    "verified": true,
-    "changed": "",
-    "note": "개통 목표 연도 명시 없음. 공단 사업기간 2015~2028, 2023-10-27 공단 보도참고 '28년말 완공 목표'는 완공·사업기간이라 개통 목표로 넣지 않음."
-  },
-  {
-    "row": 20,
-    "line": "7호선 연장",
-    "from": "석남역",
-    "to": "청라국제업무단지",
-    "kind": "도시철도",
-    "stage": 5,
-    "stage_basis": "2022-02 착공. 2026-09-30 기준 건설공사 누계공정률 57.05% 게시(석남역~청라국제도시역 전체)",
-    "target_open": null,
-    "sources": [
-      {
-        "title": "인천시 도시철도건설본부 — 청라국제도시 연장선 건설공사 공정현황(2026. 9. 30. 기준)",
-        "url": "https://www.incheon.go.kr/iurail/IU020201/3092669"
-      },
-      {
-        "title": "인천광역시의회 제312회(임시회) 환경교통위원회 회의록 제1호 (2026-07-20)",
-        "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2600352372631623&collection=minutes"
-      },
-      {
-        "title": "연합뉴스 — 7호선 청라연장선 개통 지연 (2026-07-10)",
-        "url": "https://www.yna.co.kr/amp/view/AKR20260710058300065"
-      }
-    ],
-    "as_of": "2026-09-30",
-    "verified": true,
-    "changed": "",
-    "note": "종전 목표는 1단계 2027. 2026-07-20 시의회 보고: 공정점검 TF 결과 1단계 개통이 2030년 상반기로 지연 예상, 민·관·정 TF를 재구성해 원점 재검토 중 — 확정된 새 목표가 아니어서 null. 공정현황 게시물의 사업기간은 2022~2029년('정상화 방안 수립 결과에 따라 변동'). 공정률은 1·2단계를 합친 값."
-  },
-  {
-    "row": 23,
-    "line": "9호선 연장",
-    "from": "고덕강일1지구",
-    "to": "남양주 왕숙·진접",
-    "kind": "광역철도",
-    "stage": 4,
-    "stage_basis": "2024-12 기본계획 승인(대광위). 2026-07-21 경기도 '공사 시행을 위한 설계과정 추진, 내년 상반기 실시설계 완료 목표'. 2026-09 3·4·6공구 실시설계 적격자 선정 완료, 2·5공구 유찰",
-    "target_open": "2031",
-    "sources": [
-      {
-        "title": "서울시의회 제334회 임시회 교통위원회 도시기반시설본부(도시철도국) 주요업무보고 (2026-02)",
-        "url": "https://ms.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0071025.pdf?time=20260625134803"
-      },
-      {
-        "title": "경기도 보도자료 — '강동하남남양주선' 기본계획 대광위 승인, 2031년 개통 목표 (2024-12-24)",
-        "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s017&number=64209"
-      },
-      {
-        "title": "서울신문 — 이대한 경기도의원, 강동하남남양주선 추진상황 점검 (2026-09-14)",
-        "url": "https://m.go.seoul.co.kr/news/publicnews/local_govern/kyungki_do/2026/09/14/20260914500268"
-      },
-      {
-        "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
-        "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
-      }
-    ],
-    "as_of": "2026-09-14",
-    "verified": true,
-    "changed": "서울시 업무보고의 기준월은 2026-02(단서는 2026-03)",
-    "note": "강동하남남양주선(9호선 5단계). 2031은 경기도 보도자료(2024-12-24) '2031년 개통 목표'. 서울시 구간(1공구)은 2026-02 문서에서 2026-10 실시설계 적격자 선정·2026-11 우선시공분 착공 '예정'이었고 실제 착공은 확인하지 못함. 서울시 구간 사업기간 22~32. 문서의 구간 표기는 '강동~하남~남양주 왕숙'(서울신문 기사는 '왕숙·진접2지구')."
-  },
-  {
-    "row": 26,
-    "line": "신분당선 연장",
-    "from": "호매실",
-    "to": "봉담",
-    "kind": "광역철도",
-    "stage": 1,
-    "stage_basis": "제4차 국가철도망 구축계획 반영(화성시 2026-07-23 답변, 수원시 철도사업 현황 표). 2025-12 화성시 자체 사전타당성 재조사 결과로 국토부에 건의",
-    "target_open": null,
-    "sources": [
-      {
-        "title": "수원시 교통 분야 — 철도사업 추진현황",
-        "url": "https://www.suwon.go.kr/sw-www/deptHome/dep_traffic/traffic01/traffic01_03.jsp"
-      },
-      {
-        "title": "화성시의회 제253회(임시회) 도시건설위원회 회의록 제3차 (2026-07-23, 국회도서관 뷰어)",
-        "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2584307409094187&collection=minutes"
-      }
-    ],
-    "as_of": "2026-07-23",
-    "verified": true,
-    "changed": "",
-    "note": "제4차 계획 고시일(2021-07-05)은 연 문서에 날짜가 없어 stage_basis에 넣지 않음. 화성시 철도전략과장: 'B/C가 적게 나와' 후속 절차 지연. 수원시 표: L=7.0km."
-  },
-  {
-    "row": 29,
-    "line": "수도권 전철 1호선 연장",
-    "from": "서동탄역",
-    "to": "동탄역",
-    "kind": "광역철도",
-    "stage": 5,
-    "stage_basis": "2026-07-23 화성시 '동탄인덕원선 입출고선을 활용하여 경부선 1호선 연장구간 내 신규 역사(가칭 솔빛나루역) 신설 — 현재 설계와 공사를 동시에 추진'",
-    "target_open": "2029",
-    "sources": [
-      {
-        "title": "화성시의회 제253회(임시회) 도시건설위원회 회의록 제3차 (2026-07-23, 국회도서관 뷰어)",
-        "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2584307409094187&collection=minutes"
-      }
-    ],
-    "as_of": "2026-07-23",
-    "verified": false,
-    "changed": "두 번째 출처(화성시의회 뷰어)는 첫 번째와 같은 회의록이라 하나만 실음",
-    "note": "2029는 '2029년 동탄인덕원선과 동시 개통 목표' 문구(솔빛나루역 신설 사업 보고). 문서는 '1호선 연장구간', '동탄역이 1호선이 연장됨'이라고만 하고 '서동탄~동탄'이라는 구간 표기는 없음. 같은 문서에서 동탄인덕원선은 '2024년 6월 착공, 2029년도 개통 목표'(공단 연혁 표의 착공일은 2021-04-26). [2026-11-28 미확인으로 내림] 근거 문서는 '경부선 1호선 연장구간 내 신규 역사(가칭 솔빛나루역) 신설' 사업 보고다. '설계와 공사를 동시에 추진'과 '2029년 동시 개통 목표'는 그 신규 역 신설에 관한 문장이어서, 서동탄~동탄 구간의 단계(5)와 개통 목표(2029)를 뒷받침하지 못한다. 값은 고치지 않고 그대로 뒀다."
-  },
-  {
-    "row": 32,
-    "line": "판교오포선",
-    "from": "판교역",
-    "to": "오포",
-    "kind": "경전철",
-    "stage": 1,
-    "stage_basis": "2025-12-12 제2차 경기도 도시철도망 구축계획 승인·고시(신규 6개 노선 중 하나, 9.50km)",
-    "target_open": null,
-    "sources": [
-      {
-        "title": "경기도 — 제2차 도시철도망 구축계획 관련 언론브리핑 (2025-12-12)",
-        "url": "https://gnews.gg.go.kr/news/news_detail_m.do?number=202512120856048508C117&s_code=C117"
-      }
-    ],
-    "as_of": "2025-12-12",
-    "verified": true,
-    "changed": "두 번째 출처(성남시의회 회의록)는 빈 응답이라 확인 못 해 제외",
-    "note": "차량 형식(경전철)은 연 문서에 없음 — kind는 단서 값. 단서의 '모란~판교 연장 결과와 연계 검토'는 확인 못 함."
-  },
-  {
-    "row": 35,
-    "line": "면목선",
-    "from": "청량리역",
-    "to": "신내역",
-    "kind": "경전철",
-    "stage": 2,
-    "stage_basis": "2024-06-05 예타 통과. 기본계획 수립 중 — 서울시 2026 주요 업무계획(2026-02) '(기본계획) 면목선 ※ 기본계획 승인: 26년 下'. 승인 고시는 확인 못 함",
-    "target_open": "2033",
-    "sources": [
-      {
-        "title": "서울시의회 면목선 건설사업 조속 추진을 위한 특별위원회 활동결과보고서 (2026-02)",
-        "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0070802.pdf?time=20260608112528"
-      },
-      {
-        "title": "서울시 — 다시 강북전성시대 2.0 기자설명회 자료 (2026-02)",
-        "url": "https://uri.seoul.go.kr/resources/morenCMS/site/web/file/%EB%8B%A4%EC%8B%9C%EA%B0%95%EB%B6%81%EC%A0%84%EC%84%B1%EC%8B%9C%EB%8C%802.0_%EA%B8%B0%EC%9E%90%EC%84%A4%EB%AA%85%ED%9A%8C.pdf"
-      },
-      {
-        "title": "서울시 2026 주요 업무계획 (2026-02)",
-        "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0070803.pdf?time=20260623134536"
-      }
-    ],
-    "as_of": "2026-02",
-    "verified": true,
-    "changed": "단서의 '2026년 기본계획안 공청회 공고'(서울시 고시공고 463192)는 본문이 열리지 않아 확인 못 하고 출처에서 뺌. 서울시 2026 주요 업무계획을 출처에 더함",
-    "note": "2033은 기자설명회 자료의 '면목선(33년 개통예정)'. 2026-09 언론 검색 결과에는 아직 기본계획(안) 단계로 나오나 열어 확인하지 않음 — 승인 고시가 났다면 3단계로 올려야 함."
-  },
-  {
-    "row": 38,
-    "line": "강북횡단선",
-    "from": "목동역",
-    "to": "청량리역",
-    "kind": "경전철",
-    "stage": 1,
-    "stage_basis": "예타 미통과 뒤 재구성 중 — 서울시 설명자료(2026-10-16) '강북횡단선 등 예비타당성조사 미통과 노선에 대한 전략적 재구성', 제3차 도시철도망 구축계획 승인 절차 진행(대광위 전문기관 검토). 시의회 보고서(2026-02) '강북횡단선, 목동선: 예타탈락으로 대안검토중(24.7~)'",
-    "target_open": null,
-    "sources": [
-      {
-        "title": "서울시 설명자료 — 서울시 도시철도망 계획 1년 반 늑장…강북횡단선 등 차질 우려 관련 (2026-10-16)",
-        "url": "https://mediahub.seoul.go.kr/archives/2019744"
-      },
-      {
-        "title": "서울시의회 면목선 건설사업 조속 추진을 위한 특별위원회 활동결과보고서 (2026-02)",
-        "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0070802.pdf?time=20260608112528"
-      },
-      {
-        "title": "서울시 내 손안에 서울 — 예비타당성조사 앞둔 경전철 4개 노선에 거는 기대",
-        "url": "https://mediahub.seoul.go.kr/news/article/newsArticlePrintPopup.do?articleNo=2006868"
-      }
-    ],
-    "as_of": "2026-10-16",
-    "verified": true,
-    "changed": "단계 2(예타) → 1(계획 반영): 예타에서 탈락해 지금 진행 중인 예타가 없고, 도시철도망 계획 단계에서 노선을 다시 짜고 있음",
-    "note": "판정에 여지가 있음 — '예타를 거친 노선'으로 보면 2로 둘 수도 있다. 서울시는 '승인 즉시 후속 절차 착수, 민선 9기 내 예타 통과' 목표라고 밝힘. 구간(목동~청량리 25.7km)·경전철은 2023년 시민기자 칼럼 기준."
-  },
-  {
-    "row": 41,
-    "line": "인천 순환3호선",
-    "from": "송도달빛축제공원역",
-    "to": "검단신도시",
-    "kind": "도시철도",
-    "stage": 1,
-    "stage_basis": "2026-02-13 제2차 인천 도시철도망 구축계획 국토부 최종 승인. 사전타당성조사 중, 2026년 상반기 예타 신청 계획",
-    "target_open": null,
-    "sources": [
-      {
-        "title": "인천시 보도자료 — 인천 도시철도 사통팔달 교통망 완성(제2차 도시철도망구축계획 확정) (2026-02-13)",
-        "url": "https://www.incheon.go.kr/mayor_9/MA05010000/view?beginDt=&curPage=92&endDt=&repSeq=DOM_0000000014168594&srchMainManagerDeptNm=&srchRepContents=&srchRepTitle="
-      },
-      {
-        "title": "인천시 설명자료 — 인천1호선 송도8공구 연장 및 인천 순환3호선 통합 추진 우려 (2026-02-13)",
-        "url": "https://www.incheon.go.kr/IC010205/view?curPage=126&repSeq=DOM_0000000014168612"
-      }
-    ],
-    "as_of": "2026-02-13",
-    "verified": true,
-    "changed": "",
-    "note": "기점(송도달빛축제공원역)은 설명자료에서 확인. 종점은 연 문서에 없음(언론 검색 결과에는 '검단호수공원역'으로 나오나 열어 확인하지 않음). 인천1호선 송도8공구 연장과 노선이 겹치면 기점을 미송중학교로 바꾼다고 밝힘. 예타 신청·대상 선정 여부는 확인 못 함 — 선정됐다면 2단계."
-  },
-  {
-    "row": 44,
-    "line": "수원 도시철도 1호선",
-    "from": "수원역",
-    "to": "한일타운 인근",
-    "kind": "트램",
-    "stage": 1,
-    "stage_basis": "2025-12-12 제2차 경기도 도시철도망 구축계획 승인·고시(트램 6.72km). 2026-02-09 경기도 '출발단계, 사전타당성 조사 용역 이후 예타'",
-    "target_open": null,
-    "sources": [
-      {
-        "title": "경기도 — 제2차 도시철도망 구축계획 관련 언론브리핑 (2025-12-12)",
-        "url": "https://gnews.gg.go.kr/news/news_detail_m.do?number=202512120856048508C117&s_code=C117"
-      },
-      {
-        "title": "경기도의회 제388회(임시회) 건설교통위원회 회의록 제2호 (2026-02-09)",
-        "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15514&spkrId=10509"
-      }
-    ],
-    "as_of": "2026-02-09",
-    "verified": true,
-    "changed": "",
-    "note": ""
-  },
-  {
-    "row": 47,
-    "line": "우이신설선 연장",
-    "from": "솔밭공원역",
-    "to": "방학역",
-    "kind": "경전철",
-    "stage": 5,
-    "stage_basis": "2025-09-16 실시설계 포함 공사 계약(우선시공분 공사와 실시설계 동시 추진), 2025-11-24 착공. 서울시 2026 주요 업무계획(2026-02) '공사 중' 분류",
-    "target_open": "2032",
-    "sources": [
-      {
-        "title": "서울시 — '우이신설 연장선' 사업 본격화 (2025-09-17)",
-        "url": "https://news.seoul.go.kr/citybuild/archives/528900"
-      },
-      {
-        "title": "서울시 내 손안에 서울 — 드디어 첫 삽! 우이신설 방학역 연장 (2025-11-25)",
-        "url": "https://mediahub.seoul.go.kr/archives/2016301"
-      },
-      {
-        "title": "서울시 — 다시 강북전성시대 2.0 기자설명회 자료 (2026-02)",
-        "url": "https://uri.seoul.go.kr/resources/morenCMS/site/web/file/%EB%8B%A4%EC%8B%9C%EA%B0%95%EB%B6%81%EC%A0%84%EC%84%B1%EC%8B%9C%EB%8C%802.0_%EA%B8%B0%EC%9E%90%EC%84%A4%EB%AA%85%ED%9A%8C.pdf"
-      },
-      {
-        "title": "서울시 2026 주요 업무계획 (2026-02)",
-        "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0070803.pdf?time=20260623134536"
-      },
-      {
-        "title": "서울시의회 제334회 임시회 교통위원회 도시기반시설본부(도시철도국) 주요업무보고 (2026-02)",
-        "url": "https://ms.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0071025.pdf?time=20260625134803"
-      }
-    ],
-    "as_of": "2026-02",
-    "verified": true,
-    "changed": "착공일(2025-11-24) 출처를 더함. 단서의 세 번째 출처 번호 A0070803은 서울시 2026 주요 업무계획",
-    "note": "2032는 기자설명회 자료 '우이신설 연장선(32년 개통예정)'과 서울시 보도자료 '2032년 준공 목표'. 본공사 착공은 2026-10 예정(2026-02 업무보고)이었고 실제 여부는 확인하지 못함 — 지금까지 확인된 착공은 우선시공분. 착공일을 적은 글은 서울시 매체의 시민기자 기사."
-  },
-  {
-    "row": 50,
-    "line": "서부권 광역급행철도",
-    "from": "김포 장기",
-    "to": "부천종합운동장",
-    "kind": "GTX",
-    "stage": 2,
-    "stage_basis": "2025-07 예타 통과. 2026-07-21 경기도 '기본계획 및 타당성평가 용역 진행 중'",
-    "target_open": null,
-    "sources": [
-      {
-        "title": "경기도 — 수도권 광역급행철도(GTX) 사업 현황",
-        "url": "https://web1.gg.go.kr/contents/contents.do?ciIdx=497&menuId=1850"
-      },
-      {
-        "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
-        "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
-      }
-    ],
-    "as_of": "2026-07-21",
-    "verified": true,
-    "changed": "연 문서의 구간 표기는 '장기∼청량리 49.1km' — 부천종합운동장 종점은 확인 못 함",
-    "note": "경기도 현황 표: 사업방식·사업기간 '미정', 총사업비 2조 6,710억원. 신설 구간과 GTX-B 공용 구간의 경계는 기본계획 고시 때 다시 확인 필요."
-  },
-  {
-    "row": 53,
-    "line": "용문홍천선",
-    "from": "양평 용문역",
-    "to": "강원 홍천",
-    "kind": "광역철도",
-    "stage": 2,
-    "stage_basis": "2025-12-22 예타 통과. 2026-07-21 경기도 '국가철도공단에서 기본계획을 막 착수'",
-    "target_open": null,
-    "sources": [
-      {
-        "title": "경기도 보도자료 — '용문~홍천 광역철도' 예비타당성조사 통과 (2025-12-23)",
-        "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s017&number=68836"
-      },
-      {
-        "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
-        "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
-      }
-    ],
-    "as_of": "2026-07-21",
-    "verified": true,
-    "changed": "",
-    "note": "개통 목표를 명시한 공식 문장 없음. 2026-07-21 회의에서 의원이 '2029년 하반기 착공, 34년 개통 목표가 맞느냐'고 묻자 과장이 '대략 … 아마 그렇게 갈 것 같다'고 답한 정도라 넣지 않음. 32.7km 단선."
-  },
-  {
-    "row": 56,
-    "line": "경강선 연장",
-    "from": "여주역",
-    "to": "서원주역",
-    "kind": "일반철도",
-    "stage": 5,
-    "stage_basis": "2023-12 전 구간 공사 착공(공단 연혁 표 2023-12-26, 강원도 카드 '전구간 공사착공(23.12.)'), 2024-01-12 착공식",
-    "target_open": "2028",
-    "sources": [
-      {
-        "title": "국가철도공단 — 일반·광역철도 건설 연혁(착공·개통일 표)",
-        "url": "https://www.kr.or.kr/sub/info.do?m=05010102"
-      },
-      {
-        "title": "강원특별자치도 도지사 공약사업 관리카드 4-88 여주~원주 복선전철 건설 (2025-09 현재)",
-        "url": "https://state.gwd.go.kr/page/gwprovin/download/pledge/2025/03/4-88.pdf"
-      },
-      {
-        "title": "국가철도공단 — 일반철도 사업계획(공사 중인 사업 표)",
-        "url": "https://www.kr.or.kr/sub/info.do?m=05010301"
-      },
-      {
-        "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
-        "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
-      }
-    ],
-    "as_of": "2025-09",
-    "verified": true,
-    "changed": "",
-    "note": "2028은 강원도 공약사업 관리카드(2025-09 현재)의 '목표연도(28년) 개통' 문구. 공단 사업기간은 2014~2029로 한 해 다름(개통 목표 아님). 경기도 2026-07-21 '여주-원주 … 적기 개통을 목표로 공사 추진 중'(연도 없음). 문서의 구간 표기는 '여주~원주', 착공식 장소가 서원주역."
-  },
-  {
-    "row": 59,
-    "line": "수원발 KTX 직결선",
-    "from": "서정리역",
-    "to": "평택지제역",
-    "kind": "일반철도",
-    "stage": 5,
-    "stage_basis": "공단 사업현황 '수원발KTX 사업구간 공사 계속, 공정률(26.9월 기준) 98.0%'",
-    "target_open": "2026",
-    "sources": [
-      {
-        "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
-        "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
-      },
-      {
-        "title": "국가철도공단 — 고속철도 사업계획",
-        "url": "https://www.kr.or.kr/sub/info.do?m=05010201"
-      },
-      {
-        "title": "국가철도공단 — 고속철도 주요사업현황",
-        "url": "https://www.kr.or.kr/sub/info.do?m=05010202"
-      }
-    ],
-    "as_of": "2026-09",
-    "verified": true,
-    "changed": "",
-    "note": "2026은 경기도 2026-07-21 '수원 및 인천발 KTX 사업은 26년 개통 … 목표'. 공단은 '노반 공사 중, 27년 완료 계획', 사업기간 2016~2027로 적어 서로 어긋남. 오늘(2026-11-28) 기준 개통 여부·일정 변경은 확인하지 않음 — 싣기 전에 다시 볼 것. 공단 분류는 고속철도 사업."
-  },
-  {
-    "row": 62,
-    "line": "동백신봉선",
-    "from": "동백역",
-    "to": "신봉",
-    "kind": "경전철",
-    "stage": 1,
-    "stage_basis": "2025-12-12 제2차 경기도 도시철도망 구축계획 승인·고시(신규 6개 노선 중 하나, 14.70km)",
-    "target_open": null,
-    "sources": [
-      {
-        "title": "경기도 — 제2차 도시철도망 구축계획 관련 언론브리핑 (2025-12-12)",
-        "url": "https://gnews.gg.go.kr/news/news_detail_m.do?number=202512120856048508C117&s_code=C117"
-      }
-    ],
-    "as_of": "2025-12-12",
-    "verified": true,
-    "changed": "",
-    "note": "차량 형식(경전철)은 연 문서에 없음 — kind는 단서 값."
-  },
-  {
-    "row": 65,
-    "line": "대곡고양시청식사선",
-    "from": "대곡역",
-    "to": "식사지구",
-    "kind": "트램",
-    "stage": 1,
-    "stage_basis": "2025-12-12 제2차 경기도 도시철도망 구축계획 승인·고시(트램 6.25km, 고양시청 경유)",
-    "target_open": null,
-    "sources": [
-      {
-        "title": "경기도 — 제2차 도시철도망 구축계획 관련 언론브리핑 (2025-12-12)",
-        "url": "https://gnews.gg.go.kr/news/news_detail_m.do?number=202512120856048508C117&s_code=C117"
-      },
-      {
-        "title": "고양시의회 제302회(임시회) 본회의 회의록 제2호 (2026-03-06)",
-        "url": "https://goyangcouncil.go.kr/viewer/minutes.do?con_idx_sch=187&mem_sch=08140&schwrd=&uid=15491"
-      }
-    ],
-    "as_of": "2026-03-06",
-    "verified": true,
-    "changed": "",
-    "note": "2026-03-06 고양시장 답변: 사전타당성 검토 용역으로 최종 노선 선정 → 2027 예타 신청, 2029 예타 통과, 2030 기본계획, 2032 착공 목표(개통 목표 없음). 고양은평선 일산 연장이 광역교통 시행계획에 반영되면 그쪽을 우선 추진 검토."
-  },
-  {
-    "row": 68,
-    "line": "용현서창선",
-    "from": "용현",
-    "to": "서창",
-    "kind": "도시철도",
-    "stage": 1,
-    "stage_basis": "2026-02-13 제2차 인천 도시철도망 구축계획 국토부 최종 승인. 2026-05 사업화 방안 수립용역 착수(2027-05 준공 예정)",
-    "target_open": null,
-    "sources": [
-      {
-        "title": "인천시 보도자료 — 인천 도시철도 사통팔달 교통망 완성(제2차 도시철도망구축계획 확정) (2026-02-13)",
-        "url": "https://www.incheon.go.kr/mayor_9/MA05010000/view?beginDt=&curPage=92&endDt=&repSeq=DOM_0000000014168594&srchMainManagerDeptNm=&srchRepContents=&srchRepTitle="
-      },
-      {
-        "title": "인천광역시의회 제312회(임시회) 환경교통위원회 회의록 제1호 (2026-07-20)",
-        "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2600352372631623&collection=minutes"
-      }
-    ],
-    "as_of": "2026-07-20",
-    "verified": true,
-    "changed": "",
-    "note": "정거장 단위 시점·종점은 연 문서에 없음. 용역은 '예비타당성조사 대상 사업 선정을 위한' 것."
-  },
-  {
-    "row": 71,
-    "line": "영종트램",
-    "from": "영종국제도시",
-    "to": "영종국제도시",
-    "kind": "트램",
-    "stage": 1,
-    "stage_basis": "2026-02-13 제2차 인천 도시철도망 구축계획 국토부 최종 승인(7개 노선 중 하나)",
-    "target_open": null,
-    "sources": [
-      {
-        "title": "인천시 보도자료 — 인천 도시철도 사통팔달 교통망 완성(제2차 도시철도망구축계획 확정) (2026-02-13)",
-        "url": "https://www.incheon.go.kr/mayor_9/MA05010000/view?beginDt=&curPage=92&endDt=&repSeq=DOM_0000000014168594&srchMainManagerDeptNm=&srchRepContents=&srchRepTitle="
-      }
-    ],
-    "as_of": "2026-02-13",
-    "verified": true,
-    "changed": "",
-    "note": "시점·종점은 연 문서에 없어 from·to를 같은 값으로 둠. 보도자료는 '나머지 노선들도 투자 우선순위에 따라 순차 추진'이라고만 함."
-  },
-  {
-    "row": 74,
-    "line": "동탄청주공항 광역철도",
-    "from": "동탄",
-    "to": "청주공항",
-    "kind": "광역철도",
-    "stage": 2,
-    "stage_basis": "2025-08 국토부가 민자적격성조사 의뢰(잠실~청주공항 민간제안사업에 포함) — 화성시 2026-07-23 보고",
-    "target_open": null,
-    "sources": [
-      {
-        "title": "화성시의회 제253회(임시회) 도시건설위원회 회의록 제3차 (2026-07-23, 국회도서관 뷰어)",
-        "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2584307409094187&collection=minutes"
-      },
-      {
-        "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
-        "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
-      }
-    ],
-    "as_of": "2026-07-23",
-    "verified": true,
-    "changed": "",
-    "note": "민자적격성조사를 민자 사업의 예타 단계로 보아 2로 둠. 경기도 2026-07-21도 '잠실-청주공항 … 민자적격성조사 진행 중'. 민자 제안 노선에 포함되면 구간 단위가 잠실~청주공항으로 바뀔 수 있음."
-  }
+ {
+  "row": 2,
+  "line": "GTX-A",
+  "from": "창릉역",
+  "to": "창릉역",
+  "kind": "GTX",
+  "stage": 5,
+  "stage_basis": "2026-03-06 고양시의회 본회의에서 교통국장이 'GTX-A 창릉역 신설 사업은 현재 공사 중, 30년 준공 예정'이라고 답변",
+  "target_open": "2030",
+  "sources": [
+   {
+    "title": "고양시의회 제302회(임시회) 본회의 회의록 제2호 (2026-03-06)",
+    "url": "https://goyangcouncil.go.kr/viewer/minutes.do?con_idx_sch=187&mem_sch=08140&schwrd=&uid=15491"
+   },
+   {
+    "title": "LH 보도자료 — 3기 신도시 고양창릉에 '고양은평선 광역철도' 본격 추진 (2026-09-30)",
+    "url": "https://xn--3-3u6ey6lv7rsa.kr/kor/CMS/Board/Board.do?board_seq=516&mCode=MN024&mgr_seq=12&mode=view&page=1"
+   },
+   {
+    "title": "고양시의회 건설교통위원회 행정사무감사 회의록 제5호 (2024-12-03)",
+    "url": "https://www.goyangcouncil.go.kr/viewer/minutes.do?uid=14592"
+   }
+  ],
+  "as_of": "2026-09-30",
+  "verified": true,
+  "changed": "",
+  "note": "개통 목표 2030은 LH 보도자료(2026-09-30)의 'GTX-A 창릉역(가칭, 2030년 개통 예정)' 문구. 2024-12-03 행정사무감사에서 광역교통개선대책 변경고시로 2026 → 2030으로 바뀌었다고 답변. 대곡역~연신내역 사이 신설역."
+ },
+ {
+  "row": 5,
+  "line": "GTX-B",
+  "from": "용산역",
+  "to": "상봉역",
+  "kind": "GTX",
+  "stage": 5,
+  "stage_basis": "2023-12 제4공구 우선시공분 착공, 2024-07 제1~3공구 착공 — 공단 사업현황 '(전공구) 공사중'",
+  "target_open": "2031",
+  "sources": [
+   {
+    "title": "국가철도공단 — 광역철도 주요사업현황",
+    "url": "https://www.kr.or.kr/sub/info.do?m=05010402"
+   },
+   {
+    "title": "국토교통부 업무보고 서면자료 (2025-12-12)",
+    "url": "https://www.molit.go.kr/2026plan/251212%28%EC%9E%90%EB%A3%8C%29_%EA%B5%AD%ED%86%A0%EA%B5%90%ED%86%B5%EB%B6%80_%EC%97%85%EB%AC%B4%EB%B3%B4%EA%B3%A0_%EC%84%9C%EB%A9%B4%EC%9E%90%EB%A3%8C.pdf"
+   },
+   {
+    "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
+    "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+   }
+  ],
+  "as_of": "2026-09",
+  "verified": true,
+  "changed": "",
+  "note": "2031은 노선 전체 목표(경기도 2026-07-21 'B노선은 31년 개통을 목표로 공사 추진', 국토부 업무보고 'GTX-B: 25.8 착공(31 개통)'). 재정 구간만의 개통 목표는 문서에 없음. 공단 사업기간은 2022~2030년(개통 목표 아님). 경기도 GTX 현황 페이지(게시일 미표기)에는 '30년 개통 목표'로 남아 있어 서로 다름."
+ },
+ {
+  "row": 8,
+  "line": "신안산선",
+  "from": "여의도",
+  "to": "서울역",
+  "kind": "광역철도",
+  "stage": 2,
+  "stage_basis": "민간 제안 사업으로 사업의향서 평가를 거쳐 KDI 민자적격성 조사 중('24.5~) — 국회예산정책처 2024-10 분석. 국토부 2025년도 성과관리 시행계획(2025-04): '25년 내 신안산선 2단계(여의도~서울역) 민자적격성조사 통과를 목표로 추진'",
+  "target_open": null,
+  "sources": [
+   {
+    "title": "국토교통부 2025년도 성과관리 시행계획",
+    "url": "https://www.evaluation.go.kr/upload2/atch/eval/20250508092732377.pdf"
+   },
+   {
+    "title": "국회예산정책처 2025년도 예산안 위원회별 분석 [국토교통위원회]",
+    "url": "https://nabo.go.kr/board/file/down.do?fid=33318253"
+   }
+  ],
+  "as_of": "2025-04",
+  "verified": true,
+  "changed": "미확인 → 확인. 단계 1 → 2(민자적격성 조사)",
+  "note": "공단 광역철도 사업현황 페이지에도 '1단계(안산·시흥~여의도)' 표기만 있음. 공식 출처를 1회 검색했으나 여의도~서울역 구간을 다룬 정부·지자체 문서를 찾지 못함(언론 검색 결과에 2026-07 민간 제안 철회 보도가 보였으나 열어 확인하지 않음). 단계 1은 단서 값을 그대로 둔 것이며 확인된 값이 아님. 안산시 페이지는 게시일 미표기이고 '24년 개통 추진' 등 낡은 내용 — as_of는 열람 시점. [2026-11-28 브라우저 재대조] 두 PDF를 직접 받아 문장을 확인했다. 최신 공식 문서가 2025-04라 그 뒤 변화(조사 결과, 2026-07 민간 제안 철회 보도)는 공식 문서로 확인하지 못했다 — 다음 갱신 때 우선 확인."
+ },
+ {
+  "row": 11,
+  "line": "서해선",
+  "from": "평택 청북(서해선)",
+  "to": "화성 향남(경부고속선)",
+  "kind": "일반철도",
+  "stage": 2,
+  "stage_basis": "2025-01-23 기획재정부 재정사업평가위원회에서 서해선~경부고속선 연결철도 예타 통과. 2026-07-21 경기도 '기본계획이 조속히 수립될 수 있도록 협의'(고시 전)",
+  "target_open": null,
+  "sources": [
+   {
+    "title": "KDI 경제정보센터 — 기획재정부 보도자료 '서해선~경부고속선 연결철도 등 예타 통과' (2025-01-23)",
+    "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=262699&pg=1&pp=20&topic=C"
+   },
+   {
+    "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
+    "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+   }
+  ],
+  "as_of": "2026-07-21",
+  "verified": true,
+  "changed": "",
+  "note": "시점·종점 지명(평택 청북, 화성 향남)은 연 문서 본문에서 확인하지 못함(문서 표기는 '서해선~경부고속선 연결철도/연결선'). 단서의 '사업기간 종료 2031'도 확인 못 함. 세 번째 출처(cnportal.imeum.co.kr)는 503으로 열리지 않아 제외."
+ },
+ {
+  "row": 14,
+  "line": "위례신사선",
+  "from": "위례신도시",
+  "to": "신사역",
+  "kind": "경전철",
+  "stage": 2,
+  "stage_basis": "2026-03-10 신속예타 통과(B/C 1.06), 같은 날 기본계획 수립 용역 입찰공고, 용역 착수 2026-04 예정 — 기본계획 승인 고시 전",
+  "target_open": null,
+  "sources": [
+   {
+    "title": "서울시 보도자료 — 위례신사선 신속예타 통과…기본계획 즉시 공고 (2026-03-10)",
+    "url": "https://www.seoul.go.kr/news/news_report.do?nttNo=453805"
+   },
+   {
+    "title": "서울시의회 제335회 임시회 교통위원회 교통실 주요 현안 업무보고 (2026-04)",
+    "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0071789.pdf?time=20260622111008"
+   },
+   {
+    "title": "서울시 내 손안에 서울 — 예비타당성조사 앞둔 경전철 4개 노선에 거는 기대",
+    "url": "https://mediahub.seoul.go.kr/news/article/newsArticlePrintPopup.do?articleNo=2006868"
+   }
+  ],
+  "as_of": "2026-04",
+  "verified": true,
+  "changed": "",
+  "note": "개통 목표를 명시한 문장 없음. 교통실 업무보고(2026-04)는 '기본계획 15개월 → 기본 및 실시설계 1.5년 → 공사 6년' 일정만 제시. 서울시 2026 주요 업무계획(2026-02)에 '(예타 중) 위례신사선(35년)' 표기가 있으나 연도의 뜻이 문서에 적혀 있지 않아 넣지 않음. '경전철'·옛 2028 목표는 2023년 시민기자 칼럼 기준."
+ },
+ {
+  "row": 17,
+  "line": "월곶판교선",
+  "from": "월곶역",
+  "to": "판교역",
+  "kind": "일반철도",
+  "stage": 5,
+  "stage_basis": "2021-04-26 착공(공단 연혁 표). 2026-07-21 경기도 '월곶-판교 … 적기 개통을 목표로 공사 추진 중'",
+  "target_open": null,
+  "sources": [
+   {
+    "title": "국가철도공단 — 일반·광역철도 건설 연혁(착공·개통일 표)",
+    "url": "https://www.kr.or.kr/sub/info.do?m=05010102"
+   },
+   {
+    "title": "국가철도공단 보도참고 — 월판선·인동선 '2030년' 개통 관련 (2023-10-27)",
+    "url": "https://www.kr.or.kr/boardCnts/view.do?boardID=52&boardSeq=1118632&page=21"
+   },
+   {
+    "title": "국가철도공단 — 일반철도 사업계획(공사 중인 사업 표)",
+    "url": "https://www.kr.or.kr/sub/info.do?m=05010301"
+   },
+   {
+    "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
+    "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+   }
+  ],
+  "as_of": "2026-07-21",
+  "verified": true,
+  "changed": "",
+  "note": "개통 목표 연도 명시 없음. 공단 사업기간 2015~2028, 2023-10-27 공단 보도참고 '28년말 완공 목표'는 완공·사업기간이라 개통 목표로 넣지 않음."
+ },
+ {
+  "row": 20,
+  "line": "7호선 연장",
+  "from": "석남역",
+  "to": "청라국제업무단지",
+  "kind": "도시철도",
+  "stage": 5,
+  "stage_basis": "2022-02 착공. 2026-09-30 기준 건설공사 누계공정률 57.05% 게시(석남역~청라국제도시역 전체)",
+  "target_open": null,
+  "sources": [
+   {
+    "title": "인천시 도시철도건설본부 — 청라국제도시 연장선 건설공사 공정현황(2026. 9. 30. 기준)",
+    "url": "https://www.incheon.go.kr/iurail/IU020201/3092669"
+   },
+   {
+    "title": "인천광역시의회 제312회(임시회) 환경교통위원회 회의록 제1호 (2026-07-20)",
+    "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2600352372631623&collection=minutes"
+   },
+   {
+    "title": "연합뉴스 — 7호선 청라연장선 개통 지연 (2026-07-10)",
+    "url": "https://www.yna.co.kr/amp/view/AKR20260710058300065"
+   }
+  ],
+  "as_of": "2026-09-30",
+  "verified": true,
+  "changed": "",
+  "note": "종전 목표는 1단계 2027. 2026-07-20 시의회 보고: 공정점검 TF 결과 1단계 개통이 2030년 상반기로 지연 예상, 민·관·정 TF를 재구성해 원점 재검토 중 — 확정된 새 목표가 아니어서 null. 공정현황 게시물의 사업기간은 2022~2029년('정상화 방안 수립 결과에 따라 변동'). 공정률은 1·2단계를 합친 값."
+ },
+ {
+  "row": 23,
+  "line": "9호선 연장",
+  "from": "고덕강일1지구",
+  "to": "남양주 왕숙·진접",
+  "kind": "광역철도",
+  "stage": 4,
+  "stage_basis": "2024-12 기본계획 승인(대광위). 2026-07-21 경기도 '공사 시행을 위한 설계과정 추진, 내년 상반기 실시설계 완료 목표'. 2026-09 3·4·6공구 실시설계 적격자 선정 완료, 2·5공구 유찰",
+  "target_open": "2031",
+  "sources": [
+   {
+    "title": "서울시의회 제334회 임시회 교통위원회 도시기반시설본부(도시철도국) 주요업무보고 (2026-02)",
+    "url": "https://ms.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0071025.pdf?time=20260625134803"
+   },
+   {
+    "title": "경기도 보도자료 — '강동하남남양주선' 기본계획 대광위 승인, 2031년 개통 목표 (2024-12-24)",
+    "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s017&number=64209"
+   },
+   {
+    "title": "서울신문 — 이대한 경기도의원, 강동하남남양주선 추진상황 점검 (2026-09-14)",
+    "url": "https://m.go.seoul.co.kr/news/publicnews/local_govern/kyungki_do/2026/09/14/20260914500268"
+   },
+   {
+    "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
+    "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+   }
+  ],
+  "as_of": "2026-09-14",
+  "verified": true,
+  "changed": "서울시 업무보고의 기준월은 2026-02(단서는 2026-03)",
+  "note": "강동하남남양주선(9호선 5단계). 2031은 경기도 보도자료(2024-12-24) '2031년 개통 목표'. 서울시 구간(1공구)은 2026-02 문서에서 2026-10 실시설계 적격자 선정·2026-11 우선시공분 착공 '예정'이었고 실제 착공은 확인하지 못함. 서울시 구간 사업기간 22~32. 문서의 구간 표기는 '강동~하남~남양주 왕숙'(서울신문 기사는 '왕숙·진접2지구')."
+ },
+ {
+  "row": 26,
+  "line": "신분당선 연장",
+  "from": "호매실",
+  "to": "봉담",
+  "kind": "광역철도",
+  "stage": 1,
+  "stage_basis": "제4차 국가철도망 구축계획 반영(화성시 2026-07-23 답변, 수원시 철도사업 현황 표). 2025-12 화성시 자체 사전타당성 재조사 결과로 국토부에 건의",
+  "target_open": null,
+  "sources": [
+   {
+    "title": "수원시 교통 분야 — 철도사업 추진현황",
+    "url": "https://www.suwon.go.kr/sw-www/deptHome/dep_traffic/traffic01/traffic01_03.jsp"
+   },
+   {
+    "title": "화성시의회 제253회(임시회) 도시건설위원회 회의록 제3차 (2026-07-23, 국회도서관 뷰어)",
+    "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2584307409094187&collection=minutes"
+   }
+  ],
+  "as_of": "2026-07-23",
+  "verified": true,
+  "changed": "",
+  "note": "제4차 계획 고시일(2021-07-05)은 연 문서에 날짜가 없어 stage_basis에 넣지 않음. 화성시 철도전략과장: 'B/C가 적게 나와' 후속 절차 지연. 수원시 표: L=7.0km."
+ },
+ {
+  "row": 29,
+  "line": "수도권 전철 1호선 연장",
+  "from": "서동탄역",
+  "to": "동탄역",
+  "kind": "광역철도",
+  "stage": 5,
+  "stage_basis": "2026-07-23 화성시 '동탄인덕원선 입출고선을 활용하여 경부선 1호선 연장구간 내 신규 역사(가칭 솔빛나루역) 신설 — 현재 설계와 공사를 동시에 추진'",
+  "target_open": "2029",
+  "sources": [
+   {
+    "title": "화성시의회 제253회(임시회) 도시건설위원회 회의록 제3차 (2026-07-23, 국회도서관 뷰어)",
+    "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2584307409094187&collection=minutes"
+   }
+  ],
+  "as_of": "2026-07-23",
+  "verified": false,
+  "changed": "두 번째 출처(화성시의회 뷰어)는 첫 번째와 같은 회의록이라 하나만 실음",
+  "note": "2029는 '2029년 동탄인덕원선과 동시 개통 목표' 문구(솔빛나루역 신설 사업 보고). 문서는 '1호선 연장구간', '동탄역이 1호선이 연장됨'이라고만 하고 '서동탄~동탄'이라는 구간 표기는 없음. 같은 문서에서 동탄인덕원선은 '2024년 6월 착공, 2029년도 개통 목표'(공단 연혁 표의 착공일은 2021-04-26). [2026-11-28 미확인으로 내림] 근거 문서는 '경부선 1호선 연장구간 내 신규 역사(가칭 솔빛나루역) 신설' 사업 보고다. '설계와 공사를 동시에 추진'과 '2029년 동시 개통 목표'는 그 신규 역 신설에 관한 문장이어서, 서동탄~동탄 구간의 단계(5)와 개통 목표(2029)를 뒷받침하지 못한다. 값은 고치지 않고 그대로 뒀다."
+ },
+ {
+  "row": 32,
+  "line": "판교오포선",
+  "from": "판교역",
+  "to": "오포",
+  "kind": "경전철",
+  "stage": 1,
+  "stage_basis": "2025-12-12 제2차 경기도 도시철도망 구축계획 승인·고시(신규 6개 노선 중 하나, 9.50km)",
+  "target_open": null,
+  "sources": [
+   {
+    "title": "경기도 — 제2차 도시철도망 구축계획 관련 언론브리핑 (2025-12-12)",
+    "url": "https://gnews.gg.go.kr/news/news_detail_m.do?number=202512120856048508C117&s_code=C117"
+   }
+  ],
+  "as_of": "2025-12-12",
+  "verified": true,
+  "changed": "두 번째 출처(성남시의회 회의록)는 빈 응답이라 확인 못 해 제외",
+  "note": "차량 형식(경전철)은 연 문서에 없음 — kind는 단서 값. 단서의 '모란~판교 연장 결과와 연계 검토'는 확인 못 함."
+ },
+ {
+  "row": 35,
+  "line": "면목선",
+  "from": "청량리역",
+  "to": "신내역",
+  "kind": "경전철",
+  "stage": 2,
+  "stage_basis": "2024-06-05 예타 통과, 2024-10 기본계획 수립 용역 착수. 2026-09-11 서울시의회 '면목선 도시철도 기본계획 수립을 위한 의견청취안' 가결 — 기본계획 수립 중, 승인 고시는 확인되지 않음",
+  "target_open": "2033",
+  "sources": [
+   {
+    "title": "서울특별시의회 의안 12-00143 면목선 도시철도 기본계획 수립을 위한 의견청취안",
+    "url": "https://www.smc.seoul.kr/info/billRead.do?billNo=00143&billNum=1&billTypeCd=1&generationNum=012&menuId=&propTypeCd=05"
+   },
+   {
+    "title": "서울시의회 면목선 건설사업 조속 추진을 위한 특별위원회 활동결과보고서 (2026-02)",
+    "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0070802.pdf?time=20260608112528"
+   },
+   {
+    "title": "서울시 — 다시 강북전성시대 2.0 기자설명회 자료 (2026-02)",
+    "url": "https://uri.seoul.go.kr/resources/morenCMS/site/web/file/%EB%8B%A4%EC%8B%9C%EA%B0%95%EB%B6%81%EC%A0%84%EC%84%B1%EC%8B%9C%EB%8C%802.0_%EA%B8%B0%EC%9E%90%EC%84%A4%EB%AA%85%ED%9A%8C.pdf"
+   },
+   {
+    "title": "서울시 2026 주요 업무계획 (2026-02)",
+    "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0070803.pdf?time=20260623134536"
+   }
+  ],
+  "as_of": "2026-09-11",
+  "verified": true,
+  "changed": "단계 유지(2). 근거 갱신",
+  "note": "2033은 기자설명회 자료의 '면목선(33년 개통예정)'. 2026-09 언론 검색 결과에는 아직 기본계획(안) 단계로 나오나 열어 확인하지 않음 — 승인 고시가 났다면 3단계로 올려야 함. [2026-11-28 브라우저 재대조] 서울시 고시공고 nttNo=463192·467266 은 브라우저에서 '존재하지 않는 게시글입니다'로 뜬다(내려간 글)."
+ },
+ {
+  "row": 38,
+  "line": "강북횡단선",
+  "from": "목동역",
+  "to": "청량리역",
+  "kind": "경전철",
+  "stage": 1,
+  "stage_basis": "예타 미통과 뒤 재구성 중 — 서울시 설명자료(2026-10-16) '강북횡단선 등 예비타당성조사 미통과 노선에 대한 전략적 재구성', 제3차 도시철도망 구축계획 승인 절차 진행(대광위 전문기관 검토). 시의회 보고서(2026-02) '강북횡단선, 목동선: 예타탈락으로 대안검토중(24.7~)'",
+  "target_open": null,
+  "sources": [
+   {
+    "title": "서울시 설명자료 — 서울시 도시철도망 계획 1년 반 늑장…강북횡단선 등 차질 우려 관련 (2026-10-16)",
+    "url": "https://mediahub.seoul.go.kr/archives/2019744"
+   },
+   {
+    "title": "서울시의회 면목선 건설사업 조속 추진을 위한 특별위원회 활동결과보고서 (2026-02)",
+    "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0070802.pdf?time=20260608112528"
+   },
+   {
+    "title": "서울시 내 손안에 서울 — 예비타당성조사 앞둔 경전철 4개 노선에 거는 기대",
+    "url": "https://mediahub.seoul.go.kr/news/article/newsArticlePrintPopup.do?articleNo=2006868"
+   }
+  ],
+  "as_of": "2026-10-16",
+  "verified": true,
+  "changed": "단계 2(예타) → 1(계획 반영): 예타에서 탈락해 지금 진행 중인 예타가 없고, 도시철도망 계획 단계에서 노선을 다시 짜고 있음",
+  "note": "판정에 여지가 있음 — '예타를 거친 노선'으로 보면 2로 둘 수도 있다. 서울시는 '승인 즉시 후속 절차 착수, 민선 9기 내 예타 통과' 목표라고 밝힘. 구간(목동~청량리 25.7km)·경전철은 2023년 시민기자 칼럼 기준."
+ },
+ {
+  "row": 41,
+  "line": "인천 순환3호선",
+  "from": "송도달빛축제공원역",
+  "to": "검단신도시",
+  "kind": "도시철도",
+  "stage": 1,
+  "stage_basis": "2026-02-13 제2차 인천 도시철도망 구축계획 국토부 최종 승인. 사전타당성조사 중, 2026년 상반기 예타 신청 계획",
+  "target_open": null,
+  "sources": [
+   {
+    "title": "인천시 보도자료 — 인천 도시철도 사통팔달 교통망 완성(제2차 도시철도망구축계획 확정) (2026-02-13)",
+    "url": "https://www.incheon.go.kr/mayor_9/MA05010000/view?beginDt=&curPage=92&endDt=&repSeq=DOM_0000000014168594&srchMainManagerDeptNm=&srchRepContents=&srchRepTitle="
+   },
+   {
+    "title": "인천시 설명자료 — 인천1호선 송도8공구 연장 및 인천 순환3호선 통합 추진 우려 (2026-02-13)",
+    "url": "https://www.incheon.go.kr/IC010205/view?curPage=126&repSeq=DOM_0000000014168612"
+   }
+  ],
+  "as_of": "2026-02-13",
+  "verified": true,
+  "changed": "",
+  "note": "기점(송도달빛축제공원역)은 설명자료에서 확인. 종점은 연 문서에 없음(언론 검색 결과에는 '검단호수공원역'으로 나오나 열어 확인하지 않음). 인천1호선 송도8공구 연장과 노선이 겹치면 기점을 미송중학교로 바꾼다고 밝힘. 예타 신청·대상 선정 여부는 확인 못 함 — 선정됐다면 2단계."
+ },
+ {
+  "row": 44,
+  "line": "수원 도시철도 1호선",
+  "from": "수원역",
+  "to": "한일타운 인근",
+  "kind": "트램",
+  "stage": 1,
+  "stage_basis": "2025-12-12 제2차 경기도 도시철도망 구축계획 승인·고시(트램 6.72km). 2026-02-09 경기도 '출발단계, 사전타당성 조사 용역 이후 예타'",
+  "target_open": null,
+  "sources": [
+   {
+    "title": "경기도 — 제2차 도시철도망 구축계획 관련 언론브리핑 (2025-12-12)",
+    "url": "https://gnews.gg.go.kr/news/news_detail_m.do?number=202512120856048508C117&s_code=C117"
+   },
+   {
+    "title": "경기도의회 제388회(임시회) 건설교통위원회 회의록 제2호 (2026-02-09)",
+    "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15514&spkrId=10509"
+   }
+  ],
+  "as_of": "2026-02-09",
+  "verified": true,
+  "changed": "",
+  "note": ""
+ },
+ {
+  "row": 47,
+  "line": "우이신설선 연장",
+  "from": "솔밭공원역",
+  "to": "방학역",
+  "kind": "경전철",
+  "stage": 5,
+  "stage_basis": "2025-09-16 실시설계 포함 공사 계약(우선시공분 공사와 실시설계 동시 추진), 2025-11-24 착공. 서울시 2026 주요 업무계획(2026-02) '공사 중' 분류",
+  "target_open": "2032",
+  "sources": [
+   {
+    "title": "서울시 — '우이신설 연장선' 사업 본격화 (2025-09-17)",
+    "url": "https://news.seoul.go.kr/citybuild/archives/528900"
+   },
+   {
+    "title": "서울시 내 손안에 서울 — 드디어 첫 삽! 우이신설 방학역 연장 (2025-11-25)",
+    "url": "https://mediahub.seoul.go.kr/archives/2016301"
+   },
+   {
+    "title": "서울시 — 다시 강북전성시대 2.0 기자설명회 자료 (2026-02)",
+    "url": "https://uri.seoul.go.kr/resources/morenCMS/site/web/file/%EB%8B%A4%EC%8B%9C%EA%B0%95%EB%B6%81%EC%A0%84%EC%84%B1%EC%8B%9C%EB%8C%802.0_%EA%B8%B0%EC%9E%90%EC%84%A4%EB%AA%85%ED%9A%8C.pdf"
+   },
+   {
+    "title": "서울시 2026 주요 업무계획 (2026-02)",
+    "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0070803.pdf?time=20260623134536"
+   },
+   {
+    "title": "서울시의회 제334회 임시회 교통위원회 도시기반시설본부(도시철도국) 주요업무보고 (2026-02)",
+    "url": "https://ms.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0071025.pdf?time=20260625134803"
+   }
+  ],
+  "as_of": "2026-02",
+  "verified": true,
+  "changed": "착공일(2025-11-24) 출처를 더함. 단서의 세 번째 출처 번호 A0070803은 서울시 2026 주요 업무계획",
+  "note": "2032는 기자설명회 자료 '우이신설 연장선(32년 개통예정)'과 서울시 보도자료 '2032년 준공 목표'. 본공사 착공은 2026-10 예정(2026-02 업무보고)이었고 실제 여부는 확인하지 못함 — 지금까지 확인된 착공은 우선시공분. 착공일을 적은 글은 서울시 매체의 시민기자 기사."
+ },
+ {
+  "row": 50,
+  "line": "서부권 광역급행철도",
+  "from": "김포 장기",
+  "to": "부천종합운동장",
+  "kind": "GTX",
+  "stage": 2,
+  "stage_basis": "2025-07 예타 통과. 2026-07-21 경기도 '기본계획 및 타당성평가 용역 진행 중'",
+  "target_open": null,
+  "sources": [
+   {
+    "title": "경기도 — 수도권 광역급행철도(GTX) 사업 현황",
+    "url": "https://web1.gg.go.kr/contents/contents.do?ciIdx=497&menuId=1850"
+   },
+   {
+    "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
+    "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+   }
+  ],
+  "as_of": "2026-07-21",
+  "verified": true,
+  "changed": "연 문서의 구간 표기는 '장기∼청량리 49.1km' — 부천종합운동장 종점은 확인 못 함",
+  "note": "경기도 현황 표: 사업방식·사업기간 '미정', 총사업비 2조 6,710억원. 신설 구간과 GTX-B 공용 구간의 경계는 기본계획 고시 때 다시 확인 필요."
+ },
+ {
+  "row": 53,
+  "line": "용문홍천선",
+  "from": "양평 용문역",
+  "to": "강원 홍천",
+  "kind": "광역철도",
+  "stage": 2,
+  "stage_basis": "2025-12-22 예타 통과. 2026-07-21 경기도 '국가철도공단에서 기본계획을 막 착수'",
+  "target_open": null,
+  "sources": [
+   {
+    "title": "경기도 보도자료 — '용문~홍천 광역철도' 예비타당성조사 통과 (2025-12-23)",
+    "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s017&number=68836"
+   },
+   {
+    "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
+    "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+   }
+  ],
+  "as_of": "2026-07-21",
+  "verified": true,
+  "changed": "",
+  "note": "개통 목표를 명시한 공식 문장 없음. 2026-07-21 회의에서 의원이 '2029년 하반기 착공, 34년 개통 목표가 맞느냐'고 묻자 과장이 '대략 … 아마 그렇게 갈 것 같다'고 답한 정도라 넣지 않음. 32.7km 단선."
+ },
+ {
+  "row": 56,
+  "line": "경강선 연장",
+  "from": "여주역",
+  "to": "서원주역",
+  "kind": "일반철도",
+  "stage": 5,
+  "stage_basis": "2023-12 전 구간 공사 착공(공단 연혁 표 2023-12-26, 강원도 카드 '전구간 공사착공(23.12.)'), 2024-01-12 착공식",
+  "target_open": "2028",
+  "sources": [
+   {
+    "title": "국가철도공단 — 일반·광역철도 건설 연혁(착공·개통일 표)",
+    "url": "https://www.kr.or.kr/sub/info.do?m=05010102"
+   },
+   {
+    "title": "강원특별자치도 도지사 공약사업 관리카드 4-88 여주~원주 복선전철 건설 (2025-09 현재)",
+    "url": "https://state.gwd.go.kr/page/gwprovin/download/pledge/2025/03/4-88.pdf"
+   },
+   {
+    "title": "국가철도공단 — 일반철도 사업계획(공사 중인 사업 표)",
+    "url": "https://www.kr.or.kr/sub/info.do?m=05010301"
+   },
+   {
+    "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
+    "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+   }
+  ],
+  "as_of": "2025-09",
+  "verified": true,
+  "changed": "",
+  "note": "2028은 강원도 공약사업 관리카드(2025-09 현재)의 '목표연도(28년) 개통' 문구. 공단 사업기간은 2014~2029로 한 해 다름(개통 목표 아님). 경기도 2026-07-21 '여주-원주 … 적기 개통을 목표로 공사 추진 중'(연도 없음). 문서의 구간 표기는 '여주~원주', 착공식 장소가 서원주역."
+ },
+ {
+  "row": 59,
+  "line": "수원발 KTX 직결선",
+  "from": "서정리역",
+  "to": "평택지제역",
+  "kind": "일반철도",
+  "stage": 5,
+  "stage_basis": "공단 사업현황 '수원발KTX 사업구간 공사 계속, 공정률(26.9월 기준) 98.0%'",
+  "target_open": "2026",
+  "sources": [
+   {
+    "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
+    "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+   },
+   {
+    "title": "국가철도공단 — 고속철도 사업계획",
+    "url": "https://www.kr.or.kr/sub/info.do?m=05010201"
+   },
+   {
+    "title": "국가철도공단 — 고속철도 주요사업현황",
+    "url": "https://www.kr.or.kr/sub/info.do?m=05010202"
+   }
+  ],
+  "as_of": "2026-09",
+  "verified": true,
+  "changed": "",
+  "note": "2026은 경기도 2026-07-21 '수원 및 인천발 KTX 사업은 26년 개통 … 목표'. 공단은 '노반 공사 중, 27년 완료 계획', 사업기간 2016~2027로 적어 서로 어긋남. 오늘(2026-11-28) 기준 개통 여부·일정 변경은 확인하지 않음 — 싣기 전에 다시 볼 것. 공단 분류는 고속철도 사업. [2026-11-28 브라우저 재대조] 공단 고속철도 주요사업현황 탭(26.9월 기준) '수원발KTX 사업구간 공사 계속'을 브라우저로 확인. 개통했다는 공식 문서, 2026을 대체하는 새 개통 목표 문서는 찾지 못했다(ChatGPT 재검색 포함) — 값 유지."
+ },
+ {
+  "row": 62,
+  "line": "동백신봉선",
+  "from": "동백역",
+  "to": "신봉",
+  "kind": "경전철",
+  "stage": 1,
+  "stage_basis": "2025-12-12 제2차 경기도 도시철도망 구축계획 승인·고시(신규 6개 노선 중 하나, 14.70km)",
+  "target_open": null,
+  "sources": [
+   {
+    "title": "경기도 — 제2차 도시철도망 구축계획 관련 언론브리핑 (2025-12-12)",
+    "url": "https://gnews.gg.go.kr/news/news_detail_m.do?number=202512120856048508C117&s_code=C117"
+   }
+  ],
+  "as_of": "2025-12-12",
+  "verified": true,
+  "changed": "",
+  "note": "차량 형식(경전철)은 연 문서에 없음 — kind는 단서 값."
+ },
+ {
+  "row": 65,
+  "line": "대곡고양시청식사선",
+  "from": "대곡역",
+  "to": "식사지구",
+  "kind": "트램",
+  "stage": 1,
+  "stage_basis": "2025-12-12 제2차 경기도 도시철도망 구축계획 승인·고시(트램 6.25km, 고양시청 경유)",
+  "target_open": null,
+  "sources": [
+   {
+    "title": "경기도 — 제2차 도시철도망 구축계획 관련 언론브리핑 (2025-12-12)",
+    "url": "https://gnews.gg.go.kr/news/news_detail_m.do?number=202512120856048508C117&s_code=C117"
+   },
+   {
+    "title": "고양시의회 제302회(임시회) 본회의 회의록 제2호 (2026-03-06)",
+    "url": "https://goyangcouncil.go.kr/viewer/minutes.do?con_idx_sch=187&mem_sch=08140&schwrd=&uid=15491"
+   }
+  ],
+  "as_of": "2026-03-06",
+  "verified": true,
+  "changed": "",
+  "note": "2026-03-06 고양시장 답변: 사전타당성 검토 용역으로 최종 노선 선정 → 2027 예타 신청, 2029 예타 통과, 2030 기본계획, 2032 착공 목표(개통 목표 없음). 고양은평선 일산 연장이 광역교통 시행계획에 반영되면 그쪽을 우선 추진 검토."
+ },
+ {
+  "row": 68,
+  "line": "용현서창선",
+  "from": "용현",
+  "to": "서창",
+  "kind": "도시철도",
+  "stage": 1,
+  "stage_basis": "2026-02-13 제2차 인천 도시철도망 구축계획 국토부 최종 승인. 2026-05 사업화 방안 수립용역 착수(2027-05 준공 예정)",
+  "target_open": null,
+  "sources": [
+   {
+    "title": "인천시 보도자료 — 인천 도시철도 사통팔달 교통망 완성(제2차 도시철도망구축계획 확정) (2026-02-13)",
+    "url": "https://www.incheon.go.kr/mayor_9/MA05010000/view?beginDt=&curPage=92&endDt=&repSeq=DOM_0000000014168594&srchMainManagerDeptNm=&srchRepContents=&srchRepTitle="
+   },
+   {
+    "title": "인천광역시의회 제312회(임시회) 환경교통위원회 회의록 제1호 (2026-07-20)",
+    "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2600352372631623&collection=minutes"
+   }
+  ],
+  "as_of": "2026-07-20",
+  "verified": true,
+  "changed": "",
+  "note": "정거장 단위 시점·종점은 연 문서에 없음. 용역은 '예비타당성조사 대상 사업 선정을 위한' 것."
+ },
+ {
+  "row": 71,
+  "line": "영종트램",
+  "from": "영종국제도시",
+  "to": "영종국제도시",
+  "kind": "트램",
+  "stage": 1,
+  "stage_basis": "2026-02-13 제2차 인천 도시철도망 구축계획 국토부 최종 승인(7개 노선 중 하나)",
+  "target_open": null,
+  "sources": [
+   {
+    "title": "인천시 보도자료 — 인천 도시철도 사통팔달 교통망 완성(제2차 도시철도망구축계획 확정) (2026-02-13)",
+    "url": "https://www.incheon.go.kr/mayor_9/MA05010000/view?beginDt=&curPage=92&endDt=&repSeq=DOM_0000000014168594&srchMainManagerDeptNm=&srchRepContents=&srchRepTitle="
+   }
+  ],
+  "as_of": "2026-02-13",
+  "verified": true,
+  "changed": "",
+  "note": "시점·종점은 연 문서에 없어 from·to를 같은 값으로 둠. 보도자료는 '나머지 노선들도 투자 우선순위에 따라 순차 추진'이라고만 함."
+ },
+ {
+  "row": 74,
+  "line": "동탄청주공항 광역철도",
+  "from": "동탄",
+  "to": "청주공항",
+  "kind": "광역철도",
+  "stage": 2,
+  "stage_basis": "2025-08 국토부가 민자적격성조사 의뢰(잠실~청주공항 민간제안사업에 포함) — 화성시 2026-07-23 보고",
+  "target_open": null,
+  "sources": [
+   {
+    "title": "화성시의회 제253회(임시회) 도시건설위원회 회의록 제3차 (2026-07-23, 국회도서관 뷰어)",
+    "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2584307409094187&collection=minutes"
+   },
+   {
+    "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
+    "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+   }
+  ],
+  "as_of": "2026-07-23",
+  "verified": true,
+  "changed": "",
+  "note": "민자적격성조사를 민자 사업의 예타 단계로 보아 2로 둠. 경기도 2026-07-21도 '잠실-청주공항 … 민자적격성조사 진행 중'. 민자 제안 노선에 포함되면 구간 단위가 잠실~청주공항으로 바뀔 수 있음."
+ }
 ]

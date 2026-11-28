@@ -689,6 +689,28 @@
           "research_row": 7
         },
         {
+          "id": "sinansan-2",
+          "from": "여의도",
+          "to": "서울역",
+          "kind": "광역철도",
+          "stage": 2,
+          "target_open": null,
+          "sources": [
+            {
+              "title": "국토교통부 2025년도 성과관리 시행계획",
+              "url": "https://www.evaluation.go.kr/upload2/atch/eval/20250508092732377.pdf"
+            },
+            {
+              "title": "국회예산정책처 2025년도 예산안 위원회별 분석 [국토교통위원회]",
+              "url": "https://nabo.go.kr/board/file/down.do?fid=33318253"
+            }
+          ],
+          "as_of": "2025-04",
+          "geometry_kind": "none",
+          "nearby_stations": [],
+          "research_row": 8
+        },
+        {
           "id": "sinansan-3",
           "from": "서화성역",
           "to": "향남역",
@@ -807,8 +829,12 @@
           "to": "상계역",
           "kind": "경전철",
           "stage": 5,
-          "target_open": "2027-11",
+          "target_open": null,
           "sources": [
+            {
+              "title": "서울특별시 보도참고자료 — 동북선 경전철 공사기간 연장 관련(2026-11-19)",
+              "url": "https://www.seoul.go.kr/news/news_report.do?nttNo=470727"
+            },
             {
               "title": "서울특별시의회 제334회 임시회 교통위원회 주요업무보고 — 도시기반시설본부 도시철도국(2026.2.)",
               "url": "https://ms.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0071025.pdf?time=20260625134803"
@@ -818,7 +844,7 @@
               "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0070802.pdf?time=20260608112528"
             }
           ],
-          "as_of": "2026-02",
+          "as_of": "2026-11-19",
           "geometry_kind": "osm",
           "osm_name": "동북선",
           "nearby_stations": [
@@ -1771,6 +1797,10 @@
           "target_open": "2033",
           "sources": [
             {
+              "title": "서울특별시의회 의안 12-00143 면목선 도시철도 기본계획 수립을 위한 의견청취안",
+              "url": "https://www.smc.seoul.kr/info/billRead.do?billNo=00143&billNum=1&billTypeCd=1&generationNum=012&menuId=&propTypeCd=05"
+            },
+            {
               "title": "서울시의회 면목선 건설사업 조속 추진을 위한 특별위원회 활동결과보고서 (2026-02)",
               "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0070802.pdf?time=20260608112528"
             },
@@ -1783,7 +1813,7 @@
               "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0070803.pdf?time=20260623134536"
             }
           ],
-          "as_of": "2026-02",
+          "as_of": "2026-09-11",
           "geometry_kind": "none",
           "nearby_stations": [],
           "research_row": 35
@@ -2500,9 +2530,13 @@
           "from": "수인분당선 어천역 부근",
           "to": "경부고속선",
           "kind": "일반철도",
-          "stage": 5,
+          "stage": 6,
           "target_open": "2026",
           "sources": [
+            {
+              "title": "인천광역시 보도자료 — 인천발 KTX, 오는 17일부터 종합시험운행 돌입",
+              "url": "https://www.incheon.go.kr/IC010205/view?curPage=3&repSeq=DOM_0000000015539389"
+            },
             {
               "title": "화성시의회 제253회 제3차 도시건설위원회 회의록(2026-07-23, 2026년도 주요업무계획 보고)",
               "url": "https://clik.nanet.go.kr/minutes/viewer.do?DOCID=CLIKC2584307409094187&collection=minutes"
@@ -2520,7 +2554,7 @@
               "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
             }
           ],
-          "as_of": "2026-09",
+          "as_of": "2026-09-16",
           "geometry_kind": "none",
           "nearby_stations": [],
           "research_row": 58

@@ -1,0 +1,14 @@
+You are doing web research. Use web search for every claim; do not answer from memory. Today is 2026-11-28. Answer in Korean.
+
+For each question below, find OFFICIAL sources (정부·지자체·국가철도공단·운영사·지방의회 회의록·관보; news only if nothing official exists) published as recently as possible, and report: the exact sentence(s) from the source that answer the question (quote verbatim, in Korean), the source title, its date, and the URL you actually opened. If you cannot find an official statement, say so plainly. Never invent a URL or a quote.
+
+Q1. 신안산선 2단계(여의도~서울역 구간): 현재 사업 단계는? (국가철도망 계획 반영만 된 상태인지, 예타·민자적격성 조사 중인지, 기본계획이 있는지) 공식 개통 목표가 있는가?
+Q2. 수도권 전철 1호선 서동탄~동탄 연장(병점기지선 활용 등으로 불리는 사업): 현재 단계(착공 여부)와 공식 개통 목표는?
+Q3. 인천발 KTX 직결사업(수인선 어천역~경부고속선): 2026-11-28 현재 개통했는가? 아니라면 최신 공식 개통 목표는? (2026년 말인지 2027년인지)
+Q4. 수원발 KTX 직결사업(경부선 서정리역~수서평택고속선 평택지제역): 2026-11-28 현재 개통했는가? 아니라면 최신 공식 개통 목표는?
+Q5. 위례선 트램(마천~복정·남위례): 영업시운전이 시작됐는가? 최신 공식 개통 목표는?
+Q6. 서부선 경전철(새절~서울대입구): 2026-11 재공고 이후 서울시가 밝힌 공식 개통 목표가 있는가?
+Q7. 면목선 경전철(청량리~신내): 기본계획 승인·고시가 났는가? 났다면 고시일과 고시번호는?
+Q8. 동북선 경전철(왕십리~상계): 서울시가 공식적으로 밝힌 최신 개통 목표는? (2027-11인지, 2028-08로 변경됐는지)
+
+OUTPUT: Write the report as Markdown to research/web-2026-11-28-recheck.md (create it; do not touch any other file). One section per question: 답(한 줄) / 인용문 / 출처 제목·날짜·URL / 확인 상태("opened and confirmed" or "search result only"). Reply with the saved path only.
