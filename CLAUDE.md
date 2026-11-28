@@ -14,7 +14,7 @@
 **기본 단위는 구간이다** — 같은 노선도 구간마다 단계와 개통 목표가 다르고, 그 차이를 보여 주는 것이 핵심이다.
 구간은 개통 단위로 나눈다(공구 단위 아님). 개통 목표가 공식 자료에 없으면 "미정", 추정 금지.
 
-현재 상태: **SPEC v1.9 · PLAN v0.4 · DESIGN v0.1 · TASKS (2026-11-28)** — M0~M4 완료(M0·M1·M2·M4 확인 대기), M6 완료 — 배포됨 https://seoul-rail-progress.vercel.app (깃허브 `daehyub71/seoul-rail-progress` 공개, main 푸시마다 자동 배포), M5(도식 노선도)는 실제 지도를 써 본 뒤 정하기로 보류. `data/lines.json` 노선 57 · 구간 74(공사 중 25 · 확정 계획 9 · 구상 40, 개통 목표가 있는 구간 21). 영상 17개 노선 66개. pytest 442 · vitest 233. Next 16.4.6. 사용자 결정 예외 두 건(동북선 2028-08, 신안산선 2단계 철회 보도)은 SPEC v1.9 변경 이력. 실측 기록은 `docs/MEASURE.md`.
+현재 상태: **SPEC v2.1 · PLAN v0.4 · DESIGN v0.2 · TASKS (2026-11-28)** — M0~M4·M6 완료(확인 대기), 배포됨 https://seoul-rail-progress.vercel.app (깃허브 `daehyub71/seoul-rail-progress` 공개, main 푸시마다 자동 배포). M5 도식 노선도 구현됨(자리 손 조정 T5-4 남음), M7 자동 갱신 86%(다음 날 09:00 예약 실행 확인 T7-7 남음). 전체 97%. `data/lines.json` 노선 57 · 구간 74(공사 중 25 · 확정 계획 9 · 구상 40, 개통 목표 21). pytest 542 · vitest 295. 사용자 결정 예외 두 건(동북선 2028-08, 신안산선 2단계 철회 보도)은 SPEC v1.9 변경 이력.
 
 화면 방향(사용자 참고 화면, 11-28): 어두운 실제 지도 위에 강조색 노선·역 이름표·구간 설명 상자·아래쪽 노선 고르기. 시안 데이터는 `docs/mockups/build_concept_data.py`로 OSM 원본(`data/raw/`, 커밋 안 함)에서 만든다.
 
@@ -36,6 +36,14 @@
 - **공개 저장소** — `.env.local`은 커밋하지 않는다. 키 값을 출력·로그에 남기지 않는다.
 
 ---
+
+## 자동 갱신 (SPEC N6·O7, 2026-11-28 사용자 지시)
+
+- **매일 09:00** 이 맥의 launchd(`com.seoulrailprogress.daily`)가 `scripts/daily_update.sh`를 돌린다: 유튜브 영상(공사 중 전 노선)·최근 소식을 모아 기계 검사를 통과한 것만 커밋·푸시한다(자동 배포). **`lines.json`의 단계·개통 목표는 자동으로 바뀌지 않는다.**
+- **매월 1일 09:30** `com.seoulrailprogress.monthly`가 구간별 변화 단서를 `research/monthly-YYYY-MM-leads.md`에 만들고 맥 알림을 띄운다 — 값은 세션에서 출처를 열어 확인한 뒤에만 바꾼다.
+- 매일 실행은 추적 파일에 커밋 안 된 변경이 있으면 건너뛴다 — **작업을 커밋하지 않고 두면 그날 갱신이 멈춘다.** 기록은 `~/Library/Logs/seoul-rail-progress/`.
+- 예약 다시 등록: `scripts/launchd/*.template`의 `__REPO__`·`__HOME__`을 바꿔 `~/Library/LaunchAgents/`에 두고 `launchctl bootstrap gui/$(id -u) <plist>`.
+- 소식 링크는 `pipeline/news.py`의 `ALLOWED_HOST_SUFFIXES`(허용 도메인)에 있는 곳만 실린다.
 
 ## 데이터 원칙
 

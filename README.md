@@ -57,6 +57,12 @@ No progress percentages are shown. Only the stage is shown.
 - Line geometry comes from OpenStreetMap through the Overpass API. It is saved as GeoJSON in the repository, so the build makes no external calls.
 - Sections with no OpenStreetMap geometry are not drawn; they appear only in the table and the detail view. Sections with partial geometry are drawn only where geometry exists, and the detail view says so.
 
+## Update schedule
+
+- Stage and opening target of each section: monthly. Automatically collected leads are checked against their sources before any value changes.
+- Related videos and recent news: collected automatically every morning. Only items that pass the checks (URL form, allowed domains, link response, no progress figures in the title) are published. They are reference links, not evidence of stage or opening target.
+- Views: a real map and a schematic diagram (all sections, endpoints and stations that meet existing lines only), switched with the buttons at the top.
+
 ## Tech stack
 
 - Web: Next.js 16 (static export), React 19, TypeScript (strict), Tailwind CSS 4, react-leaflet 5, Vitest
