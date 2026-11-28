@@ -1,16 +1,17 @@
 SAVE TO: docs/images/spec-collection.png
 
-CONTENT: a data-collection flow with three roles, left to right.
-Left column, two boxes stacked:
+CONTENT: a data-collection flow, left to right, four source lanes feeding one verifier.
+Left column, four boxes stacked top to bottom:
   "ChatGPT (Codex CLI)" second line "web search"
-  "Gemini (CLI)" second line "YouTube search"
-Arrows from each to the middle column, two document-shaped boxes stacked:
-  "research/web-DATE.md" second line "leads: lines, sections, sources"
-  "research/youtube-DATE.md" second line "leads: videos"
-Both arrows continue into one central box with accent red border #B91C1C:
-  "Claude" second line "opens each source link and verifies"
-Above the central box, a small box "Official sources" second line "notices · press releases" with an arrow down into "Claude".
+  "YouTube Data API" second line "video search"
+  "ego lite browser" second line "pages that need a real browser"
+  "Official sources" second line "notices · press releases · minutes"
+Middle column:
+  from "ChatGPT (Codex CLI)" an arrow to a document-shaped box "research/web-DATE.md" second line "leads: lines, sections, sources"
+  from "YouTube Data API" an arrow to a box "Gemini" second line "selects from the list only", then an arrow to a document-shaped box "research/youtube-DATE.json" second line "video links"
+Center-right: one box with accent red border #B91C1C: "Claude" second line "opens each source and verifies".
+Arrows into "Claude" from: "research/web-DATE.md", "ego lite browser", and "Official sources".
 Arrow from "Claude" to a flat cylinder on the right: "data/lines.json" second line "sections · stage · target open · source · as-of date".
-From "research/youtube-DATE.md" a thin dotted arrow goes directly to "data/lines.json" labeled "video links only".
+From "research/youtube-DATE.json" a thin dotted arrow goes directly to "data/lines.json" labeled "video links only".
 Along the bottom, one long thin box: "Rule: nothing enters lines.json without a verified source".
 Top-right small label: "monthly refresh".
