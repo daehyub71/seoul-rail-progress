@@ -38,7 +38,7 @@ NEWS_MD="research/news-$TODAY.md"
 DATA_PATHS=(
   data/lines.json public/data/lines.json public/data/sections.geojson
   data/news.json public/data/news.json
-  research/youtube-latest.json "research/youtube-$TODAY.json"
+  research/youtube-latest.json "research/youtube-$TODAY.json" "research/youtube-$TODAY.md"
   "research/youtube-$TODAY-search-cache.json" "$NEWS_MD"
 )
 

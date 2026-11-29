@@ -709,7 +709,19 @@ def test_build_lines_real_data_keeps_ids_and_matches_committed(
     assert [s["id"] for s in _sections(doc)] == FROZEN_IDS
     # 커밋한 산출물이 지금 코드·입력으로 만든 것과 바이트까지 같다
     out = tmp_path / "out"
-    code = main(["--as-of", doc["as_of"], "--root", str(REPO), "--out-root", str(out)])
+    # 매일 갱신(daily_update.sh 5단계)과 같은 영상 입력(누적 파일 latest)으로 다시 만든다
+    code = main(
+        [
+            "--as-of",
+            doc["as_of"],
+            "--youtube-date",
+            "latest",
+            "--root",
+            str(REPO),
+            "--out-root",
+            str(out),
+        ]
+    )
     capsys.readouterr()
     assert code == 0
     for name in ("data/lines.json", "public/data/lines.json", "public/data/sections.geojson"):
