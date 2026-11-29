@@ -71,7 +71,8 @@ class StationEntry:
 def norm_name(name: str, aliases: Mapping[str, str]) -> str:
     """역 이름을 노드 id 로 쓸 수 있게 정규화한다.
 
-    순서: 괄호와 그 안의 글자 제거 → 양끝 공백 제거 → 끝의 "역" 제거 → 별칭 적용.
+    순서: 이름 전체가 별칭에 있으면 그 값. 아니면 괄호와 그 안의 글자 제거 → 양끝 공백 제거 →
+    끝의 "역" 제거 → 별칭 적용.
 
     Args:
         name: 원본 역(또는 구간 끝점) 이름.
@@ -80,6 +81,9 @@ def norm_name(name: str, aliases: Mapping[str, str]) -> str:
     Returns:
         정규화한 이름. 예: "다솔역(가상대입구)" → "다솔".
     """
+    whole = name.strip()
+    if whole in aliases:  # 괄호까지 적은 별칭 — 같은 이름의 다른 역과 가른다(예: "한양대(안산)")
+        return aliases[whole]
     text = _PAREN_RE.sub("", name).strip()
     if len(text) > len(_STATION_SUFFIX) and text.endswith(_STATION_SUFFIX):
         text = text[: -len(_STATION_SUFFIX)].strip()
@@ -257,7 +261,7 @@ class _Layout:
 def _section_path(
     layout: _Layout, section: Mapping[str, Any], aliases: Mapping[str, str]
 ) -> list[str]:
-    """구간 한 개의 노드 경로. from → 중간 역(from 쪽에서 가까운 순) → to."""
+    """구간 한 개의 노드 경로. from → 중간 역(선형을 따라간 순서) → to."""
     sec_id = section["id"]
     a = layout.node(section["from"], "end")
     b = layout.node(section["to"], "end")
@@ -269,9 +273,7 @@ def _section_path(
         return [a]
 
     ax, ay = layout.cell_of(a)
-    bx, by = layout.cell_of(b)
-    length = (bx - ax) ** 2 + (by - ay) ** 2 or 1
-    mids: list[tuple[float, str]] = []
+    mids: list[tuple[int, str]] = []
     seen: set[str] = set()
     for near in section.get("nearby_stations", []):
         key = norm_name(near["station"], aliases)
@@ -282,9 +284,12 @@ def _section_path(
         if mid is None:
             continue
         mx, my = layout.cell_of(mid)
-        t = ((mx - ax) * (bx - ax) + (my - ay) * (by - ay)) / length
-        mids.append((t, mid))
-    mids.sort()
+        mids.append(((mx - ax) ** 2 + (my - ay) ** 2, mid))
+    # nearby_stations 는 선형을 따라간 순서로 적혀 있다 — 그 순서를 지킨다(격자 위에서 다시
+    # 줄 세우면 굽은 노선에서 순서가 뒤바뀐다). 목록의 끝이 from 에 더 가까우면 to 쪽에서
+    # 시작한 목록이므로 통째로 뒤집는다.
+    if len(mids) > 1 and mids[0][0] > mids[-1][0]:
+        mids.reverse()
     return [a, *(mid for _, mid in mids), b]
 
 

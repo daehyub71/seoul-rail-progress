@@ -402,7 +402,7 @@ def parse_batch_picks(
                 continue
             seen.add(video_id)
             if len(kept) < MAX_PICKS:
-                kept.append(Pick(video_id, why.strip()))
+                kept.append(Pick(video_id, why.strip()[:200]))
         out[line_id] = (kept, dropped)
     return out
 

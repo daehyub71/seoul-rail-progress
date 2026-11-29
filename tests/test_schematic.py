@@ -212,3 +212,34 @@ def test_schematic_output_is_deterministic() -> None:
     first = dumps_stable(build_schematic(LINES_DOC, STATIONS, HINTS))
     second = dumps_stable(build_schematic(LINES_DOC, STATIONS, HINTS))
     assert first == second
+
+
+def test_schematic_meet_nodes_keep_line_order_on_curved_section() -> None:
+    # 굽은 노선: 선형을 따라간 순서(하나 → 둘 → 셋)가 격자 투영 순서(하나 → 셋 → 둘)와 다르다
+    stations = [
+        *STATIONS,
+        Station("하나", 37.52, 126.99, ("나선",)),
+        Station("둘", 37.53, 126.99, ("나선",)),
+        Station("셋", 37.54, 126.99, ("나선",)),
+    ]
+    positions = {"알파": [0, 0], "감마": [0, 10], "하나": [3, 2], "둘": [3, 6], "셋": [3, 4]}
+
+    def path_for(order: list[str]) -> list[str]:
+        doc = build_schematic(
+            {"lines": [{"id": "l", "name": "가선", "sections": [
+                {"id": "s", "from": "알파", "to": "감마", "nearby_stations": [
+                    {"station": name, "lines": ["나선"]} for name in order]}]}]},
+            stations,
+            {"approx": {}, "aliases": {}, "positions": positions},
+        )
+        return list(doc["sections"][0]["path"])
+
+    assert path_for(["하나", "둘", "셋"]) == ["알파", "하나", "둘", "셋", "감마"]
+    # 목록이 to 쪽에서 시작하면 통째로 뒤집는다
+    assert path_for(["셋", "둘", "하나"]) == ["알파", "하나", "둘", "셋", "감마"]
+
+
+def test_schematic_norm_name_whole_name_alias_wins() -> None:
+    aliases = {"다솔(남부)": "다솔 남부"}
+    assert norm_name("다솔(남부)", aliases) == "다솔 남부"
+    assert norm_name("다솔(북부)", aliases) == "다솔"

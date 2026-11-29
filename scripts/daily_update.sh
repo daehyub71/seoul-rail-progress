@@ -76,6 +76,10 @@ revert_run() {
   for p in "${DATA_PATHS[@]}"; do
     if git ls-files --error-unmatch -- "$p" >/dev/null 2>&1; then
       git checkout -- "$p" || true
+    elif [[ "$p" == *-search-cache.json ]]; then
+      # 아직 커밋 안 된 검색 저장 파일은 남긴다 — 같은 날 다시 돌릴 때 search 를 또 부르지 않는다
+      # (추적 중인 것은 위에서 되돌린다 — 남기면 다음 날 "커밋 안 된 변경"으로 실행이 멈춘다)
+      continue
     elif [ -e "$p" ] && ! printf '%s\n' "$PRE_UNTRACKED" | grep -qxF -- "$p"; then
       rm -f -- "$p"
     fi
