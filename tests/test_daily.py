@@ -135,7 +135,7 @@ def test_daily_youtube_step_daily_cache_one_search_per_line_per_day(tmp_path: Pa
             }
             return 200, json.dumps(payload).encode("utf-8")
         if url.startswith(youtube.GEMINI_ENDPOINT):
-            text = json.dumps([{"id": "abc123", "why": "공사 현장"}], ensure_ascii=False)
+            text = json.dumps({"gtx-a": [{"id": "abc123", "why": "공사 현장"}]}, ensure_ascii=False)
             gemini: dict[str, Any] = {"candidates": [{"content": {"parts": [{"text": text}]}}]}
             return 200, json.dumps(gemini).encode("utf-8")
         if url.startswith(youtube.OEMBED_ENDPOINT):

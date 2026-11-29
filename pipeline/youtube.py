@@ -2,8 +2,8 @@
 
     venv/bin/python -m pipeline.youtube --as-of 2026-11-28
 
-흐름: 검색(YouTube Data API v3 search, 노선당 1회) → 선별(Gemini, 검색 도구 없이 목록
-안에서만) → 실재 확인(oEmbed). 목록 밖 id 와 실재하지 않는 영상은 버린다.
+흐름: 검색(YouTube Data API v3 search, 노선당 1회) → 선별(Gemini, 노선 10개씩 한 묶음,
+검색 도구 없이 목록 안에서만) → 실재 확인(oEmbed). 목록 밖 id 와 실재하지 않는 영상은 버린다.
 
 입력 (읽기만 한다):
     data/lines.json                 — 단계 5·6 구간이 있는 노선만 대상
@@ -17,9 +17,11 @@
 
 키는 요청 헤더(x-goog-api-key)로만 보내고 주소·오류 문구·산출물에 남기지 않는다.
 검색 결과는 받자마자 저장 파일에 적는다 — 선별이 실패해도 다시 실행할 때 search 를
-부르지 않는다. search 가 실패하면 한 번만 다시 해 보고 멈춘다. 선별(Gemini)은 503·429 에
-20·40·80초 뒤 다시 해 보고, 그래도 안 되면 모델을 한 번 바꿔 보고, 그래도 안 되면 그 노선을
-"선별 실패"로 남기고 다음 노선으로 간다(검색 결과를 선별 없이 싣지 않는다).
+부르지 않는다. search 가 실패하면 한 번만 다시 해 보고 멈춘다. 선별(Gemini)은 노선 10개를
+한 번에 묶어 부른다. 503·연결 실패·한도 문구가 없는 429 는 20·40·80초 뒤 다시 해 보고,
+그래도 안 되면 모델을 한 번 바꿔 본다. 한도 초과 429("quota")는 기다리지도 다시 하지도 않고
+모델만 한 번 바꿔 보며, 그것도 한도면 남은 묶음은 부르지 않는다. 선별하지 못한 노선은
+"선별 실패"로 남기고 검색 결과를 선별 없이 싣지 않는다.
 영상 제목의 주장은 영상의 주장일 뿐이고, 이 모듈은 lines.json 의 단계·개통 목표를
 건드리지 않는다.
 """
@@ -60,6 +62,8 @@ SEARCH_MAX_RESULTS: Final[int] = 15
 PUBLISHED_AFTER: Final[str] = "2025-12-01"
 # 노선당 싣는 영상 수 상한
 MAX_PICKS: Final[int] = 5
+# 한 번의 Gemini 호출에 넣는 노선 수
+SELECT_BATCH_LINES: Final[int] = 10
 # 공사 중 등급에 드는 단계 (SPEC §1.1)
 CONSTRUCTION_STAGES: Final[frozenset[int]] = frozenset({5, 6})
 _STOPPED: Final[str] = "앞 노선에서 멈춰 시도하지 않음"
@@ -76,13 +80,24 @@ class TransportError(RuntimeError):
     """응답을 받지 못했다 (연결·시간 초과)."""
 
 
-class _SelectAttemptError(Exception):
-    """Gemini 호출 한 번이 실패했다."""
+class GeminiQuotaError(YoutubeError):
+    """Gemini 하루 한도 초과(429 quota). 대체 모델도 한도면 이 예외로 멈춘다."""
 
-    def __init__(self, reason: str, retryable: bool) -> None:
+
+class _SelectAttemptError(Exception):
+    """Gemini 호출 한 번이 실패했다.
+
+    Attributes:
+        reason: 실패 사유(키 값 제거).
+        retryable: 기다린 뒤 다시 해 볼 만하면 참.
+        quota: 한도 초과 429 이면 참 (기다려도 소용없다).
+    """
+
+    def __init__(self, reason: str, retryable: bool, quota: bool = False) -> None:
         super().__init__(reason)
         self.reason = reason
         self.retryable = retryable
+        self.quota = quota
 
 
 @dataclass(frozen=True)
@@ -289,32 +304,40 @@ def parse_search(payload: Mapping[str, Any]) -> list[Candidate]:
     return out
 
 
-def build_prompt(line_name: str, candidates: Sequence[Candidate]) -> str:
-    """Gemini 에 보낼 선별 지시문을 만든다.
+def build_batch_prompt(items: Sequence[tuple[str, str, Sequence[Candidate]]]) -> str:
+    """Gemini 에 보낼 묶음 선별 지시문을 만든다.
 
     Args:
-        line_name: 노선 이름.
-        candidates: 검색 후보.
+        items: (노선 id, 노선 이름, 검색 후보) 목록.
 
     Returns:
-        지시문(후보 목록 JSON 포함).
+        지시문(노선별 후보 목록 JSON 포함).
     """
     listing = [
         {
-            "id": c.id,
-            "title": c.title,
-            "channel": c.channel,
-            "published": c.published,
-            "desc": c.description,
+            "line_id": line_id,
+            "line": name,
+            "videos": [
+                {
+                    "id": c.id,
+                    "title": c.title,
+                    "channel": c.channel,
+                    "published": c.published,
+                    "desc": c.description,
+                }
+                for c in candidates
+            ],
         }
-        for c in candidates
+        for line_id, name, candidates in items
     ]
     return (
-        f"아래는 유튜브 검색 결과(JSON)다. '{line_name}'의 공사 현장·진행 상황·개통 일정을 "
-        f"실제로 다루는 영상만 최대 {MAX_PICKS}개 골라라. "
+        "아래는 노선별 유튜브 검색 결과(JSON)다. 각 노선('line')마다 그 노선의 공사 현장·진행 "
+        f"상황·개통 일정을 실제로 다루는 영상만 노선당 최대 {MAX_PICKS}개 골라라. "
         "부동산 분양 홍보, 다른 노선이 주제인 영상, 낚시성 제목은 뺀다. "
         "맞는 영상이 없으면 빈 배열을 내라. 목록에 없는 영상을 만들지 마라. "
-        'JSON 배열만 출력: [{"id": "...", "why": "한 줄 — 제목·설명에서 읽히는 내용만"}]\n'
+        "입력의 모든 line_id 를 키로 넣어라. "
+        "JSON 객체 하나만 출력: "
+        '{"<line_id>": [{"id": "...", "why": "한 줄 — 제목·설명에서 읽히는 내용만"}], ...}\n'
         + json.dumps(listing, ensure_ascii=False)
     )
 
@@ -322,20 +345,11 @@ def build_prompt(line_name: str, candidates: Sequence[Candidate]) -> str:
 _FENCE_RE = re.compile(r"^```[a-zA-Z]*\s*|\s*```$")
 
 
-def parse_picks(
-    payload: Mapping[str, Any], candidates: Sequence[Candidate]
-) -> tuple[list[Pick], int]:
-    """Gemini 응답에서 고른 영상을 뽑는다. 목록 밖 id 는 버린다.
-
-    Args:
-        payload: generateContent 응답.
-        candidates: 검색 후보(이 안의 id 만 인정한다).
-
-    Returns:
-        (고른 영상 — 최대 MAX_PICKS 개, 목록 밖 id 를 고른 수).
+def _gemini_json(payload: Mapping[str, Any]) -> object:
+    """generateContent 응답 본문에서 JSON 값을 꺼낸다 (코드펜스 제거).
 
     Raises:
-        YoutubeError: 응답에 본문이 없거나 JSON 배열이 아닐 때.
+        YoutubeError: 본문이 없거나 JSON 이 아닐 때.
     """
     try:
         parts = payload["candidates"][0]["content"]["parts"]
@@ -343,27 +357,54 @@ def parse_picks(
     except (KeyError, IndexError, TypeError) as exc:
         raise YoutubeError("Gemini 응답에 본문이 없다") from exc
     try:
-        raw = json.loads(_FENCE_RE.sub("", text.strip()))
+        return json.loads(_FENCE_RE.sub("", text.strip()))
     except ValueError as exc:
         raise YoutubeError("Gemini 답이 JSON 이 아니다") from exc
-    if not isinstance(raw, list):
-        raise YoutubeError("Gemini 답이 배열이 아니다")
-    known = {c.id for c in candidates}
-    kept: list[Pick] = []
-    seen: set[str] = set()
-    dropped = 0
-    for entry in raw:
-        video_id = entry.get("id") if isinstance(entry, dict) else entry
-        why = str(entry.get("why") or "") if isinstance(entry, dict) else ""
-        if not isinstance(video_id, str) or video_id not in known:
-            dropped += 1
+
+
+def parse_batch_picks(
+    payload: Mapping[str, Any], items: Sequence[tuple[str, str, Sequence[Candidate]]]
+) -> dict[str, tuple[list[Pick], int]]:
+    """묶음 선별 응답에서 노선별 고른 영상을 뽑는다. 목록 밖 id 는 버린다.
+
+    응답에 키가 없거나 값이 배열이 아닌 노선은 결과에 넣지 않는다(선별 실패로 본다).
+    입력에 없는 키는 무시한다.
+
+    Args:
+        payload: generateContent 응답.
+        items: 요청한 (노선 id, 노선 이름, 검색 후보) 목록. 각 노선의 후보 안의 id 만 인정한다.
+
+    Returns:
+        {노선 id: (고른 영상 — 최대 MAX_PICKS 개, 목록 밖 id 를 고른 수)}.
+
+    Raises:
+        YoutubeError: 응답에 본문이 없거나, JSON 이 아니거나, 최상위가 객체가 아닐 때.
+    """
+    raw = _gemini_json(payload)
+    if not isinstance(raw, dict):
+        raise YoutubeError("Gemini 답이 객체가 아니다")
+    out: dict[str, tuple[list[Pick], int]] = {}
+    for line_id, _name, candidates in items:
+        entries = raw.get(line_id)
+        if not isinstance(entries, list):
             continue
-        if video_id in seen:
-            continue
-        seen.add(video_id)
-        if len(kept) < MAX_PICKS:
-            kept.append(Pick(video_id, why.strip()))
-    return kept, dropped
+        known = {c.id for c in candidates}
+        kept: list[Pick] = []
+        seen: set[str] = set()
+        dropped = 0
+        for entry in entries:
+            video_id = entry.get("id") if isinstance(entry, dict) else entry
+            why = str(entry.get("why") or "") if isinstance(entry, dict) else ""
+            if not isinstance(video_id, str) or video_id not in known:
+                dropped += 1
+                continue
+            if video_id in seen:
+                continue
+            seen.add(video_id)
+            if len(kept) < MAX_PICKS:
+                kept.append(Pick(video_id, why.strip()))
+        out[line_id] = (kept, dropped)
+    return out
 
 
 def watch_url(video_id: str) -> str:
@@ -532,13 +573,17 @@ class Client:
                 break
         raise YoutubeError(reason)
 
-    def _select_once(
-        self, model: str, data: bytes, candidates: Sequence[Candidate]
-    ) -> tuple[list[Pick], int]:
-        """Gemini 를 한 번 부른다.
+    def _select_batch_once(
+        self,
+        model: str,
+        data: bytes,
+        items: Sequence[tuple[str, str, Sequence[Candidate]]],
+    ) -> dict[str, tuple[list[Pick], int]]:
+        """Gemini 를 묶음으로 한 번 부른다.
 
         Raises:
-            _SelectAttemptError: 실패. 503·429·연결 실패면 retryable 이 참.
+            _SelectAttemptError: 실패. 503·연결 실패·한도 문구 없는 429 면 retryable 이 참,
+                한도 초과 429("quota")면 quota 가 참.
         """
         url = f"{GEMINI_ENDPOINT}/{model}:generateContent"
         headers = {
@@ -552,8 +597,11 @@ class Client:
         except TransportError as exc:
             raise _SelectAttemptError(self._scrub(f"Gemini 연결 실패: {exc}"), True) from exc
         if status != 200:
+            quota = status == 429 and "quota" in body.decode("utf-8", "replace").lower()
             raise _SelectAttemptError(
-                self._failure("Gemini", status, body), status in _GEMINI_RETRY_STATUSES
+                self._failure("Gemini", status, body),
+                status in _GEMINI_RETRY_STATUSES and not quota,
+                quota=quota,
             )
         try:
             payload = json.loads(body)
@@ -562,31 +610,32 @@ class Client:
         if not isinstance(payload, dict):
             raise _SelectAttemptError("Gemini 응답이 JSON 객체가 아니다", False)
         try:
-            return parse_picks(payload, candidates)
+            return parse_batch_picks(payload, items)
         except YoutubeError as exc:
             raise _SelectAttemptError(str(exc), False) from exc
 
-    def select(
-        self, line_name: str, candidates: Sequence[Candidate]
-    ) -> tuple[list[Pick], int, str]:
-        """Gemini 로 후보 가운데 관련 영상을 고른다. 검색 도구는 쓰지 않는다.
+    def select_batch(
+        self, items: Sequence[tuple[str, str, Sequence[Candidate]]]
+    ) -> tuple[dict[str, tuple[list[Pick], int]], str]:
+        """노선 묶음을 Gemini 한 번으로 선별한다. 검색 도구는 쓰지 않는다.
 
-        503·429·연결 실패는 20·40·80초 뒤에 다시 해 본다(3회까지). 그래도 안 되거나 다른
-        실패면 모델을 GEMINI_FALLBACK_MODEL 로 한 번 바꿔 본다.
+        503·연결 실패·한도 문구 없는 429 는 20·40·80초 뒤에 다시 해 본다(3회까지). 그래도
+        안 되거나 다른 실패면 모델을 GEMINI_FALLBACK_MODEL 로 한 번 바꿔 본다. 한도 초과
+        429("quota")는 기다리지도 다시 하지도 않고 바로 모델을 한 번 바꿔 본다.
 
         Args:
-            line_name: 노선 이름.
-            candidates: 검색 후보.
+            items: (노선 id, 노선 이름, 검색 후보) 목록.
 
         Returns:
-            (고른 영상, 목록 밖 id 를 고른 수, 답을 준 모델).
+            (노선별 결과 — parse_batch_picks 와 같다, 답을 준 모델).
 
         Raises:
+            GeminiQuotaError: 바꾼 모델도 한도 초과 429 일 때.
             YoutubeError: 바꾼 모델로도 쓸 수 있는 답을 못 받았을 때.
         """
         data = json.dumps(
             {
-                "contents": [{"parts": [{"text": build_prompt(line_name, candidates)}]}],
+                "contents": [{"parts": [{"text": build_batch_prompt(items)}]}],
                 "generationConfig": {"responseMimeType": "application/json"},
             },
             ensure_ascii=False,
@@ -594,16 +643,18 @@ class Client:
         waits = list(GEMINI_RETRY_DELAYS_S)
         while True:
             try:
-                return (*self._select_once(GEMINI_MODEL, data, candidates), GEMINI_MODEL)
+                return self._select_batch_once(GEMINI_MODEL, data, items), GEMINI_MODEL
             except _SelectAttemptError as exc:
-                if not exc.retryable or not waits:
+                if exc.quota or not exc.retryable or not waits:
                     break
                 self._sleep(waits.pop(0))
         try:
-            picks, dropped = self._select_once(GEMINI_FALLBACK_MODEL, data, candidates)
+            result = self._select_batch_once(GEMINI_FALLBACK_MODEL, data, items)
         except _SelectAttemptError as exc:
+            if exc.quota:
+                raise GeminiQuotaError(exc.reason) from exc
             raise YoutubeError(exc.reason) from exc
-        return picks, dropped, GEMINI_FALLBACK_MODEL
+        return result, GEMINI_FALLBACK_MODEL
 
     def lookup(self, video_id: str) -> tuple[str, str] | None:
         """oEmbed 로 영상이 실재하는지 확인한다.
@@ -664,11 +715,13 @@ def _load_cache(path: Path | None) -> dict[str, Any]:
 def collect(
     lines: Sequence[tuple[str, str]], client: Client, cache_path: Path | None = None
 ) -> Report:
-    """노선마다 검색 1회 → 선별 → 실재 확인을 한다.
+    """노선마다 검색 1회 → 묶음 선별 → 실재 확인을 한다.
 
-    검색이 (한 번 다시 해 본 뒤에도) 실패하면 거기서 멈추고, 남은 노선은 시도하지 않은
-    것으로 적는다. 선별이 실패하면 그 노선만 "선별 실패"로 적고 다음 노선으로 간다 —
-    선별하지 못한 검색 결과는 싣지 않는다.
+    1단계: 노선마다 검색한다. 검색이 (한 번 다시 해 본 뒤에도) 실패하면 거기서 멈추고, 남은
+    노선은 시도하지 않은 것으로 적는다. 2단계: 선별이 없는 노선을 SELECT_BATCH_LINES 개씩
+    묶어 Gemini 를 부른다. 묶음이 실패하면 그 묶음의 노선만 "선별 실패"로 적고, 한도 초과면
+    남은 묶음은 부르지 않고 모두 선별 실패로 적는다. 응답에서 빠진 노선도 선별 실패다.
+    3단계: 선별이 있는 노선만 실재 확인(oEmbed)한다.
 
     Args:
         lines: (노선 id, 노선 이름) 목록.
@@ -707,7 +760,9 @@ def collect(
         )
 
     report = Report()
+    by_line: dict[str, list[Candidate]] = {}
     stopped = False
+    # 1단계: 검색
     for line_id, name in lines:
         result = LineResult(line_id=line_id, name=name, query=search_query(name))
         report.lines.append(result)
@@ -731,29 +786,68 @@ def collect(
             # 선별에 들어가기 전에 적어 둔다 — 선별이 실패해도 search 를 다시 부르지 않는다
             save()
         candidates = [Candidate(**c) for c in searches[line_id]["candidates"]]
+        by_line[line_id] = candidates
         result.candidates = len(candidates)
-        picks: list[Pick] = []
-        if line_id in selections:
+
+    # 2단계: 묶음 선별 — 앞선 실행에서 끝낸 노선과 후보 없는 노선은 빼고
+    picks_by: dict[str, tuple[list[Pick], int, str]] = {}
+    pending: list[tuple[str, str, list[Candidate]]] = []
+    for result in report.lines:
+        cands = by_line.get(result.line_id)
+        if result.error is not None or cands is None:
+            continue
+        if result.line_id in selections:
             # 앞선 실행에서 끝낸 선별 — Gemini 에 다시 묻지 않는다
-            saved = selections[line_id]
-            known = {c.id for c in candidates}
+            saved = selections[result.line_id]
+            known = {c.id for c in cands}
             picks = [Pick(p["id"], p["why"]) for p in saved["picks"] if p["id"] in known]
-            result.outside_list = int(saved["outside_list"])
-            result.model = str(saved.get("model", ""))
-        elif candidates:
-            try:
-                picks, result.outside_list, result.model = client.select(name, candidates)
-            except YoutubeError as exc:
-                result.error = f"{_SELECT_FAILED} — {exc}"
-                save()
-                continue
-            selections[line_id] = {
-                "model": result.model,
-                "picks": [asdict(p) for p in picks],
-                "outside_list": result.outside_list,
-            }
+            picks_by[result.line_id] = (
+                picks,
+                int(saved["outside_list"]),
+                str(saved.get("model", "")),
+            )
+        elif cands:
+            pending.append((result.line_id, result.name, cands))
+    results_by_id = {r.line_id: r for r in report.lines}
+    for start in range(0, len(pending), SELECT_BATCH_LINES):
+        chunk = pending[start : start + SELECT_BATCH_LINES]
+        try:
+            answers, model = client.select_batch(chunk)
+        except GeminiQuotaError as exc:
+            # 한도 초과 — 남은 묶음은 부르지 않고 모두 같은 사유로 선별 실패
+            for line_id, _name, _cands in pending[start:]:
+                results_by_id[line_id].error = f"{_SELECT_FAILED} — {exc}"
             save()
-        by_id = {c.id: c for c in candidates}
+            break
+        except YoutubeError as exc:
+            for line_id, _name, _cands in chunk:
+                results_by_id[line_id].error = f"{_SELECT_FAILED} — {exc}"
+            save()
+            continue
+        for line_id, _name, _cands in chunk:
+            result = results_by_id[line_id]
+            if line_id not in answers:
+                result.error = f"{_SELECT_FAILED} — 응답에 이 노선이 없다"
+                continue
+            picks, outside = answers[line_id]
+            result.outside_list = outside
+            result.model = model
+            selections[line_id] = {
+                "model": model,
+                "picks": [asdict(p) for p in picks],
+                "outside_list": outside,
+            }
+            picks_by[line_id] = (picks, outside, model)
+        save()
+
+    # 3단계: 실재 확인 — 선별이 있는 노선만
+    for result in report.lines:
+        if result.error is not None or result.line_id not in picks_by:
+            continue
+        picks, outside, model = picks_by[result.line_id]
+        result.outside_list = outside
+        result.model = model
+        by_id = {c.id: c for c in by_line[result.line_id]}
         for pick in picks:
             found = client.lookup(pick.id)
             if found is None:
@@ -803,10 +897,12 @@ def render_markdown(report: Report, as_of: str) -> str:
         "검색: YouTube Data API v3 search — `<노선 이름> 공사` · "
         f"{PUBLISHED_AFTER} 이후 · 한국어(regionCode=KR, relevanceLanguage=ko) · "
         f"최신순 {SEARCH_MAX_RESULTS}개, 노선당 1회.",
-        f"선별: Gemini `{GEMINI_MODEL}`(검색 도구 없이, 목록 안에서만 고름) — 노선당 최대 "
-        f"{MAX_PICKS}개. 목록 밖 id 는 버린다. 503·429 는 "
-        f"{'·'.join(str(int(d)) for d in GEMINI_RETRY_DELAYS_S)}초 뒤 다시 해 보고, 그래도 안 되면 "
-        f"`{GEMINI_FALLBACK_MODEL}` 로 한 번 바꿔 본다. 그래도 안 되면 그 노선은 싣지 않는다.",
+        f"선별: Gemini `{GEMINI_MODEL}`(검색 도구 없이, 목록 안에서만 고름) — 노선 "
+        f"{SELECT_BATCH_LINES}개씩 한 번에 묶어 부르고, 노선당 최대 {MAX_PICKS}개. 목록 밖 id 는 "
+        f"버린다. 503·연결 실패는 {'·'.join(str(int(d)) for d in GEMINI_RETRY_DELAYS_S)}초 뒤 다시 "
+        f"해 보고, 그래도 안 되면 `{GEMINI_FALLBACK_MODEL}` 로 한 번 바꿔 본다. 하루 한도 초과(429 "
+        "quota)는 기다리지도 다시 하지도 않고 모델만 한 번 바꿔 보며, 그것도 한도면 남은 묶음은 "
+        "부르지 않는다. 그래도 안 되면 그 노선은 싣지 않는다.",
         "실재 확인: `https://www.youtube.com/oembed` — 실패한 영상은 뺀다. "
         "제목·채널은 oEmbed 응답 값이다.",
         "",
