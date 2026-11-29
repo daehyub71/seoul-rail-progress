@@ -14,7 +14,7 @@
 **기본 단위는 구간이다** — 같은 노선도 구간마다 단계와 개통 목표가 다르고, 그 차이를 보여 주는 것이 핵심이다.
 구간은 개통 단위로 나눈다(공구 단위 아님). 개통 목표가 공식 자료에 없으면 "미정", 추정 금지.
 
-현재 상태: **SPEC v2.1 · PLAN v0.4 · DESIGN v0.2 · TASKS (2026-11-29)** — M0~M6 완료(사용자 확인 11-29), 배포됨 https://seoul-rail-progress.vercel.app (깃허브 `daehyub71/seoul-rail-progress` 공개, main 푸시마다 자동 배포). M5 도식 노선도 완료(11-29, 자리 163개를 `data/schematic_hints.json`에 고정). M7 자동 갱신 88% — 11-29 첫 예약 실행은 Gemini 무료 한도로 실패해 선별을 묶음 호출(하루 2회)로 고쳤고, 성공한 예약 실행 확인(T7-7)이 남았다. 전체 98%. `data/lines.json` 노선 57 · 구간 74(공사 중 25 · 확정 계획 9 · 구상 40, 개통 목표 21). pytest 553 · vitest 295. 사용자 결정 예외 두 건(동북선 2028-08, 신안산선 2단계 철회 보도)은 SPEC v1.9 변경 이력.
+현재 상태: **SPEC v2.2 · PLAN v0.5 · DESIGN v0.2 · TASKS (2026-11-29)** — M0~M6 완료(사용자 확인 11-29), 배포됨 https://seoul-rail-progress.vercel.app (깃허브 `daehyub71/seoul-rail-progress` 공개, main 푸시마다 자동 배포). M5 도식 노선도 완료(11-29, 자리 163개를 `data/schematic_hints.json`에 고정). M7 자동 갱신 88% — 11-29 첫 예약 실행은 Gemini 무료 한도로 실패해 선별을 묶음 호출(하루 2회)로 고쳤고, 성공한 예약 실행 확인(T7-7)이 남았다. 전체 98%. `data/lines.json` 노선 57 · 구간 74(공사 중 25 · 확정 계획 9 · 구상 40, 개통 목표 21). pytest 553 · vitest 295. 사용자 결정 예외 두 건(동북선 2028-08, 신안산선 2단계 철회 보도)은 SPEC v1.9 변경 이력.
 
 화면 방향(사용자 참고 화면, 11-28): 어두운 실제 지도 위에 강조색 노선·역 이름표·구간 설명 상자·아래쪽 노선 고르기. 시안 데이터는 `docs/mockups/build_concept_data.py`로 OSM 원본(`data/raw/`, 커밋 안 함)에서 만든다.
 
@@ -27,7 +27,7 @@
 | 담당 | 맡는 일 |
 |------|---------|
 | ChatGPT (Codex CLI, `codex exec`) | 웹 검색 — 노선 목록, 단계, 고시·보도자료 출처 |
-| YouTube Data API + Gemini | 유튜브 수집 — 검색은 유튜브 공식 API(`../utube-trend-tracer/.env`의 `YOUTUBE_API_KEY`, 읽기만), 선별은 **로그인된 Gemini 웹 앱(ego lite 브라우저)** 이 검색 결과 목록 안에서 한다(구독 한도 — API 무료 키는 하루 한도에 걸린다). 선별 결과를 `research/youtube-<기준일>-search-cache.json`의 `selections`에 넣고 `python -m pipeline.youtube`로 실재 확인 |
+| ego lite 브라우저 (유튜브 + Gemini 웹 앱) | 유튜브 수집 — **검색과 선별 모두 ego lite**로 한다(SPEC B2 v2.2, `pipeline/ego.py`, 매일 갱신 포함). 유튜브에서 직접 검색하고, 로그인된 Gemini 웹 앱이 그 목록 안에서 고른다. YouTube Data API·Gemini API는 쓰지 않고, 실패해도 API로 대신하지 않는다. 결과는 `research/youtube-YYYY-MM-DD.json` |
 | ego lite 브라우저 (`ego-browser` 스킬) | `curl`로 읽히지 않는 출처 열기, 조작이 필요한 화면 검증, 로그인이 필요한 데이터·배포 설정 (SPEC §5.1 B1~B5) |
 | Claude | 수집 지시, 출처 대조, 데이터 파일 작성, 코드 |
 

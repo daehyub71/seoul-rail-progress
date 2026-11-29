@@ -880,12 +880,26 @@ def _state_word(result: LineResult) -> str:
     return _SELECT_FAILED if failed_select else "실패"
 
 
-def render_markdown(report: Report, as_of: str) -> str:
+API_METHOD: Final[tuple[str, ...]] = (
+    "검색: YouTube Data API v3 search — `<노선 이름> 공사` · "
+    f"{PUBLISHED_AFTER} 이후 · 한국어(regionCode=KR, relevanceLanguage=ko) · "
+    f"최신순 {SEARCH_MAX_RESULTS}개, 노선당 1회.",
+    f"선별: Gemini `{GEMINI_MODEL}`(검색 도구 없이, 목록 안에서만 고름) — 노선 "
+    f"{SELECT_BATCH_LINES}개씩 한 번에 묶어 부르고, 노선당 최대 {MAX_PICKS}개. 목록 밖 id 는 "
+    f"버린다. 503·연결 실패는 {'·'.join(str(int(d)) for d in GEMINI_RETRY_DELAYS_S)}초 뒤 다시 "
+    f"해 보고, 그래도 안 되면 `{GEMINI_FALLBACK_MODEL}` 로 한 번 바꿔 본다. 하루 한도 초과(429 "
+    "quota)는 기다리지도 다시 하지도 않고 모델만 한 번 바꿔 보며, 그것도 한도면 남은 묶음은 "
+    "부르지 않는다. 그래도 안 되면 그 노선은 싣지 않는다.",
+)
+
+
+def render_markdown(report: Report, as_of: str, method: Sequence[str] = API_METHOD) -> str:
     """수집 기록(노선별 표·검색어·호출 횟수)을 마크다운으로 만든다.
 
     Args:
         report: 수집 결과.
         as_of: 기준일 YYYY-MM-DD.
+        method: 검색·선별 방법을 적은 줄.
 
     Returns:
         마크다운 본문(끝에 줄바꿈 하나).
@@ -894,15 +908,7 @@ def render_markdown(report: Report, as_of: str) -> str:
     out = [
         f"# 유튜브 수집 — 공사 중 노선 ({as_of})",
         "",
-        "검색: YouTube Data API v3 search — `<노선 이름> 공사` · "
-        f"{PUBLISHED_AFTER} 이후 · 한국어(regionCode=KR, relevanceLanguage=ko) · "
-        f"최신순 {SEARCH_MAX_RESULTS}개, 노선당 1회.",
-        f"선별: Gemini `{GEMINI_MODEL}`(검색 도구 없이, 목록 안에서만 고름) — 노선 "
-        f"{SELECT_BATCH_LINES}개씩 한 번에 묶어 부르고, 노선당 최대 {MAX_PICKS}개. 목록 밖 id 는 "
-        f"버린다. 503·연결 실패는 {'·'.join(str(int(d)) for d in GEMINI_RETRY_DELAYS_S)}초 뒤 다시 "
-        f"해 보고, 그래도 안 되면 `{GEMINI_FALLBACK_MODEL}` 로 한 번 바꿔 본다. 하루 한도 초과(429 "
-        "quota)는 기다리지도 다시 하지도 않고 모델만 한 번 바꿔 보며, 그것도 한도면 남은 묶음은 "
-        "부르지 않는다. 그래도 안 되면 그 노선은 싣지 않는다.",
+        *method,
         "실재 확인: `https://www.youtube.com/oembed` — 실패한 영상은 뺀다. "
         "제목·채널은 oEmbed 응답 값이다.",
         "",
@@ -967,6 +973,35 @@ def render_markdown(report: Report, as_of: str) -> str:
     return "\n".join(out) + "\n"
 
 
+def write_report(
+    report: Report, research: Path, as_of: str, method: Sequence[str] = API_METHOD
+) -> int:
+    """수집 결과를 youtube-<기준일>.json · .md 로 쓰고 요약을 출력한다.
+
+    Args:
+        report: 수집 결과.
+        research: 산출물 폴더.
+        as_of: 기준일 YYYY-MM-DD.
+        method: 기록에 적을 검색·선별 방법.
+
+    Returns:
+        종료 코드 — 실패한 노선이 있으면 1.
+    """
+    write_text_stable(
+        research / f"youtube-{as_of}.json",
+        json.dumps(report.videos, ensure_ascii=False, indent=2) + "\n",
+    )
+    write_text_stable(research / f"youtube-{as_of}.md", render_markdown(report, as_of, method))
+    print(
+        f"search 호출 {report.search_calls}회(누계 {report.total_search_calls}회) · "
+        f"Gemini {report.gemini_calls}회(누계 {report.total_gemini_calls}회)"
+    )
+    for r in report.lines:
+        state = f"{len(r.picks)}개" if r.error is None else f"실패 — {r.error}"
+        print(f"  {r.line_id}: 검색 {r.candidates} → {state}")
+    return 1 if report.failed else 0
+
+
 def _parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         prog="pipeline.youtube",
@@ -1024,19 +1059,7 @@ def main(
     except YoutubeError as exc:
         print(f"중단: {exc}", file=sys.stderr)
         return 1
-    write_text_stable(
-        research / f"youtube-{args.as_of}.json",
-        json.dumps(report.videos, ensure_ascii=False, indent=2) + "\n",
-    )
-    write_text_stable(research / f"youtube-{args.as_of}.md", render_markdown(report, args.as_of))
-    print(
-        f"search 호출 {report.search_calls}회(누계 {report.total_search_calls}회) · "
-        f"Gemini {report.gemini_calls}회(누계 {report.total_gemini_calls}회)"
-    )
-    for r in report.lines:
-        state = f"{len(r.picks)}개" if r.error is None else f"실패 — {r.error}"
-        print(f"  {r.line_id}: 검색 {r.candidates} → {state}")
-    return 1 if report.failed else 0
+    return write_report(report, research, args.as_of)
 
 
 if __name__ == "__main__":

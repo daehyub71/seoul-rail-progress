@@ -4,12 +4,13 @@
     venv/bin/python -m pipeline.daily prompt-news
     venv/bin/python -m pipeline.daily prompt-monthly
 
-- youtube: pipeline.youtube 의 기존 흐름(검색 1회·노선·날짜별 캐시 → Gemini 선별 → oEmbed)을
-  그대로 부른다. 단계 5·6 노선만 대상이다. 결과는 research/youtube-<기준일>.json.
+- youtube: ego lite 로 유튜브 검색(노선당 1회·날짜별 캐시) → Gemini 웹 앱 선별 → oEmbed
+  (pipeline.ego). API 키를 쓰지 않는다.
+  단계 5·6 노선만 대상이다. 결과는 research/youtube-<기준일>.json.
 - prompt-news: 최근 7일 소식 검색 지시문 + 단계 3~6 노선 목록.
 - prompt-monthly: 개통 전 구간(단계 1~6) 목록을 붙인 월간 단서 지시문.
 
-키 값은 출력하지 않는다(youtube 모듈이 읽고 가린다).
+이 도구는 API 키를 읽지 않는다.
 """
 
 from __future__ import annotations
@@ -18,12 +19,11 @@ import argparse
 import datetime
 import json
 import sys
-import time
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any, Final
 
-from pipeline import youtube
+from pipeline import ego, youtube
 from pipeline.export import write_text_stable
 from pipeline.youtube import Transport, curl_transport
 
@@ -88,23 +88,34 @@ def youtube_step(
     today: str,
     root: Path,
     transport: Transport = curl_transport,
-    sleep: Callable[[float], None] = time.sleep,
+    runner: ego.Runner = ego.run_ego,
 ) -> int:
-    """기존 유튜브 흐름을 기준일 하나로 돌린다.
+    """공사 중 노선의 영상을 ego lite 로 모은다 (SPEC B2 v2.2). API 키를 쓰지 않는다.
 
     검색 결과는 research/youtube-<기준일>-search-cache.json 에 쌓여, 같은 날 다시 돌려도
-    노선당 search 는 한 번만 부른다.
+    노선당 검색은 한 번만 한다.
 
     Args:
         today: 기준일 YYYY-MM-DD.
         root: 프로젝트 루트.
-        transport: 요청 함수(테스트에서는 가짜).
-        sleep: 재시도 대기 함수(테스트에서는 가짜).
+        transport: oEmbed 요청 함수(테스트에서는 가짜).
+        runner: 브라우저 실행 함수(테스트에서는 가짜).
 
     Returns:
         종료 코드 — 실패한 노선이 있거나 중단했으면 1.
     """
-    return youtube.main(["--as-of", today, "--root", str(root)], transport=transport, sleep=sleep)
+    research = root / "research"
+    client = ego.EgoClient(datetime.date.fromisoformat(today), runner=runner, transport=transport)
+    try:
+        report = youtube.collect(
+            youtube.construction_lines(_load_lines(root)),
+            client,
+            cache_path=research / f"youtube-{today}-search-cache.json",
+        )
+    except youtube.YoutubeError as exc:
+        print(f"중단: {exc}", file=sys.stderr)
+        return 1
+    return youtube.write_report(report, research, today, ego.EGO_METHOD)
 
 
 def _video_key(video: Mapping[str, Any]) -> str:

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 330" font-family="Apple SD Gothic Neo, Noto Sans KR, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#475569"/></marker></defs>
+<rect width="1120" height="330" fill="#f8fafc"/>
+<rect x="20" y="44" width="520" height="140" rx="14" fill="none" stroke="#0e8a5f" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="36" y="34" font-size="17" font-weight="700" fill="#0e8a5f">ego lite 브라우저 (API 키 없음)</text>
+<g fill="#fff" stroke="#94a3b8" stroke-width="1.5">
+<rect x="40" y="70" width="210" height="90" rx="10"/><rect x="310" y="70" width="210" height="90" rx="10"/>
+<rect x="590" y="70" width="210" height="90" rx="10"/><rect x="880" y="70" width="220" height="90" rx="10"/>
+<rect x="310" y="225" width="490" height="80" rx="10" fill="#fff7ed" stroke="#ea580c"/></g>
+<g font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">
+<text x="145" y="106">1. 유튜브 검색</text><text x="415" y="106">2. Gemini 웹 앱 선별</text>
+<text x="695" y="106">3. 실재 확인</text><text x="990" y="106">4. 누적 파일에 합치기</text>
+<text x="555" y="258">실패하면 이전 영상을 그대로 둔다</text></g>
+<g font-size="14" fill="#475569" text-anchor="middle">
+<text x="145" y="134">이번 달 · 게시일 확인</text><text x="415" y="134">목록 안에서만 고름</text>
+<text x="695" y="134">oEmbed (키 없음)</text><text x="990" y="134">youtube-latest.json</text>
+<text x="555" y="285">로그인 풀림 · 사람 확인 화면 · 화면 변경 → 우회하지 않고 멈춤, 소식 갱신은 계속</text></g>
+<g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)">
+<path d="M250 115H308"/><path d="M520 115H588"/><path d="M800 115H878"/><path d="M415 184V223" stroke="#ea580c"/></g>
+</svg>

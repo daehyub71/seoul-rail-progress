@@ -10,7 +10,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from pipeline import daily, youtube
+from pipeline import daily, ego, youtube
 
 LINES_DOC: dict[str, Any] = {
     "as_of": "2026-11-28",
@@ -101,76 +101,55 @@ def test_daily_monthly_prompt_skips_opened_sections() -> None:
     assert "동탄~용인" not in prompt
 
 
-def test_daily_youtube_step_daily_cache_one_search_per_line_per_day(tmp_path: Path) -> None:
+def test_daily_youtube_step_uses_browser_once_a_day_without_keys(tmp_path: Path) -> None:
+    # 키 파일을 만들지 않는다 — 키 없이 돌아야 한다
     root = tmp_path / "seoul-rail-progress"
     (root / "data").mkdir(parents=True)
     (root / "research").mkdir()
     (root / "data" / "lines.json").write_text(
         json.dumps(LINES_DOC, ensure_ascii=False), encoding="utf-8"
     )
-    (root / ".env.local").write_text("GEMINI_API_KEY=test-gemini\n", encoding="utf-8")
-    env_dir = tmp_path / "utube-trend-tracer"
-    env_dir.mkdir()
-    (env_dir / ".env").write_text("YOUTUBE_API_KEY=test-youtube\n", encoding="utf-8")
+    scripts: list[str] = []
 
-    searches: list[str] = []
+    def browser(script: str, job: Mapping[str, Any], limit_s: int) -> dict[str, Any]:
+        scripts.append(script)
+        if script == ego.SEARCH_SCRIPT:
+            found = {
+                "id": "abc123",
+                "title": "GTX-A 공사 현장",
+                "channel": "채널",
+                "published": "2026-11-20T00:00:00+00:00",
+                "description": "설명",
+            }
+            return {"videos": [found]}
+        return {"text": json.dumps({"gtx-a": [{"id": "abc123", "why": "공사 현장"}]})}
 
-    def fake(
+    def oembed(
         url: str, headers: Mapping[str, str], data: bytes | None, timeout: float
     ) -> tuple[int, bytes]:
-        if url.startswith(youtube.SEARCH_ENDPOINT):
-            searches.append(url)
-            payload: dict[str, Any] = {
-                "items": [
-                    {
-                        "id": {"videoId": "abc123"},
-                        "snippet": {
-                            "publishedAt": "2026-11-01T00:00:00Z",
-                            "title": "GTX-A 공사 현장",
-                            "channelTitle": "채널",
-                            "description": "설명",
-                        },
-                    }
-                ]
-            }
-            return 200, json.dumps(payload).encode("utf-8")
-        if url.startswith(youtube.GEMINI_ENDPOINT):
-            text = json.dumps({"gtx-a": [{"id": "abc123", "why": "공사 현장"}]}, ensure_ascii=False)
-            gemini: dict[str, Any] = {"candidates": [{"content": {"parts": [{"text": text}]}}]}
-            return 200, json.dumps(gemini).encode("utf-8")
-        if url.startswith(youtube.OEMBED_ENDPOINT):
-            return 200, json.dumps({"title": "GTX-A 공사 현장", "author_name": "채널"}).encode()
-        raise AssertionError(f"뜻밖의 요청: {url}")
+        assert url.startswith(youtube.OEMBED_ENDPOINT)
+        return 200, json.dumps({"title": "GTX-A 공사 현장", "author_name": "채널"}).encode()
 
-    def no_sleep(seconds: float) -> None:
-        return None
-
-    first = daily.youtube_step("2026-11-28", root, transport=fake, sleep=no_sleep)
-    second = daily.youtube_step("2026-11-28", root, transport=fake, sleep=no_sleep)
+    first = daily.youtube_step("2026-11-28", root, transport=oembed, runner=browser)
+    second = daily.youtube_step("2026-11-28", root, transport=oembed, runner=browser)
     assert first == 0 and second == 0
-    # 같은 날 두 번 돌려도 단계 5·6 노선(GTX-A 하나)의 검색은 한 번뿐이다
-    assert len(searches) == 1
-    cache = root / "research" / "youtube-2026-11-28-search-cache.json"
-    assert cache.exists()
+    # 같은 날 두 번 돌려도 단계 5·6 노선(GTX-A 하나)의 검색·선별은 한 번뿐이다
+    assert scripts == [ego.SEARCH_SCRIPT, ego.SELECT_SCRIPT]
+    assert (root / "research" / "youtube-2026-11-28-search-cache.json").exists()
     assert (root / "research" / "youtube-2026-11-28.json").exists()
+    record = (root / "research" / "youtube-2026-11-28.md").read_text(encoding="utf-8")
+    assert "ego lite" in record and "Data API v3" not in record
 
 
 def test_daily_youtube_step_returns_nonzero_when_a_line_fails(tmp_path: Path) -> None:
     root = tmp_path / "proj"
     (root / "data").mkdir(parents=True)
     (root / "data" / "lines.json").write_text(json.dumps(LINES_DOC), encoding="utf-8")
-    (root / ".env.local").write_text("GEMINI_API_KEY=test-gemini\n", encoding="utf-8")
-    (tmp_path / "utube-trend-tracer").mkdir()
-    (tmp_path / "utube-trend-tracer" / ".env").write_text(
-        "YOUTUBE_API_KEY=test-youtube\n", encoding="utf-8"
-    )
 
-    def refuse(
-        url: str, headers: Mapping[str, str], data: bytes | None, timeout: float
-    ) -> tuple[int, bytes]:
-        return 403, b'{"error": {"message": "quota"}}'
+    def blocked(script: str, job: Mapping[str, Any], limit_s: int) -> dict[str, Any]:
+        return {"blocked": "로그인이 풀렸다"}
 
-    assert daily.youtube_step("2026-11-28", root, transport=refuse, sleep=lambda s: None) == 1
+    assert daily.youtube_step("2026-11-28", root, runner=blocked) == 1
 
 
 def test_daily_cli_prompt_news_prints_template_and_lines(
