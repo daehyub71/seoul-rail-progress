@@ -14,7 +14,7 @@
 **기본 단위는 구간이다** — 같은 노선도 구간마다 단계와 개통 목표가 다르고, 그 차이를 보여 주는 것이 핵심이다.
 구간은 개통 단위로 나눈다(공구 단위 아님). 개통 목표가 공식 자료에 없으면 "미정", 추정 금지.
 
-현재 상태: **SPEC v2.3 · PLAN v0.5 · DESIGN v0.2 · TASKS (2026-11-29)** — M0~M6 완료(사용자 확인 11-29), 배포됨 https://seoul-rail-progress.vercel.app (깃허브 `daehyub71/seoul-rail-progress` 공개, main 푸시마다 자동 배포). M5 도식 노선도 완료(11-29, 자리 163개를 `data/schematic_hints.json`에 고정). M7 자동 갱신 88% — 11-29 첫 예약 실행은 Gemini 무료 한도로 실패해 선별을 묶음 호출(하루 2회)로 고쳤고, 성공한 예약 실행 확인(T7-7)이 남았다. 전체 98%. `data/lines.json` 노선 57 · 구간 74(공사 중 25 · 확정 계획 9 · 구상 40, 개통 목표 22). pytest 553 · vitest 295. 사용자 결정 예외 두 건(동북선 2028-08, 신안산선 2단계 철회 보도)은 SPEC v1.9 변경 이력.
+현재 상태: **SPEC v2.4 · PLAN v0.5 · DESIGN v0.2 · TASKS (2026-11-29)** — M0~M6 완료(사용자 확인 11-29), 배포됨 https://seoul-rail-progress.vercel.app (깃허브 `daehyub71/seoul-rail-progress` 공개, main 푸시마다 자동 배포). M5 도식 노선도 완료(11-29, 자리 163개를 `data/schematic_hints.json`에 고정). M7 자동 갱신 88% — 11-29 첫 예약 실행은 Gemini 무료 한도로 실패해 선별을 묶음 호출(하루 2회)로 고쳤고, 성공한 예약 실행 확인(T7-7)이 남았다. 전체 98%. `data/lines.json` 노선 57 · 구간 74(공사 중 25 · 확정 계획 9 · 구상 40, 개통 목표 23). pytest 553 · vitest 295. 사용자 결정 예외 두 건(동북선 2028-08, 신안산선 2단계 철회 보도)은 SPEC v1.9 변경 이력.
 
 화면 방향(사용자 참고 화면, 11-28): 어두운 실제 지도 위에 강조색 노선·역 이름표·구간 설명 상자·아래쪽 노선 고르기. 시안 데이터는 `docs/mockups/build_concept_data.py`로 OSM 원본(`data/raw/`, 커밋 안 함)에서 만든다.
 

@@ -475,8 +475,16 @@
           "to": "수원역",
           "kind": "GTX",
           "stage": 5,
-          "target_open": null,
+          "target_open": "2031",
           "sources": [
+            {
+              "title": "과천시 — 주요 현안사업 GTX-C 노선(사업 현황, 2026.11.30. 열람)",
+              "url": "https://www.gccity.go.kr/portal/contents.do?mId=0305020300"
+            },
+            {
+              "title": "의정부시 보도자료 — GTX-C 노선 착공 가시화, 사업 추진 본격화(2026.04.02.)",
+              "url": "https://www.ui4u.go.kr/portal/bbs/view.do?bIdx=359861&mId=0301020000&ptIdx=1709"
+            },
             {
               "title": "국토교통부 보도자료 — GTX C노선 15일 착공, 수원역·의정부역에서 미리 만나 보세요(2026.09.14., KDI 경제교육·정보센터 게재)",
               "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=286783"
@@ -494,7 +502,7 @@
               "url": "https://www.kr.or.kr/sub/info.do?m=05010402"
             }
           ],
-          "as_of": "2026-09-14",
+          "as_of": "2026-09-15",
           "geometry_kind": "osm-partial",
           "osm_name": "GTX-C",
           "nearby_stations": [
