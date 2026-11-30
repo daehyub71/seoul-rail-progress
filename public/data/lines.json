@@ -1223,7 +1223,7 @@
           "to": "판교역",
           "kind": "일반철도",
           "stage": 5,
-          "target_open": null,
+          "target_open": "2029",
           "sources": [
             {
               "title": "국가철도공단 — 일반·광역철도 건설 연혁(착공·개통일 표)",
@@ -1240,9 +1240,13 @@
             {
               "title": "경기도의회 제392회(임시회) 건설교통위원회 회의록 제2호 (2026-07-21)",
               "url": "https://kms.ggc.go.kr/cms/mntsViewer.do?mntsId=15636"
+            },
+            {
+              "title": "성남시 보도자료 — 성남역 복합환승센터 개발(2026.09.01.)",
+              "url": "https://www.seongnam.go.kr/bbs010501/405072"
             }
           ],
-          "as_of": "2026-07-21",
+          "as_of": "2026-09-01",
           "geometry_kind": "osm",
           "osm_name": "경강선 연장",
           "nearby_stations": [

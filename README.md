@@ -50,7 +50,7 @@ No progress percentages are shown. Only the stage is shown.
 
 ## Data principles
 
-- Current snapshot (as of 2026-11-28): 57 lines and 74 sections, of which 25 are under construction, 9 are confirmed plans and 40 are concepts. 21 sections have an opening target stated in an official document.
+- Current snapshot (as of 2026-11-28): 57 lines and 74 sections, of which 25 are under construction, 9 are confirmed plans and 40 are concepts. 22 sections have an opening target stated in an official document.
 - Each section carries its stage, opening target, source links and an as-of date. A section without a source is not included.
 - The opening target is shown only when an official document states it. Otherwise it is shown as "미정" (undecided). No estimates are made.
 - Stage and tier are judged from official notices and press releases. Where no official document exists and a press report or a construction-completion target was used instead, the exception is stated in the basis text of that section. Web search results and videos are leads, and every value is checked by opening its source link directly.
