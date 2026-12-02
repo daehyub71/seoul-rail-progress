@@ -1,6 +1,18 @@
 {
   "gtx-a": [
     {
+      "title": "GTX-A 개통 연기 삼성역 무정차 통과가 또 미뤄진 진짜 이유",
+      "channel": "방구석 세계탐사",
+      "url": "https://www.youtube.com/watch?v=rywKQ8payhg",
+      "published": "2026-11-06"
+    },
+    {
+      "title": "GTX-A 삼성역 철근 누락, 보강이냐 재시공이냐 | 무정차 통과는 2027년 상반기",
+      "channel": "아키폴리오 건축시공기술사",
+      "url": "https://www.youtube.com/watch?v=TLqCol7FPlg",
+      "published": "2026-11-04"
+    },
+    {
       "title": "GTX-A 삼성역 무정차 통과 지연, 기둥 보강 공사와 개통 일정 정리 (2026.11)",
       "channel": "개발현장 리포트",
       "url": "https://www.youtube.com/watch?v=ULkphZmDh08",
@@ -23,18 +35,6 @@
       "channel": "B tv 뉴스",
       "url": "https://www.youtube.com/watch?v=SOJTVLOXLzU",
       "published": "2026-11-04"
-    },
-    {
-      "title": "GTX-A 어떻게 지었을까 | 땅속 50m 대심도 터널 공법",
-      "channel": "레서판다건축경제학",
-      "url": "https://www.youtube.com/watch?v=ERwdwkw8-Jw",
-      "published": "2026-11-13"
-    },
-    {
-      "title": "[궁금한 건축] 영동대로 철판 밑 46미터, GTX 삼성역에서는 지금 무슨 일이 벌어지고 있을까?",
-      "channel": "궁금한 건축",
-      "url": "https://www.youtube.com/watch?v=EuJimW_ObaU",
-      "published": "2026-11-11"
     }
   ],
   "gtx-b": [
@@ -167,6 +167,12 @@
   ],
   "dongbuk": [
     {
+      "title": "동북선 경전철 2028년 8월로 개통 재연기! 공사 지연 이유와 수혜 지역 최종 점검\"",
+      "channel": "부동산알라딘",
+      "url": "https://www.youtube.com/watch?v=LPGvf4AanJQ",
+      "published": "2026-11-07"
+    },
+    {
       "title": "공정률 80%넘긴 동북선 은행사거리역 직접 가보니?",
       "channel": "레일지기",
       "url": "https://www.youtube.com/watch?v=bb0S5-3vlr8",
@@ -195,15 +201,21 @@
       "channel": "레일지기",
       "url": "https://www.youtube.com/watch?v=9QLjPDQUIh4",
       "published": "2026-08-18"
-    },
-    {
-      "title": "동북선 개통시기 2028년 8월에 바로 못 타는 이유 상계 왕십리 경전철",
-      "channel": "방구석 세계탐사",
-      "url": "https://www.youtube.com/watch?v=kU-7hLmZqHk",
-      "published": "2026-11-17"
     }
   ],
   "wirye": [
+    {
+      "title": "서울 트램 위례선, 97% 지었는데 왜 아직 못 달릴까",
+      "channel": "여행몬",
+      "url": "https://www.youtube.com/watch?v=si0COQ7tCX8",
+      "published": "2026-12-01"
+    },
+    {
+      "title": "\"3000억 애물단지 됐다\" 다 지어놓고 2028년 개통설까지 터진 위례 트램ㅣ현장의온도",
+      "channel": "땅집고",
+      "url": "https://www.youtube.com/watch?v=tS6UIbx0HMc",
+      "published": "2026-11-30"
+    },
     {
       "title": "위례 트램은 왜 97% 짓고도 못 달릴까?",
       "channel": "숨은 건축",
@@ -227,21 +239,15 @@
       "channel": "왜그럴지도",
       "url": "https://www.youtube.com/watch?v=EYLGMC6rjPA",
       "published": "2026-11-21"
-    },
-    {
-      "title": "먼지 쌓여가는 위례 트램…내년 상반기 개통도 미지수 [MBN 뉴스7]",
-      "channel": "MBN News",
-      "url": "https://www.youtube.com/watch?v=kvCEaZ90I2w",
-      "published": "2026-11-16"
-    },
-    {
-      "title": "위례 트램 공사는 다 끝났는데 올해 개통을 못 하는 진짜 이유",
-      "channel": "방구석 세계탐사",
-      "url": "https://www.youtube.com/watch?v=H6zCPlKuAuU",
-      "published": "2026-11-11"
     }
   ],
   "daejang-hongdae": [
+    {
+      "title": "“1,640가구 먼저 입주” 부천대장 홍대행 열차는 언제 탈까?",
+      "channel": "경제를 캐다",
+      "url": "https://www.youtube.com/watch?v=8CpgqdIG8zQ",
+      "published": "2026-11-14"
+    },
     {
       "title": "\"우리 지역 주민들 화가 많이 났어요\" 대장홍대선 효성·서운역, 12월 운명 갈린다 #조성환 #인천시의회 #국가철도망 #대장홍대선 #GTX #슬라생_261113",
       "channel": "YTN 라디오",
@@ -271,12 +277,6 @@
       "channel": "구름여행자",
       "url": "https://www.youtube.com/watch?v=tlLp8jO4Sdw",
       "published": "2026-11-23"
-    },
-    {
-      "title": "부천대장신도시 입주부터 철도 개통까지, 몇 년을 버스로 다녀야 할까?",
-      "channel": "여그로(역으로)",
-      "url": "https://www.youtube.com/watch?v=ywm24laky2Q",
-      "published": "2026-11-18"
     }
   ],
   "dongtan-indeogwon": [
@@ -351,6 +351,18 @@
   ],
   "line7-ext": [
     {
+      "title": "청라 7호선 개통 앞당긴다지만…추가 비용 1천억 원대 [인천]",
+      "channel": "B tv 뉴스",
+      "url": "https://www.youtube.com/watch?v=ax6fx9iCzeQ",
+      "published": "2026-11-23"
+    },
+    {
+      "title": "“서울7호선 청라연장 공기 5개월 단축”… 주민 공청회 [인천]",
+      "channel": "B tv 뉴스",
+      "url": "https://www.youtube.com/watch?v=01HTkw3mVig",
+      "published": "2026-11-19"
+    },
+    {
       "title": "645일 밀렸는데 고작 '17일 단축'?... 주민 분통 터지는 7호선 청라연장선",
       "channel": "OBS뉴스",
       "url": "https://www.youtube.com/watch?v=nsGKvTzoT4E",
@@ -373,18 +385,6 @@
       "channel": "SBS 뉴스",
       "url": "https://www.youtube.com/watch?v=UXluplqM4zc",
       "published": "2026-11-13"
-    },
-    {
-      "title": "7호선 청라 연장선 ‘도마’… 빨라야 2029년 개통 [인천]",
-      "channel": "B tv 뉴스",
-      "url": "https://www.youtube.com/watch?v=mWAn11qNeQg",
-      "published": "2026-11-12"
-    },
-    {
-      "title": "박찬대 \"7호선 청라 부분 개통 곤란\"... 지연되는 인천 철도 사업, 돌파구는",
-      "channel": "OBS뉴스",
-      "url": "https://www.youtube.com/watch?v=B9VFpWAY0eA",
-      "published": "2026-11-23"
     }
   ],
   "line9-ext": [
@@ -427,6 +427,12 @@
   ],
   "sinbundang-ext": [
     {
+      "title": "꽃노선 : 신분당선, 연장 어디까지 될까요?(제5차국가철도망 포함)",
+      "channel": "싸부TV",
+      "url": "https://www.youtube.com/watch?v=b5iE2_rTy7s",
+      "published": "2026-11-19"
+    },
+    {
       "title": "신분당선 연장, 지금 어디까지 왔나 | [신분당선]",
       "channel": "경기남부개발계획",
       "url": "https://www.youtube.com/watch?v=GPONSpPP0Rg",
@@ -455,12 +461,6 @@
       "channel": "김영진TV",
       "url": "https://www.youtube.com/watch?v=e0lZtpoYhqM",
       "published": "2026-09-23"
-    },
-    {
-      "title": "'화서역 지하 던전' 신분당선 화서역 취재",
-      "channel": "에디레일 Eddy Rails",
-      "url": "https://www.youtube.com/watch?v=F6w4_X3L3Z8",
-      "published": "2026-09-22"
     }
   ],
   "ui-sinseol-ext": [
