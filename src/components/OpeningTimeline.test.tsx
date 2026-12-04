@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import { createLayerState, type LayerAction, type LayerState } from "@/lib/layers";
 import { flattenSections } from "@/lib/lines";
 import { TEST_LINES } from "@/lib/testdata";
+import type { ChangeMark, FlatSection } from "@/lib/types";
 
 import OpeningTimeline from "./OpeningTimeline";
 
@@ -162,3 +163,40 @@ describe("OpeningTimeline", () => {
     expect(region()).toHaveTextContent("실을 구간이 없습니다");
   });
 });
+
+describe("OpeningTimeline 변경 표식 (F19)", () => {
+  function renderWith(sections: FlatSection[]) {
+    render(<OpeningTimeline sections={sections} state={createLayerState()} dispatch={vi.fn()} />);
+  }
+
+  it("바뀐 구간의 줄에 글자 표식을 노선·구간 이름 옆에 붙인다", () => {
+    const marked = flattenSections(TEST_LINES, new Map<string, ChangeMark>([["garam-1", "new"]]));
+    renderWith(marked);
+    const row = document.querySelector('tr[data-section-id="garam-1"]');
+    expect(row?.querySelector('.chg-badge[data-kind="new"]')).toHaveTextContent("NEW");
+  });
+
+  it("바뀜 표식은 바뀜 글자로 붙인다", () => {
+    const marked = flattenSections(TEST_LINES, new Map<string, ChangeMark>([["naru-1", "changed"]]));
+    renderWith(marked);
+    const row = document.querySelector('tr[data-section-id="naru-1"]');
+    expect(row?.querySelector('.chg-badge[data-kind="changed"]')).toHaveTextContent("바뀜");
+  });
+
+  it("수립안(draft) 구간에는 수립안 글자 표식을 붙인다", () => {
+    const draft = SECTIONS.map((flat) =>
+      flat.section.id === "garam-1"
+        ? { ...flat, section: { ...flat.section, plan_status: "draft" as const } }
+        : flat,
+    );
+    renderWith(draft);
+    const row = document.querySelector('tr[data-section-id="garam-1"]');
+    expect(row?.querySelector('.chg-badge[data-kind="draft"]')).toHaveTextContent("수립안");
+  });
+
+  it("표식이 없는 구간에는 글자 표식이 없다", () => {
+    renderWith(SECTIONS);
+    expect(document.querySelector(".chg-badge")).toBeNull();
+  });
+});
+

@@ -3,8 +3,8 @@
 `research/verify-part-*.json` 에서 `verified=false` 인 행이다. `data/lines.json` 에는 넣지 않았다.
 아래 값은 대조 기록을 그대로 옮긴 것이고, 고치거나 채우지 않았다.
 
-- 전체 행: 75
-- 확인된 행(lines.json 에 실음): 74
+- 전체 행: 88
+- 확인된 행(lines.json 에 실음): 87
 - 확인하지 못한 행: 1
 
 ## 29번 — 수도권 전철 1호선 연장 서동탄역~동탄역

@@ -2,9 +2,9 @@
 
 | 항목 | 내용 |
 |------|------|
-| 버전 | v0.5 |
+| 버전 | v0.6 |
 | 작성일 | 2026-11-28 |
-| 기준 | SPEC v2.2 |
+| 기준 | SPEC v2.6 |
 
 ## 1. 아키텍처
 
@@ -66,6 +66,7 @@
 | M5 | 도식 노선도 (F10) | 시안 합의 뒤 구현, 같은 검증 |
 | M6 | 보안 점검 → README 2종 → 깃허브·Vercel 배포 | 배포 전 점검 4항목 |
 | M7 | 자동 갱신 (F16·N6) — 소식 데이터(`data/news.json`)·검사, 매일 수집 스크립트, 월 단서 스크립트, launchd 등록, 구간 상세 "최근 소식" | pytest·vitest·build 통과, 손 실행 1회 성공, 예약 실행 1회 확인 |
+| M8 | 5차 국가철도망 수립안 반영 (SPEC §1.3 · F17~F20) — 원문 확인, `lines.json` 새 구간(수립안 표시) · `data/changes.json`, 개략 선형 · 도식 자리, 변경 띠 · 목록 · 표식 · 이전→이후 비교 | 시안 합의 뒤 화면 구현, `verify.sh` 전 단계 통과, Opus 검증 1회, 배포 화면 확인 |
 
 각 마일스톤 끝에 사용자 확인 뒤 다음으로 넘어간다.
 
@@ -131,3 +132,30 @@ launchd (매일 09:00, 이 맥)                      launchd (매월 1일 09:30)
 | 영상 링크가 죽는다 | 월 1회 갱신 때 링크 점검 |
 | Overpass 응답이 크다·느리다 | 노선 종류별로 나눠 받기, 원본 캐시 |
 | 도식 노선도 좌표 수작업 | M5로 분리, M4 배포 뒤 범위 재확인 |
+
+## 7. M8 — 5차 국가철도망 수립안 반영 (SPEC v2.6)
+
+```
+research/ (공식 생중계 슬라이드 · 국토부 노선도 · 지자체 보도자료 — 주 세션이 직접 읽음)
+   ↓ 주 세션이 값 작성
+research/verify-part-*.json (새 구간) ─ build_lines → data/lines.json (plan_status: draft)
+data/changes.json (변경 묶음: new · scope · rename · removed · candidate)
+   ↓ 검사: pipeline/lines_schema.py · pipeline/changes_schema.py (가리키는 구간이 있는지)
+   ↓ 개략 선형(경유지 좌표) · 도식 자리(schematic_hints)
+public/data/*  →  src/lib/changes.ts → ChangeBanner · ChangeList · 표식(RailMap · SchematicView · 노선 고르기 · 일정 표) · LineDetail 비교 줄
+```
+
+| 순서 | 일 | 담당 | 완료 기준 |
+|------|----|------|-----------|
+| 1 | 계약 — `changes.json` 모양 · `plan_status`, 스키마 테스트(Red), `src/lib/changes.ts` 타입과 테스트(Red) | 주 세션 | 테스트가 실패하는 것 확인 |
+| 2 | 데이터 층 — 스키마 검증기, `build_lines`가 `plan_status`를 싣기, 내보내기(`public/data/changes.json`) | Haiku ① | pytest 통과, 계약 · 테스트 손대지 않음 |
+| 3 | 값 — 새 구간과 변경 항목(출처 · 기준일), 경유지 좌표, 도식 자리 | 주 세션 | `verify.sh py` 통과, 표본을 원문과 대조 |
+| 4 | 화면 시안 → 사용자 합의 → DESIGN §6 | 주 세션 | 합의 기록 |
+| 5 | 화면 — 띠 · 목록 · 표식 · 거르기 · 비교 줄(지도와 도식 둘 다) | Haiku ②(지도 쪽) · Haiku ③(목록 · 상세 쪽), 만나는 곳은 `changes.ts`로 고정 | vitest · lint · build 통과 |
+| 6 | 검증 · 배포 — `verify.sh all` → Opus 1회(원문 표본 대조 · 화면 · 고시 전 표시가 빠진 곳) → main 합치기 → 배포 화면 확인 | Opus · 주 세션 | 배포 주소에서 띠 · 표식 확인 |
+| 7 | 뒤따르는 갱신 — 12-08 광역교통 시행계획 공청회 단서(한 번짜리 예약), 확정 · 고시본 대조 | 주 세션 | `plan_status` 걷어 내기 |
+
+- 작업은 별도 작업 폴더(브랜치 `feature/m8-rail-plan-5`)에서 한다 — 원래 폴더에 커밋 안 된 변경을 두면 매일 갱신이 멈춘다.
+- 매일 갱신의 `build_lines`는 영상 · 소식만 바꾸므로 `plan_status` · `changes.json`과 부딪치지 않는다. 합칠 때 그날의 데이터 커밋 위로 다시 얹는다(rebase).
+- 수립안 구간은 유튜브 검색 대상(공사 중 노선)이 아니다.
+- 리스크: 노선도 게재본의 작은 역 이름을 읽지 못한다 → 읽힌 경유지만 쓰고 나머지는 고시본에서 보완. 고시본이 수립안과 달라질 수 있다 → 화면에 「고시 전」을 늘 밝히고 변경 목록에 이력을 남긴다.

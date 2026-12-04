@@ -44,7 +44,15 @@ const ROW_CLASS = "flex cursor-pointer items-center gap-2 py-0.5 text-[13px] tex
 const BOX_CLASS = "m-0 h-[15px] w-[15px] flex-none accent-amber";
 const NOTE_CLASS = "m-0 mt-0.5 text-[11.5px] text-muted";
 
-export default function LayerPanel({ existingLines, yearRange, sections, state, dispatch }: LayerPanelProps) {
+export default function LayerPanel({
+  existingLines,
+  yearRange,
+  sections,
+  state,
+  dispatch,
+  changedCount = 0,
+  onOpenChanges,
+}: LayerPanelProps) {
   const narrow = useSyncExternalStore(subscribeNarrow, isNarrowNow, isNarrowOnServer);
   // 사용자가 직접 접거나 펴기 전에는 화면 폭을 따른다. 처음 그림은 CSS 가 정한다 —
   // 좁은 화면에서 펼쳐졌다 접히는 깜빡임이 없도록 본문을 항상 그리고 `max-[720px]:hidden` 으로 숨긴다.
@@ -110,6 +118,28 @@ export default function LayerPanel({ existingLines, yearRange, sections, state, 
           id={bodyId}
           className={cssDecides ? "grid gap-3 px-3 pb-3 max-[720px]:hidden" : "grid gap-3 px-3 pb-3"}
         >
+          {changedCount > 0 && (
+            <label className={ROW_CLASS}>
+              <input
+                type="checkbox"
+                className={BOX_CLASS}
+                checked={state.changedOnly}
+                onChange={(event) => dispatch({ type: "changed/set", on: event.target.checked })}
+              />
+              <span>이번 변경만 보기</span>
+              <span className="ml-auto text-[11.5px] text-muted">{changedCount}구간</span>
+            </label>
+          )}
+          {changedCount > 0 && onOpenChanges && (
+            <button
+              type="button"
+              onClick={onOpenChanges}
+              className="m-0 w-fit cursor-pointer justify-self-start rounded border border-amber bg-transparent px-2.5 py-0.5 text-[12.5px] font-semibold text-amber-pale hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-pale"
+            >
+              변경 목록 보기
+            </button>
+          )}
+
           <fieldset className={GROUP_CLASS}>
             <legend className={LEGEND_CLASS}>신규 노선</legend>
             {TIERS.map((tier) => {
@@ -137,6 +167,18 @@ export default function LayerPanel({ existingLines, yearRange, sections, state, 
                 </label>
               );
             })}
+            {changedCount > 0 && (
+              <>
+                <p className={`${ROW_CLASS} cursor-default`}>
+                  <span aria-hidden="true" className="h-1 w-[26px] flex-none rounded-sm bg-new" />
+                  <span>수립안 · 새 구간 (고시 전)</span>
+                </p>
+                <p className={`${ROW_CLASS} cursor-default`}>
+                  <span aria-hidden="true" className="h-1 w-[26px] flex-none rounded-sm bg-chg" />
+                  <span>수립안 · 바뀐 구간</span>
+                </p>
+              </>
+            )}
             {approxCount > 0 && (
               <p className={NOTE_CLASS}>
                 개략 — 지도에 없어 역을 이어 그린 선입니다 ({approxCount}구간).

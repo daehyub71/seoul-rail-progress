@@ -27,7 +27,8 @@ from pipeline.transfers import load_existing_stations
 
 GRID: Final[int] = 30  # 격자 한 칸(px)
 # 남, 북, 서, 동 — 밖의 역은 가장자리에 "방면"으로 붙인다
-BOUNDS: Final[tuple[float, float, float, float]] = (36.95, 37.90, 126.52, 127.52)
+# 인천공항(126.45)까지 수도권 안으로 본다 — 서쪽 경계를 넓히면 기존 노드는 그대로다
+BOUNDS: Final[tuple[float, float, float, float]] = (36.95, 37.90, 126.44, 127.52)
 CENTER: Final[LatLon] = (37.55, 126.99)
 SCALE: Final[float] = 2600.0
 # 이 반경(px) 밖은 안쪽으로 압축한다 — 도심을 넓히고 바깥을 좁힌다

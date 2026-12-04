@@ -9,9 +9,10 @@
 import { useEffect, useId, useRef } from "react";
 import type { KeyboardEvent } from "react";
 
+import { CHANGE_MARK_BADGE } from "@/lib/changes";
 import { isSectionVisible } from "@/lib/layers";
 import { hasGeometry, sectionsOfLine, tierName, tierOf } from "@/lib/lines";
-import type { Line, Tier, TierOrOpen } from "@/lib/types";
+import type { ChangeMark, FlatSection, Line, Tier, TierOrOpen } from "@/lib/types";
 
 import type { LinePickerProps } from "./props";
 
@@ -28,6 +29,22 @@ function leadTier(line: Line): TierOrOpen {
     if (tierRank(tier) < tierRank(best)) best = tier;
   }
   return best;
+}
+
+/** 노선의 변경 표식 — 구간 가운데 NEW 가 하나라도 있으면 NEW, 아니면 바뀜. 없으면 null. */
+function lineChangeOf(sections: readonly FlatSection[], lineId: string): ChangeMark | null {
+  let mark: ChangeMark | null = null;
+  for (const flat of sections) {
+    if (flat.lineId !== lineId || !flat.change) continue;
+    if (flat.change === "new") return "new";
+    mark = flat.change;
+  }
+  return mark;
+}
+
+/** 노선에 수립안(고시 전) 구간이 하나라도 있는지. 변경 표식과 별개로 본다. */
+function lineHasDraft(sections: readonly FlatSection[], lineId: string): boolean {
+  return sections.some((flat) => flat.lineId === lineId && flat.section.plan_status === "draft");
 }
 
 /** 버튼 안 견본 선의 끊김 — 작은 크기에 맞춘 값(실선 · 파선 · 점선, N4). */
@@ -103,6 +120,11 @@ export default function LinePicker({ lines, sections, state, dispatch, hideNoMap
         const noMap = !hideNoMapBadge && !line.sections.some(hasGeometry);
         const filtered = !visibleLineIds.has(line.id);
         const pressed = state.selectedLineId === line.id;
+        const change = lineChangeOf(sections, line.id);
+        const draft = lineHasDraft(sections, line.id);
+        const nameIds = [`${id}-name`, change === null ? null : `${id}-chg`, draft ? `${id}-draft` : null]
+          .filter((part) => part !== null)
+          .join(" ");
         const describedBy = [`${id}-tier`, noMap ? `${id}-nomap` : null, filtered ? `${id}-filtered` : null]
           .filter((part) => part !== null)
           .join(" ");
@@ -114,7 +136,7 @@ export default function LinePicker({ lines, sections, state, dispatch, hideNoMap
             data-tier={tier}
             data-filtered={filtered}
             aria-pressed={pressed}
-            aria-labelledby={`${id}-name`}
+            aria-labelledby={nameIds}
             aria-describedby={describedBy}
             tabIndex={line.id === tabStopId ? 0 : -1}
             onClick={() => selectLine(line)}
@@ -132,6 +154,16 @@ export default function LinePicker({ lines, sections, state, dispatch, hideNoMap
               </svg>
             )}
             <span id={`${id}-name`}>{line.name}</span>
+            {change !== null && (
+              <span id={`${id}-chg`} className="chg-badge" data-kind={change}>
+                {CHANGE_MARK_BADGE[change]}
+              </span>
+            )}
+            {draft && (
+              <span id={`${id}-draft`} className="chg-badge" data-kind="draft">
+                수립안
+              </span>
+            )}
             <span id={`${id}-tier`} className="visually-hidden">
               {tierName(tier)}
             </span>

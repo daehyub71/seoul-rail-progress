@@ -7,6 +7,7 @@
  */
 import { useEffect } from "react";
 
+import { CHANGE_GROUP_BADGE, groupOf } from "@/lib/changes";
 import { existingLineColor, existingLineNameOf } from "@/lib/colors";
 import { isExistingVisible } from "@/lib/layers";
 import {
@@ -122,7 +123,7 @@ function splitLines(station: NearbyStation): { known: string[]; unknown: string[
   return { known, unknown };
 }
 
-export default function SectionDetail({ line, sectionId, state, dispatch, news }: SectionDetailProps) {
+export default function SectionDetail({ line, sectionId, state, dispatch, news, changes = [] }: SectionDetailProps) {
   const section = line?.sections.find((candidate) => candidate.id === sectionId);
   const open = line !== null && section !== undefined;
 
@@ -143,6 +144,7 @@ export default function SectionDetail({ line, sectionId, state, dispatch, news }
   const siblings = sectionsOfLine(line);
   const close = () => dispatch({ type: "section/clear" });
   const newsShown = news.filter((item) => !PERCENT_TEXT.test(item.title)).slice(0, NEWS_LIMIT);
+  const isDraft = section.plan_status === "draft";
 
   return (
     <aside
@@ -166,6 +168,19 @@ export default function SectionDetail({ line, sectionId, state, dispatch, news }
       </header>
 
       <div className="grid gap-3.5 px-3.5 pb-[calc(14px+env(safe-area-inset-bottom,0px))] pt-3">
+        {isDraft && (
+          <div className="grid gap-1">
+            <p className="m-0">
+              <span className="chg-badge" data-kind="draft">
+                5차 수립안 · 고시 전
+              </span>
+            </p>
+            <p className="m-0 text-[12.5px] text-muted">
+              공청회에서 공개된 수립안입니다. 확정 · 고시 전이라 구간과 경유지가 바뀔 수 있습니다.
+            </p>
+          </div>
+        )}
+
         <div className="grid gap-1">
           <p className="m-0 text-[13px] leading-relaxed">
             <TierBadge tier={tier} testId="tier-badge" /> · {stageName(section.stage)} · 개통 목표{" "}
@@ -183,6 +198,47 @@ export default function SectionDetail({ line, sectionId, state, dispatch, news }
           >
             {geometryNote}
           </p>
+        )}
+
+        {changes.length > 0 && (
+          <div>
+            <h3 className={SUBHEAD}>이전 → 이후</h3>
+            <ul aria-label="이전 이후" className="m-0 grid list-none gap-2 p-0">
+              {changes.map(({ set, item }, index) => {
+                const group = groupOf(item.kind);
+                return (
+                  <li
+                    key={`${set.id}-${index}`}
+                    className="grid gap-1 rounded border border-rule bg-raised px-2.5 py-2 text-[13px]"
+                  >
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="chg-badge" data-kind={group}>
+                        {CHANGE_GROUP_BADGE[group]}
+                      </span>
+                      <span className="text-[11.5px] text-muted">
+                        {set.title} · {set.date}
+                      </span>
+                    </div>
+                    <p className="m-0 grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5 text-[13px]">
+                      {item.before !== null && (
+                        <>
+                          <span className="text-muted">이전</span>
+                          <span>{item.before}</span>
+                        </>
+                      )}
+                      {item.after !== null && (
+                        <>
+                          <span className="text-muted">이후</span>
+                          <span>{item.after}</span>
+                        </>
+                      )}
+                    </p>
+                    {item.note !== null && <p className="m-0 text-[12px] text-muted">{item.note}</p>}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         )}
 
         <div>

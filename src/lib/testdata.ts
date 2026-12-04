@@ -2,7 +2,7 @@
  * 테스트용 작은 데이터 — 가상의 노선이다(실제 노선·일정이 아니다).
  * 세 레인의 컴포넌트 테스트가 같이 쓴다. 공유 파일이므로 혼자 고치지 않는다.
  */
-import type { AppData, Line, NewsDoc, Section, SchematicDoc, Stage } from "./types";
+import type { AppData, ChangesDoc, Line, NewsDoc, Section, SchematicDoc, Stage } from "./types";
 
 /** 가상 구간을 만든다. 필요한 값만 덮어쓴다. */
 export function makeSection(
@@ -110,8 +110,34 @@ export const TEST_NEWS: NewsDoc = {
   },
 };
 
+/**
+ * 가상의 변경 묶음 — garam-3 은 새로 생김, maru-1 은 범위가 바뀜, 나머지는 구간 없는 항목.
+ * TEST_DATA.buildDate(2026-12-10)에서 60일 안이라 띠가 뜬다.
+ */
+export const TEST_CHANGES: ChangesDoc = {
+  updated: "2026-12-04",
+  sets: [
+    {
+      id: "test-plan",
+      date: "2026-12-04",
+      title: "가상 철도망 수립안 공개",
+      status: "draft",
+      sources: [{ title: "가상 공청회 자료", url: "https://example.com/plan" }],
+      items: [
+        { kind: "new", line_id: "garam", section_id: "garam-3", label: "가람선 · 마 연장", before: null, after: "마역까지 연장 (1단계)", note: null },
+        { kind: "scope", line_id: "maru", section_id: "maru-1", label: "마루선 · 가 ~ 마", before: "옛 마루선 · 가 ~ 나", after: "마루선 · 가 ~ 마", note: "이름과 범위가 바뀜" },
+        { kind: "new", line_id: null, section_id: null, label: "하늘선", before: null, after: null, note: "시점 · 종점은 고시 뒤 확인" },
+        { kind: "removed", line_id: null, section_id: null, label: "바다선 연장", before: null, after: null, note: null },
+        { kind: "candidate", line_id: null, section_id: null, label: "추가검토 사업 2건", before: null, after: null, note: "구름선 · 노을선" },
+      ],
+    },
+  ],
+};
+
 export const TEST_DATA: AppData = {
   news: TEST_NEWS,
+  changes: TEST_CHANGES,
+  buildDate: "2026-12-10",
   schematic: TEST_SCHEMATIC,
   lines: { as_of: "2026-11-28", note: "테스트", lines: TEST_LINES },
   sectionFeatures: {

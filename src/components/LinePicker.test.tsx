@@ -6,7 +6,7 @@ import { createLayerState } from "@/lib/layers";
 import type { LayerState } from "@/lib/layers";
 import { flattenSections } from "@/lib/lines";
 import { TEST_LINES, makeSection } from "@/lib/testdata";
-import type { Line } from "@/lib/types";
+import type { ChangeMark, Line } from "@/lib/types";
 
 import LinePicker from "./LinePicker";
 
@@ -194,3 +194,66 @@ describe("LinePicker", () => {
     expect(maru).not.toHaveAccessibleDescription(/지도 없음/);
   });
 });
+
+describe("LinePicker 변경 표식 (F19)", () => {
+  // 선형이 있는 구간에 표식 — 가람선 garam-1 은 NEW, 나루선 naru-1 은 바뀜
+  const MARKED = flattenSections(TEST_LINES, new Map<string, ChangeMark>([["garam-1", "new"], ["naru-1", "changed"]]));
+
+  function renderMarked() {
+    render(<LinePicker lines={TEST_LINES} sections={MARKED} state={createLayerState()} dispatch={vi.fn()} />);
+  }
+
+  it("표식이 있는 노선 단추에 글자 표식을 붙이고, 접근 이름에도 글자가 들어간다", () => {
+    renderMarked();
+    const garam = screen.getByRole("button", { name: /가람선.*NEW/ });
+    expect(garam.querySelector('.chg-badge[data-kind="new"]')).toHaveTextContent("NEW");
+    const naru = screen.getByRole("button", { name: /나루선.*바뀜/ });
+    expect(naru.querySelector('.chg-badge[data-kind="changed"]')).toHaveTextContent("바뀜");
+  });
+
+  it("NEW 가 하나라도 있으면 바뀜이 있어도 NEW 로 붙인다", () => {
+    const both = flattenSections(
+      TEST_LINES,
+      new Map<string, ChangeMark>([["garam-1", "changed"], ["garam-2", "new"]]),
+    );
+    render(<LinePicker lines={TEST_LINES} sections={both} state={createLayerState()} dispatch={vi.fn()} />);
+    const garam = screen.getByRole("button", { name: /가람선/ });
+    expect(garam.querySelector('.chg-badge[data-kind="new"]')).toHaveTextContent("NEW");
+    expect(garam.querySelector('.chg-badge[data-kind="changed"]')).toBeNull();
+  });
+
+  it("수립안 구간이 있는 노선 단추에는 수립안 표식을 달고, 변경 표식이 없어도 붙는다", () => {
+    const draftLines = TEST_LINES.map((line) =>
+      line.id === "garam"
+        ? { ...line, sections: line.sections.map((s) => (s.id === "garam-2" ? { ...s, plan_status: "draft" as const } : s)) }
+        : line,
+    );
+    render(<LinePicker lines={draftLines} sections={flattenSections(draftLines)} state={createLayerState()} dispatch={vi.fn()} />);
+    const garam = screen.getByRole("button", { name: /가람선.*수립안/ });
+    expect(garam.querySelector('.chg-badge[data-kind="draft"]')).toHaveTextContent("수립안");
+    expect(garam.querySelector(".chg-badge[data-kind='new']")).toBeNull();
+    expect(screen.getByRole("button", { name: "나루선" }).querySelector(".chg-badge")).toBeNull();
+  });
+
+  it("수립안과 변경 표식이 함께 있으면 둘 다 붙인다", () => {
+    const sections = flattenSections(
+      TEST_LINES.map((line) =>
+        line.id === "naru"
+          ? { ...line, sections: line.sections.map((s) => (s.id === "naru-1" ? { ...s, plan_status: "draft" as const } : s)) }
+          : line,
+      ),
+      new Map<string, ChangeMark>([["naru-1", "changed"]]),
+    );
+    render(<LinePicker lines={TEST_LINES} sections={sections} state={createLayerState()} dispatch={vi.fn()} />);
+    const naru = screen.getByRole("button", { name: /나루선.*바뀜.*수립안|나루선.*수립안.*바뀜/ });
+    expect(naru.querySelector('.chg-badge[data-kind="changed"]')).not.toBeNull();
+    expect(naru.querySelector('.chg-badge[data-kind="draft"]')).not.toBeNull();
+  });
+
+  it("표식이 없는 노선에는 글자 표식이 없다", () => {
+    renderMarked();
+    const maru = screen.getByRole("button", { name: "마루선" });
+    expect(maru.querySelector(".chg-badge")).toBeNull();
+  });
+});
+

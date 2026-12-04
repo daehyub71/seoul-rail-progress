@@ -20,7 +20,12 @@ const EXISTING: ExistingLineInfo[] = [
   { name: "기타 철도", color: "#56617A" },
 ];
 
-function setup(overrides: Partial<LayerState> = {}, range: { min: number; max: number } | null = RANGE) {
+function setup(
+  overrides: Partial<LayerState> = {},
+  range: { min: number; max: number } | null = RANGE,
+  changedCount = 0,
+  onOpenChanges?: () => void,
+) {
   const dispatch = vi.fn();
   render(
     <LayerPanel
@@ -28,6 +33,8 @@ function setup(overrides: Partial<LayerState> = {}, range: { min: number; max: n
       yearRange={range}
       sections={SECTIONS}
       state={createLayerState(overrides)}
+      changedCount={changedCount}
+      onOpenChanges={onOpenChanges}
       dispatch={dispatch}
     />,
   );
@@ -273,5 +280,42 @@ describe("LayerPanel — 접근성 · 데이터 원칙", () => {
   it("공정률(%) 숫자를 싣지 않는다", () => {
     setup({ yearMax: 2028 });
     expect(screen.getByRole("region", { name: "표시 설정" }).textContent).not.toMatch(/%|공정/);
+  });
+
+  it("변경 표식이 없으면 「이번 변경만 보기」와 수립안 범례를 보이지 않는다 (F19)", () => {
+    setup();
+    expect(screen.queryByRole("checkbox", { name: /이번 변경만 보기/ })).toBeNull();
+    expect(screen.queryByText(/수립안 · 새 구간/)).toBeNull();
+  });
+
+  it("변경 표식이 있으면 「이번 변경만 보기」를 보이고 누르면 changed/set 을 보낸다 (F19)", async () => {
+    const dispatch = setup({}, RANGE, 2);
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("checkbox", { name: /이번 변경만 보기/ }));
+    expect(dispatch).toHaveBeenCalledWith({ type: "changed/set", on: true });
+  });
+
+  it("변경 표식이 있고 onOpenChanges 가 있으면 「변경 목록 보기」를 누르면 그 함수를 부른다 (F18)", async () => {
+    const onOpen = vi.fn();
+    setup({}, RANGE, 2, onOpen);
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button", { name: "변경 목록 보기" }));
+    expect(onOpen).toHaveBeenCalledTimes(1);
+  });
+
+  it("변경 표식이 없으면 「변경 목록 보기」를 보이지 않는다", () => {
+    setup({}, RANGE, 0, vi.fn());
+    expect(screen.queryByRole("button", { name: "변경 목록 보기" })).toBeNull();
+  });
+
+  it("변경 표식이 있어도 onOpenChanges 가 없으면 「변경 목록 보기」를 보이지 않는다", () => {
+    setup({}, RANGE, 2);
+    expect(screen.queryByRole("button", { name: "변경 목록 보기" })).toBeNull();
+  });
+
+  it("변경 표식이 있으면 수립안 범례 두 줄을 더한다", () => {
+    setup({}, RANGE, 1);
+    expect(screen.getByText("수립안 · 새 구간 (고시 전)")).toBeInTheDocument();
+    expect(screen.getByText("수립안 · 바뀐 구간")).toBeInTheDocument();
   });
 });

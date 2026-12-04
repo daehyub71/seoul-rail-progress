@@ -9,6 +9,8 @@ import type { Dispatch } from "react";
 
 import type { LayerAction, LayerState } from "@/lib/layers";
 import type {
+  ChangeItem,
+  ChangeSet,
   ExistingFeatureCollection,
   FlatSection,
   Line,
@@ -47,6 +49,10 @@ export interface LayerPanelProps {
   sections: FlatSection[];
   state: LayerState;
   dispatch: LayerDispatch;
+  /** 변경 표식이 있는 구간 수 — 0 보다 크면 「이번 변경만 보기」를 보인다 (F19). 없으면 0 으로 본다. */
+  changedCount?: number;
+  /** 변경 목록을 연다 — 띠를 닫은 뒤에도 목록을 열 수 있게 표시 설정에 단추를 둔다. changedCount 가 0 보다 클 때만 보인다. */
+  onOpenChanges?: () => void;
 }
 
 /** 노선 고르기 — 지도 아래쪽 버튼 줄 — 레인 B */
@@ -71,6 +77,8 @@ export interface SectionDetailProps {
   dispatch: LayerDispatch;
   /** 고른 노선의 최근 소식(새것이 앞). 없으면 빈 배열 — 목록을 그리지 않는다. */
   news: NewsItem[];
+  /** 고른 구간의 변경 내역 — 「이전 → 이후」 (F20). 없으면 빈 배열로 본다. */
+  changes?: { set: ChangeSet; item: ChangeItem }[];
 }
 
 /** 개통 일정 표 (F15) — 레인 C */
@@ -83,4 +91,19 @@ export interface OpeningTimelineProps {
   osmCopyrightUrl?: string;
   state: LayerState;
   dispatch: LayerDispatch;
+}
+
+/** 변경 소식 띠 (F17) — 지도 위 한 줄. 닫으면 이 화면에서만 숨는다(컴포넌트 안의 상태). */
+export interface ChangeBannerProps {
+  set: ChangeSet;
+  /** 「변경 보기」를 누르면 변경 목록을 연다. */
+  onOpen: () => void;
+}
+
+/** 변경 목록 (F18) — 구간 상세 자리에 뜬다. 구간이 있는 항목을 누르면 `section/select` 를 보낸다. */
+export interface ChangeListProps {
+  set: ChangeSet;
+  state: LayerState;
+  dispatch: LayerDispatch;
+  onClose: () => void;
 }

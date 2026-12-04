@@ -7,11 +7,14 @@
 import dynamic from "next/dynamic";
 import { useMemo, useReducer, useState } from "react";
 
+import ChangeBanner from "@/components/ChangeBanner";
+import ChangeList from "@/components/ChangeList";
 import LayerPanel from "@/components/LayerPanel";
 import LinePicker from "@/components/LinePicker";
 import OpeningTimeline from "@/components/OpeningTimeline";
 import SchematicView from "@/components/SchematicView";
 import SectionDetail from "@/components/SectionDetail";
+import { activeChangeSet, changeMarks, changesOfSection } from "@/lib/changes";
 import { existingLineColor } from "@/lib/colors";
 import { createLayerState, layersReducer } from "@/lib/layers";
 import { defaultLineId, flattenSections, formatAsOf, yearRange } from "@/lib/lines";
@@ -41,7 +44,10 @@ export default function RailApp({ data }: RailAppProps) {
     createLayerState({ selectedLineId: defaultLineId(all, DEFAULT_LINE_ID) }),
   );
 
-  const sections = useMemo(() => flattenSections(lines), [lines]);
+  // 변경 소식 (F17~F19) — 기준일에서 60일 안의 가장 새 묶음만 띄우고, 그 묶음의 표식을 구간에 붙인다
+  const active = useMemo(() => activeChangeSet(data.changes, data.buildDate), [data.changes, data.buildDate]);
+  const marks = useMemo(() => changeMarks(active), [active]);
+  const sections = useMemo(() => flattenSections(lines, marks), [lines, marks]);
   const range = useMemo(() => yearRange(sections), [sections]);
   const existingLines = useMemo<ExistingLineInfo[]>(
     () =>
@@ -52,6 +58,14 @@ export default function RailApp({ data }: RailAppProps) {
   );
   const selectedLine = lines.find((line) => line.id === state.selectedLineId) ?? null;
   const [viewMode, setViewMode] = useState<ViewMode>("map");
+  // 변경 목록을 구간 상세 자리에 띄울지 (F18) — 구간을 고르면 상세가 앞서고, 상세를 닫으면 목록으로 돌아온다
+  const [changesOpen, setChangesOpen] = useState(false);
+
+  // 변경 목록은 구간 상세 자리에 뜨므로, 고른 구간을 비우고 연다 (띠·표시 설정 공통)
+  const openChanges = () => {
+    dispatch({ type: "section/clear" });
+    setChangesOpen(true);
+  };
 
   const attribution = (
     <>
@@ -63,6 +77,11 @@ export default function RailApp({ data }: RailAppProps) {
   return (
     <main>
       <div className="stage">
+        {active !== null && (
+          <div className="over slot-banner">
+            <ChangeBanner set={active} onOpen={openChanges} />
+          </div>
+        )}
         {viewMode === "map" ? (
           <RailMap
             sections={sections}
@@ -96,16 +115,23 @@ export default function RailApp({ data }: RailAppProps) {
             sections={sections}
             state={state}
             dispatch={dispatch}
+            changedCount={marks.size}
+            onOpenChanges={openChanges}
           />
         </div>
         <div className="over slot-detail">
-          <SectionDetail
-            line={selectedLine}
-            sectionId={state.selectedSectionId}
-            state={state}
-            dispatch={dispatch}
-            news={selectedLine === null ? [] : (data.news.lines[selectedLine.id] ?? [])}
-          />
+          {changesOpen && active !== null && state.selectedSectionId === null ? (
+            <ChangeList set={active} state={state} dispatch={dispatch} onClose={() => setChangesOpen(false)} />
+          ) : (
+            <SectionDetail
+              line={selectedLine}
+              sectionId={state.selectedSectionId}
+              state={state}
+              dispatch={dispatch}
+              news={selectedLine === null ? [] : (data.news.lines[selectedLine.id] ?? [])}
+              changes={state.selectedSectionId ? changesOfSection(data.changes, state.selectedSectionId) : []}
+            />
+          )}
         </div>
         <div className="over slot-picker">
           <LinePicker

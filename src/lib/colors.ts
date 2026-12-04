@@ -134,3 +134,12 @@ export const LINE_STYLE = {
   otherRailOpacity: 0.35,
   riverWeight: 12,
 } as const;
+
+/** 변경 표식의 색 (F19, DESIGN §6) — 새 구간은 민트, 바뀐 구간은 하늘색. globals.css 의 --new · --chg 와 같다. */
+export const CHANGE_COLORS = {
+  new: { halo: "#4fe3c1", on: "#05241d" },
+  changed: { halo: "#8fc2ff", on: "#071a2e" },
+} as const;
+
+/** 강조선(번짐)의 굵기와 불투명도 — 등급 선 밑에 깐다. 선 모양(실선·파선·점선)은 등급 그대로 둔다. */
+export const CHANGE_HALO = { weight: 9, opacity: 0.2, selectedOpacity: 0.5 } as const;

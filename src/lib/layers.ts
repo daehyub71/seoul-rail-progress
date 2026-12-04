@@ -19,6 +19,8 @@ export interface LayerState {
   selectedLineId: string | null;
   /** 고른 구간 id — 있으면 구간 상세가 열린다. 항상 `selectedLineId` 노선의 구간이다. */
   selectedSectionId: string | null;
+  /** 「이번 변경만 보기」 (F19) — 켜면 변경 표식이 있는 구간만 보인다. */
+  changedOnly: boolean;
 }
 
 export type LayerAction =
@@ -39,7 +41,9 @@ export type LayerAction =
   /** 구간을 고른다(그 노선도 함께). 구간 상세가 열린다 (F7). */
   | { type: "section/select"; lineId: string; sectionId: string }
   /** 구간 상세를 닫는다. 고른 노선은 그대로 둔다. */
-  | { type: "section/clear" };
+  | { type: "section/clear" }
+  /** 「이번 변경만 보기」를 켜고 끈다 (F19). */
+  | { type: "changed/set"; on: boolean };
 
 /** 처음 상태: 기존 노선 전부 켬 · 등급 3종 켬 · 연도 상한 없음 · 미정 포함 · 고른 것 없음. */
 export function createLayerState(overrides: Partial<LayerState> = {}): LayerState {
@@ -50,6 +54,7 @@ export function createLayerState(overrides: Partial<LayerState> = {}): LayerStat
     includeUndated: true,
     selectedLineId: null,
     selectedSectionId: null,
+    changedOnly: false,
     ...overrides,
   };
 }
@@ -83,6 +88,8 @@ export function layersReducer(state: LayerState, action: LayerAction): LayerStat
       return { ...state, selectedLineId: action.lineId, selectedSectionId: action.sectionId };
     case "section/clear":
       return { ...state, selectedSectionId: null };
+    case "changed/set":
+      return { ...state, changedOnly: action.on };
   }
 }
 
@@ -99,13 +106,14 @@ export function existingAllState(state: LayerState, names: readonly string[]): "
 }
 
 /**
- * 구간이 보이는가 — 등급 토글과 연도 필터를 모두 통과해야 한다.
+ * 구간이 보이는가 — 등급 토글과 연도 필터, 「이번 변경만 보기」를 모두 통과해야 한다.
  * 지도·노선 고르기·개통 일정 표가 같은 판정을 쓴다. 고른 노선·구간인지는 보지 않는다.
  * 개통한 구간(7단계)은 신규 구간이 아니므로 보이지 않는다.
  */
 export function isSectionVisible(state: LayerState, flat: FlatSection): boolean {
   if (flat.tier === "open") return false;
   if (!state.tiers[flat.tier]) return false;
+  if (state.changedOnly && (flat.change ?? null) === null) return false;
   return passesYear(flat.section.target_open, state.yearMax, state.includeUndated);
 }
 

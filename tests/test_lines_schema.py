@@ -489,3 +489,25 @@ def test_lines_schema_section_features_geometry_type_follows_kind() -> None:
         line_id="line-a", section_id=None, section_ids=["line-a-2"], geometry_kind="point"
     )
     assert validate_section_features(doc, _fc(line, shared)) != []
+
+
+def test_lines_schema_plan_status_draft_or_absent() -> None:
+    assert lines_schema.validate(_doc(_section(plan_status="draft"))) == []
+    assert lines_schema.validate(_doc(_section())) == []
+    errors = lines_schema.validate(_doc(_section(plan_status="final")))
+    assert _has(errors, "plan_status")
+
+
+def test_lines_schema_approx_needs_exactly_one_feature() -> None:
+    doc = _doc(_section(id="gtx-d-1", geometry_kind="approx", nearby_stations=[]))
+    feature = {
+        "type": "Feature",
+        "properties": {"line_id": "line-a", "section_id": "gtx-d-1", "geometry_kind": "approx"},
+        "geometry": {"type": "MultiLineString", "coordinates": [[[131.0, 37.0], [131.1, 37.0]]]},
+    }
+    one = {"type": "FeatureCollection", "features": [feature]}
+    two = {"type": "FeatureCollection", "features": [feature, feature]}
+    assert lines_schema.validate_section_features(doc, one) == []
+    empty = {"type": "FeatureCollection", "features": []}
+    assert lines_schema.validate_section_features(doc, empty) != []
+    assert lines_schema.validate_section_features(doc, two) != []

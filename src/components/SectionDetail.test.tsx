@@ -3,7 +3,8 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import { createLayerState, type LayerAction, type LayerState } from "@/lib/layers";
-import { TEST_LINES, makeSection } from "@/lib/testdata";
+import { TEST_CHANGES, TEST_LINES, makeSection } from "@/lib/testdata";
+import { changesOfSection } from "@/lib/changes";
 import type { Line, NewsItem } from "@/lib/types";
 
 import SectionDetail from "./SectionDetail";
@@ -302,5 +303,44 @@ describe("SectionDetail", () => {
       const videos = within(detail()).getByRole("list", { name: "관련 영상" });
       expect(news.compareDocumentPosition(videos) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
+  });
+
+  it("수립안(plan_status=draft) 구간이면 고시 전 표식과 안내 한 줄을 보여 준다", () => {
+    const draftLine = { ...GARAM, sections: [makeSection("garam-d", 1, null, { plan_status: "draft" })] };
+    setup(draftLine, "garam-d");
+    expect(detail()).toHaveTextContent("5차 수립안 · 고시 전");
+    expect(screen.getByText(/공청회에서 공개된 수립안입니다/)).toBeInTheDocument();
+  });
+
+  it("수립안이 아니면 고시 전 안내를 그리지 않는다", () => {
+    setup(GARAM, "garam-1");
+    expect(screen.queryByText("5차 수립안 · 고시 전")).toBeNull();
+  });
+
+  it("변경 내역이 있으면 「이전 → 이후」 상자를 그린다 (F20)", () => {
+    const changes = changesOfSection(TEST_CHANGES, "maru-1");
+    const dispatch = vi.fn<(action: LayerAction) => void>();
+    render(
+      <SectionDetail
+        line={MARU}
+        sectionId="maru-1"
+        state={createLayerState()}
+        dispatch={dispatch}
+        news={[]}
+        changes={changes}
+      />,
+    );
+    const box = screen.getByRole("list", { name: "이전 이후" });
+    expect(within(box).getByText("바뀜")).toBeInTheDocument();
+    expect(within(box).getByText("이전")).toBeInTheDocument();
+    expect(within(box).getByText("옛 마루선 · 가 ~ 나")).toBeInTheDocument();
+    expect(within(box).getByText("이후")).toBeInTheDocument();
+    expect(within(box).getByText("이름과 범위가 바뀜")).toBeInTheDocument();
+    expect(within(box).getByText(/가상 철도망 수립안 공개/)).toBeInTheDocument();
+  });
+
+  it("변경 내역이 없으면 「이전 → 이후」 상자를 그리지 않는다", () => {
+    setup(GARAM, "garam-1");
+    expect(screen.queryByRole("list", { name: "이전 이후" })).toBeNull();
   });
 });

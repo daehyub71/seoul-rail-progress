@@ -14,6 +14,7 @@ import L from "leaflet";
 import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { CircleMarker, MapContainer, Marker, Polyline, Tooltip, useMap, useMapEvents, ZoomControl } from "react-leaflet";
 
+import { CHANGE_MARK_BADGE } from "@/lib/changes";
 import { COLORS } from "@/lib/colors";
 import { isExistingVisible } from "@/lib/layers";
 import { targetYear } from "@/lib/lines";
@@ -22,6 +23,7 @@ import type { Tier } from "@/lib/types";
 import {
   boundsOf,
   buildDrawables,
+  haloStyleOf,
   buildStationMarks,
   calloutBox,
   calloutBoxSize,
@@ -79,12 +81,13 @@ function stationIcon(name: string, ring: boolean): L.DivIcon {
 }
 
 /** 점 구간의 역 표식 — 등급에 따라 고리의 선 모양(실선 · 파선 · 점선)이 다르다. */
-function pointIcon(name: string, tier: Tier): L.DivIcon {
+function pointIcon(name: string, tier: Tier, draft: boolean): L.DivIcon {
+  const draftNote = draft ? " · 수립안(고시 전)" : "";
   return L.divIcon({
     className: "stn-hit",
     iconSize: [16, 16],
     iconAnchor: [8, 8],
-    html: `<span class="stn-dot stn-point" data-tier="${tier}"></span><span class="visually-hidden">${escapeHtml(name)} 역 표식</span>`,
+    html: `<span class="stn-dot stn-point" data-tier="${tier}"></span><span class="visually-hidden">${escapeHtml(name)} 역 표식${draftNote}</span>`,
   });
 }
 
@@ -152,7 +155,16 @@ function MapLayers({ sections, sectionFeatures, existing, stations, state, dispa
     const at = midpointOf(drawable.positions);
     if (at === null) return [];
     const text = calloutText(drawable);
-    return [{ key: drawable.key, at, text, box: calloutBoxSize(text), point: map.latLngToContainerPoint(at) }];
+    return [
+      {
+        key: drawable.key,
+        at,
+        text,
+        change: drawable.change ?? null,
+        box: calloutBoxSize(text),
+        point: map.latLngToContainerPoint(at),
+      },
+    ];
   });
   // 구간 상세가 열려 있으면 넓은 화면은 오른쪽 패널, 좁은 화면은 아래 판 자리를 비운다.
   const detailOpen = state.selectedSectionId !== null;
@@ -165,6 +177,7 @@ function MapLayers({ sections, sectionFeatures, existing, stations, state, dispa
     key: item.key,
     at: item.at,
     text: item.text,
+    change: item.change,
     placement: placements[index],
     box: calloutBox(item.point, item.box, placements[index]),
   }));
@@ -221,6 +234,9 @@ function MapLayers({ sections, sectionFeatures, existing, stations, state, dispa
       {/* 고른 노선이 뒤에 온다. key 에 고름 여부를 넣어 다시 붙이므로 고른 노선이 맨 위에 그려진다. */}
       {drawables.map((drawable) => {
         const prefix = `${drawable.selected ? "on" : "off"}-${drawable.key}`;
+        // 변경 표식의 번짐 선 — 테두리 선 위, 등급 선 밑에 깐다. 고른 구간이면 더 진하다.
+        const pickedSection = drawable.flats.some((flat) => flat.section.id === state.selectedSectionId);
+        const halo = haloStyleOf(drawable.change, pickedSection);
         return [
           <Polyline
             key={`${prefix}-casing`}
@@ -228,6 +244,14 @@ function MapLayers({ sections, sectionFeatures, existing, stations, state, dispa
             pathOptions={casingStyle(drawable.selected)}
             interactive={false}
           />,
+          halo === null ? null : (
+            <Polyline
+              key={`${prefix}-halo`}
+              positions={drawable.positions}
+              pathOptions={halo}
+              interactive={false}
+            />
+          ),
           <Polyline
             key={`${prefix}-line`}
             positions={drawable.positions}
@@ -301,7 +325,7 @@ function MapLayers({ sections, sectionFeatures, existing, stations, state, dispa
         <Marker
           key={`point-${mark.key}`}
           position={mark.at}
-          icon={pointIcon(mark.name, mark.tier)}
+          icon={pointIcon(mark.name, mark.tier, mark.draft)}
           eventHandlers={onPress(() =>
             dispatch({ type: "section/select", lineId: mark.lineId, sectionId: mark.sectionId }),
           )}
@@ -312,11 +336,17 @@ function MapLayers({ sections, sectionFeatures, existing, stations, state, dispa
         </Marker>
       ))}
 
-      {callouts.map(({ key, at, text, placement }) => (
+      {callouts.map(({ key, at, text, change, placement }) => (
         // 방향·어긋남은 툴팁을 만들 때만 정해지므로 바뀌면 다시 붙인다.
         <Anchor key={`callout-${key}-${placement.direction}-${placement.offset.join(",")}`} at={at}>
           <Tooltip permanent direction={placement.direction} offset={placement.offset} className={text.className}>
             <b>{text.title}</b>
+            {change !== null && (
+              <span className="chg-badge" data-kind={change}>
+                {CHANGE_MARK_BADGE[change]}
+              </span>
+            )}
+            {text.draft && <span className="chg-badge" data-kind="draft">수립안 · 고시 전</span>}
             <span>{text.detail}</span>
           </Tooltip>
         </Anchor>

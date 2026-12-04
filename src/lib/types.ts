@@ -71,6 +71,8 @@ export interface Section {
   transfers?: string[];
   /** 대조 행 번호 — 화면에 쓰지 않는다. */
   research_row: number;
+  /** 고시 전 계획안(수립안)에서 온 구간이면 "draft" (SPEC §1.3). 확정된 구간에는 키가 없다. */
+  plan_status?: "draft";
 }
 
 /** 신규 노선. */
@@ -94,6 +96,8 @@ export interface FlatSection {
   lineName: string;
   section: Section;
   tier: TierOrOpen;
+  /** 지금 띄운 변경 묶음에서 이 구간이 받은 표식 (F19). 없으면 null 또는 키 없음. */
+  change?: ChangeMark | null;
 }
 
 /** GeoJSON 좌표 — [경도, 위도] 순서다. Leaflet 은 [위도, 경도] 이므로 뒤집어 써야 한다. */
@@ -256,6 +260,48 @@ export interface NewsDoc {
   lines: Record<string, NewsItem[]>;
 }
 
+/**
+ * 변경 항목의 종류 (SPEC F18).
+ * new 새로 생김 · scope 범위가 바뀜 · rename 이름이 바뀜 · removed 빠짐 · candidate 추가검토(계획 반영 아님)
+ */
+export type ChangeKind = "new" | "scope" | "rename" | "removed" | "candidate";
+
+/** 구간에 붙는 표식: new → 「NEW」, changed(scope·rename) → 「바뀜」. */
+export type ChangeMark = "new" | "changed";
+
+/** 변경 항목 하나. 구간이 없는 항목(목록에만 싣는 사업)은 line_id·section_id 가 null 이다. */
+export interface ChangeItem {
+  kind: ChangeKind;
+  line_id: string | null;
+  section_id: string | null;
+  /** 목록에 보이는 이름. */
+  label: string;
+  /** 이전 모습 한 줄 (없으면 null). */
+  before: string | null;
+  /** 이후 모습 한 줄 (없으면 null). */
+  after: string | null;
+  /** 덧붙이는 말 (없으면 null). */
+  note: string | null;
+}
+
+/** 변경 묶음 — 한 번의 큰 변화(예: 5차 국가철도망 수립안). */
+export interface ChangeSet {
+  id: string;
+  /** 변경일 "YYYY-MM-DD". */
+  date: string;
+  title: string;
+  /** draft: 고시 전 수립안 · final: 확정. */
+  status: "draft" | "final";
+  sources: Source[];
+  items: ChangeItem[];
+}
+
+/** public/data/changes.json — 새 묶음이 앞이다. */
+export interface ChangesDoc {
+  updated: string;
+  sets: ChangeSet[];
+}
+
 /** 화면에 내려주는 데이터 묶음 — page.tsx 가 빌드 때 읽어 RailApp 에 넘긴다. */
 export interface AppData {
   lines: LinesDoc;
@@ -265,4 +311,7 @@ export interface AppData {
   meta: Meta;
   schematic: SchematicDoc;
   news: NewsDoc;
+  changes: ChangesDoc;
+  /** 빌드한 날 "YYYY-MM-DD" — 변경 띠를 내릴지 정할 때 쓴다. */
+  buildDate: string;
 }

@@ -29,24 +29,27 @@ REPO = Path(__file__).resolve().parent.parent
 CSV = REPO.parent / "basic_data2" / "station_coords_canonical.csv"
 
 # 2026-11-28 병합에서 정한 구간 id (line1-ext-1 은 미확인으로 내려 빠졌다). 바뀌면 안 된다.
+# 2026-12-04 5차 국가철도망 수립안: 서부권 광역급행철도 행(50)은 GTX-D 가 되어 gtx-d-1 로 바뀌었고,
+# 75~87행이 추가됐다.
 FROZEN_IDS: list[str] = [
     "gtx-a-1", "gtx-a-2", "gtx-a-3", "gtx-a-4", "gtx-b-1", "gtx-b-2", "gtx-c-1", "sinansan-1",
-    "sinansan-2",
-    "sinansan-3", "seohae-1", "seohae-2", "dongbuk-1", "wirye-1", "wirye-sinsa-1",
+    "sinansan-2", "sinansan-3", "seohae-1", "seohae-2", "dongbuk-1", "wirye-1", "wirye-sinsa-1",
     "daejang-hongdae-1", "dongtan-indeogwon-1", "wolgot-pangyo-1", "line7-ext-1", "line7-ext-2",
     "line7-ext-3", "line7-ext-4", "line9-ext-1", "line9-ext-2", "sinbundang-ext-1",
     "sinbundang-ext-2", "sinbundang-ext-3", "sinbundang-ext-4", "line3-ext-1", "line8-ext-1",
     "line8-ext-2", "pangyo-opo-1", "goyang-eunpyeong-1", "seobu-1", "myeonmok-1", "nangok-1",
     "mokdong-1", "gangbuk-hoengdan-1", "incheon2-ext-1", "incheon2-ext-2", "incheon-loop3-1",
     "dongtan-tram-1", "dongtan-tram-2", "suwon1-1", "seongnam1-1", "seongnam2-1",
-    "ui-sinseol-ext-1", "line5-ext-1", "incheon1-ext-1", "seobu-express-1", "wirye-gwacheon-1",
-    "wirye-samdong-1", "yongmun-hongcheon-1", "suin-bundang-ext-1", "suseo-gwangju-1",
-    "gyeonggang-ext-1", "poseung-pyeongtaek-1", "incheon-ktx-1", "suwon-ktx-1",
-    "gyeongbu-hsr-quad-1", "gimpo-gold-hagun-ext-1", "dongbaek-sinbong-1", "deokjeong-okjeong-1",
-    "gajwa-siksa-1", "daegok-goyang-siksa-1", "wolgot-baegot-1",
-    "yongin-everline-gwanggyo-ext-1", "yonghyeon-seochang-1", "songdo-tram-1",
-    "bupyeong-yeonanbudu-1", "yeongjong-tram-1", "gajwa-songdo-1", "pyeongtaek-bubal-1",
-    "dongtan-cheongju-airport-1",
+    "ui-sinseol-ext-1", "line5-ext-1", "incheon1-ext-1", "gtx-d-1", "gtx-d-2", "gtx-d-3",
+    "gtx-d-4", "gtx-d-5", "gtx-d-6", "wirye-gwacheon-1", "wirye-samdong-1",
+    "yongmun-hongcheon-1", "suin-bundang-ext-1", "suseo-gwangju-1", "gyeonggang-ext-1",
+    "poseung-pyeongtaek-1", "incheon-ktx-1", "suwon-ktx-1", "gyeongbu-hsr-quad-1",
+    "gimpo-gold-hagun-ext-1", "dongbaek-sinbong-1", "deokjeong-okjeong-1", "gajwa-siksa-1",
+    "daegok-goyang-siksa-1", "wolgot-baegot-1", "yongin-everline-gwanggyo-ext-1",
+    "yonghyeon-seochang-1", "songdo-tram-1", "bupyeong-yeonanbudu-1", "yeongjong-tram-1",
+    "gajwa-songdo-1", "pyeongtaek-bubal-1", "dongtan-cheongju-airport-1", "gtx-e-1", "gtx-f-1",
+    "gtx-f-2", "gyeonggi-nambu-1", "suseo-hsr-quad-1", "gyeongbu-triple-1", "gyeonggang-quad-1",
+    "gyeongwon-elec-1",
 ]  # fmt: skip
 
 P0: LatLon = (37.0, 131.0)
@@ -768,3 +771,103 @@ def test_build_lines_youtube_date_defaults_to_as_of() -> None:
     assert args.youtube_date is None
     args = _parse_args(["--as-of", "2026-11-28", "--youtube-date", "2026-11-29"])
     assert args.youtube_date == "2026-11-29"
+
+
+# ---------------------------------------------------------------- 개략 선형(approx)·계획 상태
+
+
+def _approx_row(
+    n: int, line: str, frm: str, to: str, approx: list[list[list[float]]]
+) -> dict[str, Any]:
+    row = _row(n, line, frm, to)
+    row["approx"] = approx
+    row["plan_status"] = "draft"
+    return row
+
+
+def test_build_lines_approx_row_becomes_approx_multiline() -> None:
+    # 대응표가 없는 행에 approx 가 있으면 다리마다 개략 선형을 그린다 (경유 좌표를 이은 직선)
+    bridges = [[[37.0, 131.0], [37.0, 131.02]], [[37.0, 131.02], [37.0001, 131.04]]]
+    row = _approx_row(0, "가상선", "가람역", "다솔역", bridges)
+    result = build(_inputs([row]), _config())
+    section = _sections(result.doc)[0]
+    assert section["geometry_kind"] == "approx"
+    assert section["plan_status"] == "draft"
+    assert "osm_name" not in section
+    assert "approx" not in section
+    feature = result.sections["features"][0]
+    assert feature["properties"] == {
+        "line_id": "line-a",
+        "section_id": "line-a-1",
+        "geometry_kind": "approx",
+    }
+    assert feature["geometry"]["type"] == "MultiLineString"
+    assert feature["geometry"]["coordinates"] == [
+        [[131.0, 37.0], [131.02, 37.0]],
+        [[131.02, 37.0], [131.04, 37.0001]],
+    ]
+
+
+def _approx_inputs(row: dict[str, Any], operating: list[Station]) -> BuildInputs:
+    return BuildInputs(
+        rows=[row],
+        osm=_osm(),
+        stations=STATIONS,
+        operating=operating,
+        videos={},
+        as_of="2026-11-28",
+    )
+
+
+def test_build_lines_approx_nearby_only_near_vertices() -> None:
+    # 개략 선은 경유지(꼭짓점)만 본다 — 두 꼭짓점 사이 직선 위의 역은 빠진다
+    row = _approx_row(0, "가상선", "가람역", "다솔역", [[[37.0, 131.0], [37.0, 131.04]]])
+    operating = [
+        Station("꼭짓점역", 37.0003, 131.0, ("기존1호선",)),
+        Station("중간역", 37.0, 131.02, ("기존2호선",)),
+    ]
+    section = _sections(build(_approx_inputs(row, operating), _config()).doc)[0]
+    assert [n["station"] for n in section["nearby_stations"]] == ["꼭짓점"]
+
+
+def test_build_lines_approx_nearby_follows_vertex_order_once() -> None:
+    # 둘째 꼭짓점 옆의 역도 든다. 한 역이 두 꼭짓점 근처면 한 번만 든다
+    row = _approx_row(
+        0, "가상선", "가람역", "다솔역", [[[37.0, 131.0], [37.0, 131.04], [37.0003, 131.04]]]
+    )
+    operating = [
+        Station("둘째역", 37.0002, 131.04, ("기존3호선",)),
+        Station("첫째역", 37.0002, 131.0, ("기존1호선",)),
+        Station("둘째역", 37.0002, 131.04, ("기존3호선",)),
+    ]
+    section = _sections(build(_approx_inputs(row, operating), _config()).doc)[0]
+    assert [n["station"] for n in section["nearby_stations"]] == ["첫째", "둘째"]
+
+
+def test_build_lines_osm_link_wins_over_approx() -> None:
+    row = _approx_row(0, "가상선", "가람역", "다솔역", [[[36.0, 130.0], [36.0, 130.1]]])
+    result = build(_inputs([row]), _config({0: NAME_LINK}))
+    section = _sections(result.doc)[0]
+    assert section["geometry_kind"] == "osm"
+    assert section["osm_name"] == "가상선"
+
+
+def test_build_lines_approx_needs_two_distinct_points() -> None:
+    row = _approx_row(0, "가상선", "가람역", "다솔역", [[[37.0, 131.0], [37.0, 131.0]]])
+    with pytest.raises(ValueError):
+        build(_inputs([row]), _config())
+
+
+def test_build_lines_plan_status_copied_only_when_present() -> None:
+    plain = _row(0, "가상선", "가람지구", "다솔지구")
+    draft = _approx_row(1, "가상선", "가람역", "다솔역", [[[37.0, 131.0], [37.0, 131.04]]])
+    doc = build(_inputs([plain, draft]), _config()).doc
+    first, second = _sections(doc)
+    assert "plan_status" not in first
+    assert second["plan_status"] == "draft"
+
+
+def test_build_lines_approx_section_does_not_drop_plan_status() -> None:
+    row = _approx_row(0, "가상선", "가람역", "다솔역", [[[37.0, 131.0], [37.0, 131.04]]])
+    doc = build(_inputs([row]), _config()).doc
+    assert lines_schema.validate(doc) == []

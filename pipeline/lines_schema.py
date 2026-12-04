@@ -94,8 +94,11 @@ _SECTION_KEYS: Final[frozenset[str]] = frozenset(
         "transfers",
         "nearby_stations",
         "research_row",
+        "plan_status",
     }
 )
+# 계획 상태: 5차 국가철도망 수립안 등 아직 고시되지 않은 계획은 draft 로만 적는다
+_PLAN_STATUSES: Final[tuple[str, ...]] = ("draft",)
 _SOURCE_KEYS: Final[frozenset[str]] = frozenset({"title", "url"})
 _VIDEO_KEYS: Final[frozenset[str]] = frozenset({"title", "channel", "url", "published"})
 _NEARBY_KEYS: Final[frozenset[str]] = frozenset({"station", "lines"})
@@ -315,6 +318,10 @@ def _check_section(section: dict[str, Any], where: str) -> list[str]:
         errors.append(f"{where}: transfers 는 배열이어야 한다")
     if "nearby_stations" in section:
         errors += _check_nearby_stations(section, where)
+    if "plan_status" in section and section["plan_status"] not in _PLAN_STATUSES:
+        errors.append(
+            f"{where}: plan_status 는 draft 이거나 없어야 한다: {section['plan_status']!r}"
+        )
     if "research_row" in section:
         row = section["research_row"]
         if isinstance(row, bool) or not isinstance(row, int) or row < 0:

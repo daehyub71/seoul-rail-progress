@@ -5,6 +5,7 @@
  * 선형이 없어 지도에 그리지 못하는 구간이 많으므로 이 표가 전체 목록 역할을 한다.
  * 필터에 걸러진 줄은 숨기지 않고 흐리게 한다. 공정률 숫자는 싣지 않는다(단계만).
  */
+import { CHANGE_MARK_BADGE } from "@/lib/changes";
 import { isSectionVisible } from "@/lib/layers";
 import { formatAsOf, formatTargetOpen, sortByTargetOpen, stageName, tierName } from "@/lib/lines";
 import type { FlatSection } from "@/lib/types";
@@ -120,6 +121,16 @@ export default function OpeningTimeline({
                       >
                         {rangeText(flat)}
                       </button>
+                      {flat.change && (
+                        <span className="chg-badge ml-1.5 whitespace-nowrap" data-kind={flat.change}>
+                          {CHANGE_MARK_BADGE[flat.change]}
+                        </span>
+                      )}
+                      {flat.section.plan_status === "draft" && (
+                        <span className="chg-badge ml-1.5 whitespace-nowrap" data-kind="draft">
+                          수립안
+                        </span>
+                      )}
                     </td>
                     <td className={`${CELL} whitespace-nowrap`}>
                       <span className="tier-tag" data-tier={flat.tier === "open" ? undefined : flat.tier}>

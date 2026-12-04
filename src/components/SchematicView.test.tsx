@@ -3,7 +3,9 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import { createLayerState, type LayerAction, type LayerState } from "@/lib/layers";
+import { CHANGE_COLORS } from "@/lib/colors";
 import { flattenSections } from "@/lib/lines";
+import type { ChangeMark } from "@/lib/types";
 import { TEST_LINES, TEST_SCHEMATIC } from "@/lib/testdata";
 
 import SchematicView from "./SchematicView";
@@ -178,3 +180,87 @@ describe("SchematicView", () => {
     expect(screen.getByText("사역")).toBeInTheDocument();
   });
 });
+
+describe("SchematicView 변경 표식 (F19)", () => {
+  const marked = flattenSections(TEST_LINES, new Map([["garam-1", "new"], ["naru-1", "changed"]]));
+
+  function renderMarked(state: Partial<LayerState> = {}) {
+    return render(
+      <SchematicView schematic={TEST_SCHEMATIC} sections={marked} state={createLayerState(state)} dispatch={vi.fn()} />,
+    );
+  }
+
+  it("표식이 있는 구간 밑에 같은 색의 번짐 선을 깐다 — 누르기 대상이 아니다", () => {
+    const { container } = renderMarked();
+    const halo = container.querySelector<SVGPathElement>('path.sch-halo[data-change="new"]');
+    expect(halo).not.toBeNull();
+    expect(halo?.getAttribute("stroke")).toBe(CHANGE_COLORS.new.halo);
+    expect(halo?.style.pointerEvents || halo?.getAttribute("pointer-events")).toBe("none");
+  });
+
+  it("구간 가운데 글자 표식(NEW · 바뀜)을 붙인다", () => {
+    const { container } = renderMarked();
+    const badges = Array.from(container.querySelectorAll("text.sch-chg")).map((el) => el.textContent);
+    expect(badges).toContain("NEW");
+    expect(badges).toContain("바뀜");
+  });
+
+  // garam-2 를 수립안으로 — 변경 표식이 없는 수립안 구간
+  const DRAFT_LINES = TEST_LINES.map((line) =>
+    line.id === "garam"
+      ? { ...line, sections: line.sections.map((s) => (s.id === "garam-2" ? { ...s, plan_status: "draft" as const } : s)) }
+      : line,
+  );
+
+  it("수립안 구간의 접근 이름에 수립안(고시 전)을 넣는다", () => {
+    render(
+      <SchematicView
+        schematic={TEST_SCHEMATIC}
+        sections={flattenSections(DRAFT_LINES)}
+        state={createLayerState()}
+        dispatch={vi.fn()}
+      />,
+    );
+    expect(screen.getByRole("button", { name: `${GARAM_2} · 수립안(고시 전)` })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: GARAM_1 })).toBeInTheDocument();
+  });
+
+  it("변경 표식이 없는 수립안 구간에는 테두리만 있는 수립안 글자 표식을 붙인다", () => {
+    const { container } = render(
+      <SchematicView
+        schematic={TEST_SCHEMATIC}
+        sections={flattenSections(DRAFT_LINES)}
+        state={createLayerState()}
+        dispatch={vi.fn()}
+      />,
+    );
+    const mark = container.querySelector('g[data-draft="true"]');
+    expect(mark?.querySelector("text.sch-chg")?.textContent).toBe("수립안");
+    const frame = mark?.querySelector("rect");
+    expect(frame?.getAttribute("fill")).toBe("none");
+    expect(frame?.getAttribute("stroke")).toBe(CHANGE_COLORS.new.halo);
+    expect(container.querySelectorAll('g[data-draft="true"]').length).toBe(1);
+  });
+
+  it("변경 표식이 있는 수립안 구간은 NEW · 바뀜 글자만 붙인다", () => {
+    const both = flattenSections(
+      DRAFT_LINES,
+      new Map<string, ChangeMark>([["garam-2", "new"]]),
+    );
+    const { container } = render(
+      <SchematicView schematic={TEST_SCHEMATIC} sections={both} state={createLayerState()} dispatch={vi.fn()} />,
+    );
+    const badges = Array.from(container.querySelectorAll("text.sch-chg")).map((el) => el.textContent);
+    expect(badges).toContain("NEW");
+    expect(badges).not.toContain("수립안");
+  });
+
+  it("표식이 없으면 번짐 선도 글자 표식도 없다", () => {
+    const { container } = render(
+      <SchematicView schematic={TEST_SCHEMATIC} sections={sections} state={createLayerState()} dispatch={vi.fn()} />,
+    );
+    expect(container.querySelectorAll(".sch-halo").length).toBe(0);
+    expect(container.querySelectorAll("text.sch-chg").length).toBe(0);
+  });
+});
+

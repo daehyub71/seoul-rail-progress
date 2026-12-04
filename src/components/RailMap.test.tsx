@@ -4,10 +4,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { COLORS } from "@/lib/colors";
 import { existingLineNameOf } from "@/lib/colors";
+import { CHANGE_COLORS, CHANGE_HALO } from "@/lib/colors";
 import { createLayerState, type LayerState } from "@/lib/layers";
 import { flattenSections } from "@/lib/lines";
 import { TEST_DATA, TEST_LINES, makeSection } from "@/lib/testdata";
-import type { Line, SectionFeatureCollection } from "@/lib/types";
+import type { ChangeMark, Line, SectionFeatureCollection } from "@/lib/types";
 
 import RailMap from "./RailMap";
 
@@ -109,10 +110,10 @@ vi.mock("react-leaflet", () => {
 
 const SECTIONS = flattenSections(TEST_LINES);
 
-function renderMap(overrides: Partial<LayerState> = {}) {
+function renderMap(overrides: Partial<LayerState> = {}, sections: ReturnType<typeof flattenSections> = SECTIONS) {
   const dispatch = vi.fn();
   const props = {
-    sections: SECTIONS,
+    sections,
     sectionFeatures: TEST_DATA.sectionFeatures,
     existing: TEST_DATA.existing,
     stations: TEST_DATA.stations,
@@ -366,3 +367,85 @@ describe("RailMap", () => {
     expect(fake.fitBounds).not.toHaveBeenCalled();
   });
 });
+
+describe("RailMap 변경 표식 (F19)", () => {
+  // 선형이 있는 구간에 표식을 붙인다 — garam-1 은 NEW, naru-1 은 바뀜 (garam-3 은 점 구간이라 번짐 선이 없다)
+  const MARKED = flattenSections(TEST_LINES, new Map<string, ChangeMark>([["garam-1", "new"], ["naru-1", "changed"]]));
+
+  it("표식이 있는 구간의 선 밑에 같은 색의 번짐 선을 interactive 없이 깐다", () => {
+    renderMap({}, MARKED);
+    const halos = polylines().filter((line) => line.options.color === CHANGE_COLORS.new.halo);
+    expect(halos.length).toBeGreaterThan(0);
+    for (const halo of halos) {
+      expect(halo.options.weight).toBe(CHANGE_HALO.weight);
+      expect(halo.interactive).toBe(false);
+    }
+  });
+
+  it("바뀐 구간에도 바뀜 색 번짐 선을 그린다", () => {
+    renderMap({}, MARKED);
+    expect(polylines().some((line) => line.options.color === CHANGE_COLORS.changed.halo)).toBe(true);
+  });
+
+  it("표식이 없으면 번짐 선이 없다", () => {
+    renderMap({}, SECTIONS);
+    const colors = polylines().map((line) => line.options.color);
+    expect(colors).not.toContain(CHANGE_COLORS.new.halo);
+    expect(colors).not.toContain(CHANGE_COLORS.changed.halo);
+  });
+
+  it("수립안 구간은 설명 상자에 수립안 · 고시 전 표식을 달고, 변경 표식이 없어도 붙는다", () => {
+    const draft: Line = {
+      ...TEST_LINES[0],
+      sections: [{ ...TEST_LINES[0].sections[0], plan_status: "draft" }],
+    };
+    renderMap({ selectedLineId: "garam" }, flattenSections([draft]));
+    const badge = document.querySelector('.chg-badge[data-kind="draft"]');
+    expect(badge).not.toBeNull();
+    expect(badge).toHaveTextContent("수립안 · 고시 전");
+    expect(tooltips("callout")[0]).toHaveTextContent("수립안 · 고시 전");
+  });
+
+  it("수립안이 아닌 구간의 설명 상자에는 수립안 표식이 없다", () => {
+    renderMap({ selectedLineId: "garam" }, SECTIONS);
+    expect(document.querySelector('.chg-badge[data-kind="draft"]')).toBeNull();
+  });
+
+  it("수립안 역 하나짜리 구간의 역 표식 이름에도 수립안(고시 전)을 넣는다", () => {
+    const point: Line = {
+      id: "pl",
+      name: "부분선",
+      videos: [],
+      sections: [makeSection("pl-2", 5, null, { geometry_kind: "point", from: "예역", to: "예역", plan_status: "draft" })],
+    };
+    const features: SectionFeatureCollection = {
+      type: "FeatureCollection",
+      features: [
+        {
+          type: "Feature",
+          geometry: { type: "Point", coordinates: [131.02, 37.0] },
+          properties: { geometry_kind: "point", line_id: "pl", section_id: "pl-2" },
+        },
+      ],
+    };
+    render(
+      <RailMap
+        sections={flattenSections([point])}
+        sectionFeatures={features}
+        existing={TEST_DATA.existing}
+        stations={TEST_DATA.stations}
+        state={createLayerState()}
+        dispatch={vi.fn()}
+      />,
+    );
+    expect(markerAt([37.0, 131.02]).dataset.html).toContain("수립안(고시 전)");
+  });
+
+  it("설명 상자에 NEW 글자 표식을 붙인다", () => {
+    renderMap({ selectedLineId: "garam" }, MARKED);
+    const badge = document.querySelector('.chg-badge[data-kind="new"]');
+    expect(badge).not.toBeNull();
+    expect(badge).toHaveTextContent("NEW");
+  });
+});
+

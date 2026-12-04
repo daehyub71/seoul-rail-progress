@@ -7,6 +7,8 @@
  */
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 
+import { CHANGE_MARK_BADGE } from "@/lib/changes";
+import { CHANGE_COLORS, CHANGE_HALO } from "@/lib/colors";
 import { isSectionVisible, type LayerAction, type LayerState } from "@/lib/layers";
 import { formatTargetOpen, stageName, targetYear } from "@/lib/lines";
 import {
@@ -24,7 +26,7 @@ import {
   type ScreenSize,
   type ViewBox,
 } from "@/lib/schematic";
-import type { FlatSection, SchematicDoc, SchematicNode } from "@/lib/types";
+import type { ChangeMark, FlatSection, SchematicDoc, SchematicNode, Tier } from "@/lib/types";
 
 /** 확대·축소 한 번의 배율 (휠 한 칸과 같다 — 프로토타입 1.15). */
 const ZOOM_STEP = 1.15;
@@ -57,6 +59,31 @@ interface DrawnSection {
   /** 경로에 든 역 id. */
   nodeIds: string[];
   label: string;
+  /** 변경 표식 (F19). 없으면 null. */
+  change: ChangeMark | null;
+  /** 수립안(고시 전) 구간이면 true — 변경 표식이 없어도 「수립안」 글자를 단다. */
+  draft: boolean;
+}
+
+/** 등급 선의 굵기(sch-t1·t2·t3 CSS 와 같다) — 번짐 선은 이 굵기의 약 3배. */
+const TIER_STROKE: Record<Tier, number> = { 1: 5, 2: 3.5, 3: 2.5 };
+
+/** 번짐 선 path — 등급 선과 같은 d, 굵기는 등급 선의 약 3배, 누르기 대상이 아니다. */
+function haloPathOf(item: DrawnSection) {
+  const tier = item.flat.tier === "open" ? 3 : item.flat.tier;
+  return (
+    <path
+      className={`sch-halo${item.dim ? " sch-dim" : ""}`}
+      data-change={item.change}
+      d={item.path}
+      fill="none"
+      stroke={item.change ? CHANGE_COLORS[item.change].halo : undefined}
+      strokeWidth={TIER_STROKE[tier] * 3}
+      strokeLinecap="round"
+      opacity={CHANGE_HALO.opacity}
+      style={{ pointerEvents: "none" }}
+    />
+  );
 }
 
 function viewBoxAttr(view: ViewBox): string {
@@ -103,7 +130,9 @@ export default function SchematicView({ schematic, sections, state, dispatch }: 
         selected: state.selectedSectionId === item.section_id,
         path: toSvgPath(points, grid),
         nodeIds: item.path,
-        label: `${flat.lineName} ${flat.section.from} ~ ${flat.section.to} · ${stageName(flat.section.stage)} · 개통 목표 ${formatTargetOpen(flat.section.target_open)}`,
+        change: flat.change ?? null,
+        draft: flat.section.plan_status === "draft",
+        label: `${flat.lineName} ${flat.section.from} ~ ${flat.section.to} · ${stageName(flat.section.stage)} · 개통 목표 ${formatTargetOpen(flat.section.target_open)}${flat.section.plan_status === "draft" ? " · 수립안(고시 전)" : ""}`,
       });
     }
     return items.sort((a, b) => Number(a.dim) - Number(b.dim));
@@ -227,6 +256,8 @@ export default function SchematicView({ schematic, sections, state, dispatch }: 
           {drawn.map((item) => {
             const classes = `sch-sec sch-t${item.flat.tier}${item.dim ? " sch-dim" : ""}${item.selected ? " sch-sel" : ""}`;
             const key = item.sectionId;
+            // 변경 번짐 선은 누르는 선보다 앞에 둔다 — 포커스 형제(.sch-hit + .sch-sec)를 깨지 않으려고.
+            const halo = item.change === null ? null : haloPathOf(item);
             // 누르는 선(투명 · 16px)을 먼저 두고 보이는 선을 그 다음 형제로 둔다 — 키보드 포커스 표시에 쓴다.
             if (item.single) {
               const point = item.points[0];
@@ -234,6 +265,18 @@ export default function SchematicView({ schematic, sections, state, dispatch }: 
               const cy = point.gy * grid;
               return (
                 <g key={key} data-section-id={key}>
+                  {item.change !== null && (
+                    <circle
+                      className={`sch-halo${item.dim ? " sch-dim" : ""}`}
+                      data-change={item.change}
+                      cx={cx}
+                      cy={cy}
+                      r={9 * upp}
+                      fill={CHANGE_COLORS[item.change].halo}
+                      opacity={CHANGE_HALO.opacity}
+                      style={{ pointerEvents: "none" }}
+                    />
+                  )}
                   <circle
                     className="sch-hit"
                     cx={cx}
@@ -256,6 +299,7 @@ export default function SchematicView({ schematic, sections, state, dispatch }: 
             }
             return (
               <g key={key} data-section-id={key}>
+                {halo}
                 <path
                   className="sch-hit"
                   d={item.path}
@@ -321,6 +365,52 @@ export default function SchematicView({ schematic, sections, state, dispatch }: 
                 </g>
               );
             })}
+        </g>
+
+        <g>
+          {drawn.map((item) => {
+            // 변경 표식이 있으면 NEW · 바뀜 글자, 없고 수립안이면 테두리만 있는 「수립안」 글자
+            if (item.change === null && !item.draft) return null;
+            const mid = midpointOf(item.points);
+            if (mid === null) return null;
+            const frameOnly = item.change === null;
+            const label = item.change === null ? "수립안" : CHANGE_MARK_BADGE[item.change];
+            const fontSize = 11 * upp;
+            const width = (label.length * 0.8 + 1) * fontSize;
+            const height = 1.7 * fontSize;
+            const ink = CHANGE_COLORS.new.halo;
+            const solid = CHANGE_COLORS[item.change ?? "new"];
+            return (
+              <g
+                key={`chg-${item.sectionId}`}
+                className={`sch-chg-g${item.dim ? " sch-dim" : ""}`}
+                data-change={item.change ?? undefined}
+                data-draft={frameOnly ? "true" : undefined}
+                pointerEvents="none"
+              >
+                <rect
+                  x={mid.gx * grid - width / 2}
+                  y={mid.gy * grid - height - 4 * upp}
+                  width={width}
+                  height={height}
+                  rx={3 * upp}
+                  fill={frameOnly ? "none" : solid.halo}
+                  stroke={frameOnly ? ink : undefined}
+                  strokeWidth={frameOnly ? upp : undefined}
+                />
+                <text
+                  className="sch-chg"
+                  x={mid.gx * grid}
+                  y={mid.gy * grid - height / 2 - 4 * upp}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  style={{ fontSize, fill: frameOnly ? ink : solid.on, fontWeight: 700 }}
+                >
+                  {label}
+                </text>
+              </g>
+            );
+          })}
         </g>
 
         <g>

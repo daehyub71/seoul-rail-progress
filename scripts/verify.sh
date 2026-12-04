@@ -15,6 +15,8 @@ if [ "$mode" != web ]; then
   run pytest venv/bin/pytest -q
   run lines_schema venv/bin/python -m pipeline.lines_schema data/lines.json --osm public/data/new_osm.geojson --sections public/data/sections.geojson
   run lines_copy cmp data/lines.json public/data/lines.json
+  run changes venv/bin/python -m pipeline.changes_schema data/changes.json --lines data/lines.json
+  run changes_copy cmp data/changes.json public/data/changes.json
   run schematic venv/bin/python -m pipeline.schematic --check
   run news venv/bin/python -m pipeline.news --check
 fi

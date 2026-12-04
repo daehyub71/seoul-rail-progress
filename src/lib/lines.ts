@@ -4,6 +4,7 @@
  * 공유 파일이다 — 레인 혼자 고치지 않는다 (docs/WEB_CONTRACT.md §6).
  */
 import type {
+  ChangeMark,
   FlatSection,
   GeometryKind,
   Line,
@@ -56,13 +57,17 @@ export function stageName(stage: Stage): string {
 }
 
 /** 노선 → 구간으로 펼친다. 노선 순서와 노선 안의 구간 순서를 지킨다. */
-export function flattenSections(lines: readonly Line[]): FlatSection[] {
+export function flattenSections(
+  lines: readonly Line[],
+  marks: ReadonlyMap<string, ChangeMark> = new Map(),
+): FlatSection[] {
   return lines.flatMap((line) =>
     line.sections.map((section) => ({
       lineId: line.id,
       lineName: line.name,
       section,
       tier: tierOf(section.stage),
+      change: marks.get(section.id) ?? null,
     })),
   );
 }
@@ -205,6 +210,7 @@ function checkSection(raw: unknown, lineId: string, seen: Set<string>): void {
   }
   if (!GEOMETRY_KINDS.includes(raw.geometry_kind as GeometryKind)) fail(id, "geometry_kind", "모르는 값");
   if (!Array.isArray(raw.nearby_stations)) fail(id, "nearby_stations", "배열이 아니다");
+  if (raw.plan_status !== undefined && raw.plan_status !== "draft") fail(id, "plan_status", "draft 가 아니다");
   for (const key of Object.keys(raw)) {
     if (PERCENT_KEY.test(key)) fail(id, key, "공정률은 싣지 않는다");
   }

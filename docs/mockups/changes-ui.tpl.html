@@ -1,0 +1,276 @@
+<title>철도 지도 변경 강조 시안</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* 배치: 사이트와 같은 어두운 한 가지 테마. 지도(왼쪽 넓게) + 변경 목록·구간 상세(오른쪽 판), 좁으면 위아래로 쌓는다 */
+:root {
+  color-scheme: dark;
+  --bg: #0a0c10; --map: #0e1116; --raised: #14161c; --hover: #1a1d25; --ink: #f4f1e8; --muted: #969dab; --rule: #2a303b;
+  --amber: #f5a524; --amber-pale: #ffdfa0; --on-amber: #17130a; --river: #152238;
+  --new: #4fe3c1; --on-new: #05241d; --chg: #8fc2ff; --on-chg: #071a2e; --gone: #ff8a65;
+  --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; }
+.wrap { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+h1 { font-size: 20px; font-weight: 700; margin: 0; text-wrap: balance; }
+.lede { color: var(--muted); margin: 4px 0 0; max-width: 70ch; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+a { color: var(--amber-pale); }
+
+.screen { display: grid; grid-template-columns: minmax(0, 1fr) 372px; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: var(--map); }
+.mapcol { position: relative; min-width: 0; display: flex; flex-direction: column; }
+.mapbox { position: relative; }
+.mapbox svg { display: block; width: 100%; height: auto; background: var(--map); }
+.title { position: absolute; left: 14px; top: 12px; font-weight: 700; font-size: 15px; }
+.title small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+
+/* 변경 소식 띠 (F17) */
+.banner { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 9px 12px; background: var(--raised); border-bottom: 1px solid var(--rule); border-left: 4px solid var(--new); }
+.banner .date { font-family: var(--mono); font-size: 12px; color: var(--new); }
+.banner .what { font-weight: 600; flex: 1 1 220px; min-width: 0; }
+.banner .counts { display: flex; gap: 6px; flex-wrap: wrap; }
+.banner .open { background: var(--new); color: var(--on-new); border: 0; border-radius: 6px; padding: 5px 12px; font-weight: 700; }
+.banner .x { background: none; border: 1px solid var(--rule); border-radius: 6px; padding: 3px 9px; color: var(--muted); }
+.tag { display: inline-flex; align-items: center; border-radius: 4px; padding: 1px 6px; font-size: 11px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+.tag.new { background: var(--new); color: var(--on-new); }
+.tag.chg { background: var(--chg); color: var(--on-chg); }
+.tag.gone { border: 1px solid var(--gone); color: var(--gone); }
+.tag.cand { border: 1px dashed var(--muted); color: var(--muted); }
+.tag.draft { border: 1px dashed var(--new); color: var(--new); font-weight: 600; }
+
+/* 표시 설정 (왼쪽 아래 겹침) */
+.settings { position: absolute; left: 12px; bottom: 12px; background: color-mix(in srgb, var(--raised) 92%, transparent); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; max-width: 250px; }
+.settings b { font-size: 12px; color: var(--muted); font-weight: 600; }
+.settings label { display: flex; gap: 7px; align-items: center; }
+.settings .only { color: var(--new); font-weight: 600; }
+.legend { display: grid; grid-template-columns: 34px 1fr; gap: 3px 8px; align-items: center; color: var(--muted); }
+.legend svg { width: 34px; height: 10px; background: none; }
+
+/* 노선 고르기 */
+.picker { display: flex; gap: 6px; overflow-x: auto; padding: 9px 12px; border-top: 1px solid var(--rule); background: var(--bg); }
+.chip { flex: none; display: inline-flex; gap: 6px; align-items: center; background: var(--raised); border: 1px solid var(--rule); border-radius: 999px; padding: 4px 11px; font-size: 12.5px; min-height: 30px; }
+.chip[aria-pressed="true"] { background: var(--amber); color: var(--on-amber); border-color: var(--amber); font-weight: 700; }
+.chip.dim { opacity: .35; }
+
+/* 오른쪽 판 */
+.side { border-left: 1px solid var(--rule); background: var(--bg); display: flex; flex-direction: column; min-width: 0; max-height: 780px; }
+.tabs { display: flex; border-bottom: 1px solid var(--rule); }
+.tabs button { flex: 1; background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 8px; color: var(--muted); font-weight: 600; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--amber); }
+.pane { padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.pane h2 { font-size: 15px; margin: 0; font-weight: 700; }
+.pane .sub { color: var(--muted); font-size: 12.5px; margin: 0; }
+.group { display: flex; flex-direction: column; gap: 2px; }
+.group h3 { margin: 6px 0 2px; font-size: 12px; color: var(--muted); font-weight: 600; display: flex; gap: 6px; align-items: center; }
+.item { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; text-align: left; background: none; border: 1px solid transparent; border-radius: 6px; padding: 6px 8px; width: 100%; }
+button.item:hover { background: var(--hover); }
+.item[aria-current="true"] { border-color: var(--amber); background: var(--raised); }
+.item .nm { font-weight: 600; min-width: 0; }
+.item .ds { grid-column: 2; color: var(--muted); font-size: 12px; }
+.item.static { cursor: default; }
+.item .noline { color: var(--muted); font-size: 11px; font-weight: 400; }
+.src { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 10px; display: flex; flex-direction: column; gap: 3px; }
+
+.steps { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.steps span { text-align: center; font-size: 10.5px; color: var(--muted); padding-top: 9px; border-top: 4px solid var(--rule); }
+.steps span.on { border-top-color: var(--amber-pale); color: var(--ink); font-weight: 600; }
+.kv { display: grid; grid-template-columns: 76px 1fr; gap: 4px 10px; font-size: 13px; margin: 0; }
+.kv dt { color: var(--muted); } .kv dd { margin: 0; }
+.cmp { border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.cmp > div { padding: 8px 10px; display: grid; grid-template-columns: 62px 1fr; gap: 2px 8px; }
+.cmp .was { color: var(--muted); background: var(--raised); }
+.cmp .now { border-top: 1px solid var(--rule); }
+.cmp .lb { font-size: 11px; font-weight: 700; color: var(--muted); }
+.cmp .now .lb { color: var(--new); }
+.cmp s { text-decoration-color: var(--gone); }
+.note { background: var(--raised); border-left: 3px dashed var(--new); padding: 8px 10px; font-size: 12.5px; border-radius: 0 6px 6px 0; }
+
+/* 지도 선 */
+.ex path { fill: none; stroke-width: 1.2; opacity: .42; }
+.sec path { fill: none; stroke: var(--amber); stroke-linecap: round; }
+.sec .g1 { stroke-width: 3; } .sec .g2 { stroke-width: 2.4; stroke-dasharray: 7 5; } .sec .g3 { stroke-width: 2; stroke: var(--amber-pale); stroke-dasharray: 1.5 5; opacity: .8; }
+.dr .halo { fill: none; stroke: var(--new); stroke-width: 9; opacity: .2; stroke-linecap: round; stroke-linejoin: round; }
+.dr .halo.chg { stroke: var(--chg); }
+.dr .ln { fill: none; stroke: var(--amber-pale); stroke-width: 2.6; stroke-dasharray: 1.5 5.5; stroke-linecap: round; stroke-linejoin: round; cursor: pointer; }
+.dr .hit { fill: none; stroke: transparent; stroke-width: 16; cursor: pointer; }
+.dr g.sel .halo { opacity: .5; } .dr g.sel .ln { stroke: var(--ink); stroke-width: 3.6; }
+@media (prefers-reduced-motion: no-preference) { .dr g:not(.sel) .halo { animation: pulse 2.6s ease-in-out infinite; } }
+@keyframes pulse { 50% { opacity: .38; } }
+svg.only .ex path { opacity: .14; } svg.only .sec path { opacity: .12; }
+.lab text { font: 500 10.5px var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--map); stroke-width: 3px; }
+.lab circle { fill: var(--map); stroke: var(--amber-pale); stroke-width: 1.4; }
+.mtag rect { rx: 3; } .mtag text { font: 700 10px var(--sans); }
+.mtag.new rect { fill: var(--new); } .mtag.new text { fill: var(--on-new); }
+.mtag.chg rect { fill: var(--chg); } .mtag.chg text { fill: var(--on-chg); }
+
+.ask { border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; background: var(--raised); }
+.ask h2 { margin: 0 0 6px; font-size: 15px; }
+.ask ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 5px; max-width: 80ch; }
+.ask p { margin: 8px 0 0; color: var(--muted); font-size: 12.5px; }
+
+@media (max-width: 900px) {
+  .screen { grid-template-columns: minmax(0, 1fr); }
+  .side { border-left: 0; border-top: 1px solid var(--rule); max-height: none; }
+  .settings { position: static; max-width: none; border-radius: 0; border-width: 1px 0 0; }
+  .title { font-size: 13px; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>변경 강조 화면 시안 — 5차 국가철도망 수립안</h1>
+    <p class="lede">지금 사이트의 실제 노선 위에 수립안 노선을 얹은 시안입니다. 수립안 노선의 자리는 화면 모양을 보기 위한 어림값입니다. 띠의 「변경 보기」, 목록의 항목, 지도의 선, 「이번 변경만 보기」를 눌러 볼 수 있습니다.</p>
+  </header>
+
+  <section class="screen" aria-label="화면 시안">
+    <div class="mapcol">
+      <div class="banner" id="banner">
+        <span class="date">2026-12-04</span>
+        <span class="what">5차 국가철도망 수립안 공개 <span class="tag draft">고시 전</span></span>
+        <span class="counts"><span class="tag new">NEW 새 구간&nbsp;<span id="cNew"></span></span><span class="tag chg">바뀜&nbsp;<span id="cChg"></span></span></span>
+        <button class="open" id="openList">변경 보기</button>
+        <button class="x" id="closeBanner" aria-label="띠 닫기">닫기</button>
+      </div>
+      <div class="mapbox">
+        <svg id="map" role="img" aria-label="수도권 신규 철도 노선과 5차 수립안 노선"></svg>
+        <div class="title">수도권 철도 공사 현황<small>기준 2026-12-04 · © OpenStreetMap contributors</small></div>
+        <div class="settings">
+          <b>표시 설정</b>
+          <label class="only"><input type="checkbox" id="only"> 이번 변경만 보기</label>
+          <div class="legend">
+            <svg viewBox="0 0 34 10"><path d="M1 5H33" stroke="#f5a524" stroke-width="3" fill="none"/></svg><span>① 공사 중</span>
+            <svg viewBox="0 0 34 10"><path d="M1 5H33" stroke="#f5a524" stroke-width="2.4" stroke-dasharray="7 5" fill="none"/></svg><span>② 확정 계획</span>
+            <svg viewBox="0 0 34 10"><path d="M1 5H33" stroke="#ffdfa0" stroke-width="2" stroke-dasharray="1.5 5" stroke-linecap="round" fill="none"/></svg><span>③ 구상</span>
+            <svg viewBox="0 0 34 10"><path d="M1 5H33" stroke="#4fe3c1" stroke-width="8" opacity=".35" stroke-linecap="round" fill="none"/><path d="M1 5H33" stroke="#ffdfa0" stroke-width="2" stroke-dasharray="1.5 5" stroke-linecap="round" fill="none"/></svg><span>수립안 · 새 구간 (고시 전, 개략)</span>
+            <svg viewBox="0 0 34 10"><path d="M1 5H33" stroke="#8fc2ff" stroke-width="8" opacity=".35" stroke-linecap="round" fill="none"/><path d="M1 5H33" stroke="#ffdfa0" stroke-width="2" stroke-dasharray="1.5 5" stroke-linecap="round" fill="none"/></svg><span>수립안 · 바뀐 구간</span>
+          </div>
+        </div>
+      </div>
+      <div class="picker" id="picker" aria-label="노선 고르기"></div>
+    </div>
+
+    <aside class="side">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tabList" aria-selected="true">변경 목록</button>
+        <button role="tab" id="tabDetail" aria-selected="false">구간 상세</button>
+      </div>
+      <div class="pane" id="paneList"></div>
+      <div class="pane" id="paneDetail" hidden></div>
+    </aside>
+  </section>
+
+  <section class="ask">
+    <h2>합의할 것</h2>
+    <ol>
+      <li><b>띠</b>: 지도 위 한 줄. 날짜, 제목, 「고시 전」, 새 구간 수와 바뀐 구간 수, 「변경 보기」, 「닫기」. 60일 뒤 내립니다.</li>
+      <li><b>표식과 강조선</b>: 선 모양은 등급 그대로(구상은 점선) 두고, 새 구간에는 민트색 번짐과 「NEW」, 바뀐 구간에는 하늘색 번짐과 「바뀜」을 붙입니다. 색과 글자를 함께 씁니다.</li>
+      <li><b>이번 변경만 보기</b>: 켜면 나머지 노선이 흐려집니다.</li>
+      <li><b>변경 목록</b>: 새로 생김, 바뀜, 빠짐, 추가검토로 나눕니다. 선을 그릴 수 없는 사업은 「선 없음」으로 목록에만 둡니다.</li>
+      <li><b>구간 상세</b>: 「5차 수립안 · 고시 전」 표시와 「이전 → 이후」 비교를 넣습니다.</li>
+    </ol>
+    <p>목록의 사업 이름은 12월 4일 공청회 발표 화면에서 읽은 것이고, GTX 경유지는 국토부 제공 노선도 기준입니다. 확정·고시가 나오면 대조해 고칩니다.</p>
+  </section>
+</div>
+
+<script>
+const M = /*DATA*/;
+const NS = "http://www.w3.org/2000/svg";
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const $ = (id) => document.getElementById(id);
+
+// 변경 묶음 (시안용 — 실제로는 data/changes.json)
+const ITEMS = [
+  { k: "scope", sec: "gtxd-1", nm: "GTX-D · 김포 장기 ~ 부천종합운동장", ds: "이름이 「서부권 광역급행철도」에서 GTX-D로, 전체 노선의 한 구간이 됨",
+    was: "서부권 광역급행철도 · 김포 장기 ~ 부천종합운동장 (4차 계획)", now: "GTX-D 1단계의 김포 쪽 가지 · 장기 – 검단 – 계양 – 대장 – 부천종합운동장" },
+  { k: "new", sec: "gtxd-2", nm: "GTX-D · 인천공항 ~ 삼성 ~ 교산 · 원주", ds: "1단계. 인천공항 가지, 강남 · 삼성 경유, 교산과 원주로 갈라짐",
+    was: "4차 계획에 없음", now: "인천공항 – 청라 – 대장 / 부천종합운동장 – 강남 – 삼성 – 교산 / 삼성 – 수서 – 경기광주 – 이천 – 원주" },
+  { k: "new", sec: "gtxd-3", nm: "GTX-D · 교산 ~ 팔당", ds: "2단계", was: "4차 계획에 없음", now: "교산 – 팔당 (2단계)" },
+  { k: "new", sec: "gtxe-1", nm: "GTX-E · 인천공항 ~ 덕소", ds: "1단계. 인천공항 ~ 대장은 GTX-D와 같은 선", was: "4차 계획에 없음", now: "인천공항 – 대장 – DMC – 연신내 – 신내 – 구리 – 왕숙2 – 덕소" },
+  { k: "new", sec: "gtxf-1", nm: "GTX-F · 교산 ~ 덕소 ~ 왕숙2", ds: "1단계", was: "4차 계획에 없음", now: "교산 – 덕소 – 왕숙2 (1단계)" },
+  { k: "new", sec: "gtxf-2", nm: "GTX-F · 순환 나머지 구간", ds: "2단계. 대곡 · 의정부 · 기흥 · 동탄 · 초지 등", was: "4차 계획에 없음", now: "수도권 외곽 순환 (2단계)" },
+  { k: "new", sec: "gnam-1", nm: "경기남부광역철도 · 잠실 ~ 봉담", ds: "판교 · 수지 · 광교 경유", was: "4차 계획에 없음", now: "서울 잠실 – 성남 판교 – 용인 수지 – 수원 광교 – 화성 봉담" },
+  { k: "new", nm: "위례신사선 하남 연장" }, { k: "new", nm: "위례과천선 의왕 연장" }, { k: "new", nm: "서울 8호선 의정부 연장" },
+  { k: "new", nm: "고양은평선 일산 연장" }, { k: "new", nm: "서울 2호선 신정지선 김포 연장" }, { k: "new", nm: "서울 6호선 남양주 연장" },
+  { k: "new", nm: "광명시흥선" }, { k: "new", nm: "인천발 KTX 인천공항 연장" }, { k: "new", nm: "수서고속선 수서 ~ 평택 2복선화" },
+  { k: "new", nm: "경부일반선 의왕 ~ 천안 3복선화" }, { k: "new", nm: "경강선 삼동 ~ 부발 2복선화" }, { k: "new", nm: "경부선 ~ 포승평택선 연결선" },
+  { k: "new", nm: "포승평택선 ~ 서해선 연결선" }, { k: "new", nm: "경원선 전철화 · 연천 ~ 백마고지" },
+  { k: "rename", nm: "고양신사선", ds: "「신분당선 용산 ~ 삼송」을 대체하는 사업으로 이월" },
+  { k: "removed", nm: "GTX-C 동두천 연장", ds: "수립안에 들어가지 않음 (보도 기준, 확인 중)" },
+  { k: "candidate", nm: "추가검토 사업 18건 (수도권)", ds: "신천신림선 · 대장홍대선 청라 연장 · 교외선 · 경강선 연장 · 통일로선 · 위례문산선 · 서울 3호선 양주 연장 등. 계획에 반영된 것이 아니라 노선으로 싣지 않음" },
+];
+const KIND = { new: ["new", "NEW"], scope: ["chg", "바뀜"], rename: ["chg", "바뀜"], removed: ["gone", "빠짐"], candidate: ["cand", "추가검토"] };
+const GROUPS = [["new", "새로 생김"], ["chg", "범위 · 이름이 바뀜"], ["gone", "빠짐"], ["cand", "추가검토 (계획 반영 아님)"]];
+const bySec = Object.fromEntries(ITEMS.filter((i) => i.sec).map((i) => [i.sec, i]));
+const st = { sel: null, only: false };
+
+// 지도
+const svg = $("map"); svg.setAttribute("viewBox", `0 0 ${M.w} ${M.h}`);
+const gEx = el("g", { class: "ex" }, svg); M.ex.forEach((e) => el("path", { d: e.d, stroke: e.c }, gEx));
+const gSec = el("g", { class: "sec" }, svg); M.secs.forEach((s) => el("path", { d: s.d, class: "g" + s.g }, gSec));
+const gDr = el("g", { class: "dr" }, svg); const drEl = {};
+M.draft.forEach((d) => { const g = el("g", { tabindex: 0, role: "button", "aria-label": d.n + " " + d.s }, gDr);
+  el("path", { d: d.d, class: "halo" + (d.k === "scope" ? " chg" : "") }, g); el("path", { d: d.d, class: "ln" }, g); el("path", { d: d.d, class: "hit" }, g);
+  g.addEventListener("click", () => pick(d.id)); g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(d.id); } }); drEl[d.id] = g; });
+const gLab = el("g", { class: "lab" }, svg);
+M.labels.forEach((l) => { const right = l.p[0] > M.w - 90; el("circle", { cx: l.p[0], cy: l.p[1], r: 3.2 }, gLab);
+  const t = el("text", { x: l.p[0] + (right ? -7 : 7), y: l.p[1] - 6, "text-anchor": right ? "end" : "start" }, gLab); t.textContent = l.t; });
+// 노선 이름 표식
+const TAGS = [["gtxd-2", "삼성", "GTX-D"], ["gtxe-1", "연신내", "GTX-E"], ["gtxf-2", "의정부", "GTX-F"], ["gnam-1", "광교", "경기남부광역철도"], ["gtxd-1", "장기", "GTX-D"]];
+const gTag = el("g", {}, svg);
+TAGS.forEach(([sid, at, name]) => { const l = M.labels.find((x) => x.t === at); if (!l) return; const it = bySec[sid]; const [cls, word] = KIND[it.k];
+  const txt = name + " " + word; const w = txt.length * 8.2 + 10; const g = el("g", { class: "mtag " + cls, transform: `translate(${Math.min(l.p[0] + 6, M.w - w - 4)},${l.p[1] + 8})` }, gTag);
+  el("rect", { width: w, height: 16, rx: 3 }, g); const t = el("text", { x: 5, y: 12 }, g); t.textContent = txt; g.style.cursor = "pointer"; g.addEventListener("click", () => pick(sid)); });
+
+// 노선 고르기
+const lines = [...new Set(M.draft.map((d) => d.n))].map((n) => ({ n, first: M.draft.find((d) => d.n === n).id, k: M.draft.some((d) => d.n === n && d.k === "new") ? "new" : "scope" }));
+const old = [...new Set(M.secs.map((s) => s.n))].slice(0, 9);
+const picker = $("picker");
+lines.forEach((l) => { const b = document.createElement("button"); b.className = "chip"; b.dataset.first = l.first; b.dataset.n = l.n; b.setAttribute("aria-pressed", "false");
+  b.innerHTML = `<span></span><span class="tag ${KIND[l.k][0]}">${KIND[l.k][1]}</span>`; b.firstChild.textContent = l.n; b.addEventListener("click", () => pick(l.first)); picker.appendChild(b); });
+old.forEach((n) => { const b = document.createElement("button"); b.className = "chip old"; b.textContent = n; b.setAttribute("aria-pressed", "false"); picker.appendChild(b); });
+
+// 변경 목록
+function renderList() {
+  const p = $("paneList"); p.textContent = "";
+  p.insertAdjacentHTML("beforeend", `<div><h2>5차 국가철도망 수립안</h2><p class="sub">2026-12-04 공청회 · <span class="tag draft">고시 전</span> 연내 확정 고시가 목표</p></div>`);
+  GROUPS.forEach(([cls, title]) => { const its = ITEMS.filter((i) => KIND[i.k][0] === cls); if (!its.length) return;
+    const g = document.createElement("div"); g.className = "group"; const h = document.createElement("h3"); h.innerHTML = `<span class="tag ${cls}">${KIND[its[0].k][1]}</span>`; h.append(` ${title} · ${its.length}`); g.appendChild(h);
+    its.forEach((i) => { const b = document.createElement(i.sec ? "button" : "div"); b.className = "item" + (i.sec ? "" : " static"); if (i.sec) { b.dataset.sec = i.sec; b.addEventListener("click", () => pick(i.sec)); }
+      const dot = document.createElement("span"); dot.textContent = i.sec ? "›" : "·"; dot.style.color = "var(--muted)"; const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = i.nm;
+      if (!i.sec && (i.k === "new")) { const n = document.createElement("span"); n.className = "noline"; n.textContent = "  선 없음"; nm.appendChild(n); }
+      b.append(dot, nm); if (i.ds) { const d = document.createElement("span"); d.className = "ds"; d.textContent = i.ds; b.appendChild(d); } g.appendChild(b); });
+    p.appendChild(g); });
+  p.insertAdjacentHTML("beforeend", `<div class="src"><span>출처 · 기준일 2026-12-04</span><a href="https://www.youtube.com/watch?v=pRo-OrAladI">국토교통부 공청회 생중계 (발표 자료 39~51쪽)</a><a href="https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s017&number=72171">경기도 보도자료 (2026-12-04)</a></div>`);
+}
+function renderDetail() {
+  const p = $("paneDetail"); p.textContent = ""; const d = M.draft.find((x) => x.id === st.sel);
+  if (!d) { p.insertAdjacentHTML("beforeend", `<p class="sub">지도의 선이나 변경 목록의 항목을 누르면 구간 상세가 열립니다.</p>`); return; }
+  const it = bySec[d.id]; const [cls, word] = KIND[it.k];
+  const head = document.createElement("div"); head.innerHTML = `<h2></h2><p class="sub"></p><p style="margin:6px 0 0;display:flex;gap:6px;flex-wrap:wrap"><span class="tag ${cls}">${word}</span><span class="tag draft">5차 수립안 · 고시 전</span></p>`;
+  head.querySelector("h2").textContent = d.n; head.querySelector(".sub").textContent = d.s; p.appendChild(head);
+  p.insertAdjacentHTML("beforeend", `<div class="steps">${["계획 반영", "예타", "기본계획", "설계", "착공·공사", "시운전", "개통"].map((s, i) => `<span class="${i === 0 ? "on" : ""}">${s}</span>`).join("")}</div>
+    <dl class="kv"><dt>등급</dt><dd>③ 구상</dd><dt>개통 목표</dt><dd>미정</dd><dt>선형</dt><dd>개략 (경유지를 이은 선)</dd><dt>기준일</dt><dd>2026-12-04</dd></dl>`);
+  const c = document.createElement("div"); c.className = "cmp"; c.innerHTML = `<div class="was"><span class="lb">이전</span><span></span></div><div class="now"><span class="lb">이후</span><span></span></div>`;
+  c.querySelector(".was span:last-child").textContent = it.was; c.querySelector(".now span:last-child").textContent = it.now; p.appendChild(c);
+  p.insertAdjacentHTML("beforeend", `<div class="note">공청회에서 공개된 수립안입니다. 확정 · 고시 전이라 구간과 경유지가 바뀔 수 있습니다.</div>
+    <div class="src"><span>출처</span><a href="https://www.youtube.com/watch?v=pRo-OrAladI">국토교통부 공청회 생중계</a><span>국토교통부 제공 노선도 (GTX-D · E · F 단계)</span></div>`);
+}
+function tab(which) { const list = which === "list"; $("tabList").setAttribute("aria-selected", list); $("tabDetail").setAttribute("aria-selected", !list); $("paneList").hidden = !list; $("paneDetail").hidden = list; }
+function pick(id) { st.sel = id; sync(); renderDetail(); tab("detail"); }
+function sync() {
+  for (const k in drEl) drEl[k].classList.toggle("sel", k === st.sel);
+  const n = st.sel && M.draft.find((d) => d.id === st.sel).n;
+  picker.querySelectorAll(".chip").forEach((b) => { b.setAttribute("aria-pressed", b.dataset.n === n ? "true" : "false"); b.classList.toggle("dim", st.only && b.classList.contains("old")); });
+  document.querySelectorAll(".item[data-sec]").forEach((b) => b.setAttribute("aria-current", b.dataset.sec === st.sel ? "true" : "false"));
+  svg.classList.toggle("only", st.only);
+}
+$("cNew").textContent = ITEMS.filter((i) => i.k === "new").length; $("cChg").textContent = ITEMS.filter((i) => KIND[i.k][0] === "chg").length;
+$("only").addEventListener("change", (e) => { st.only = e.target.checked; sync(); });
+$("openList").addEventListener("click", () => tab("list")); $("closeBanner").addEventListener("click", () => { $("banner").hidden = true; });
+$("tabList").addEventListener("click", () => tab("list")); $("tabDetail").addEventListener("click", () => tab("detail"));
+renderList(); renderDetail(); sync();
+</script>

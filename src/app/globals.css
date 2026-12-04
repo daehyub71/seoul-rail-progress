@@ -20,6 +20,11 @@
   --on-amber: #17130a;
   --river: #152238;
   --warn: #ff8a65;
+  /* 변경 표식 (F19) — 새 구간 · 바뀐 구간 */
+  --new: #4fe3c1;
+  --on-new: #05241d;
+  --chg: #8fc2ff;
+  --on-chg: #071a2e;
   --sans: var(--font-plex-sans-kr), "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
   /* 화면 가장자리 여백 — 노치가 있으면 그만큼 더 */
@@ -42,6 +47,10 @@
   --color-on-amber: var(--on-amber);
   --color-river: var(--river);
   --color-warn: var(--warn);
+  --color-new: var(--new);
+  --color-on-new: var(--on-new);
+  --color-chg: var(--chg);
+  --color-on-chg: var(--on-chg);
   --font-sans: var(--sans);
   --font-mono: var(--mono);
 }
@@ -436,3 +445,57 @@ a { color: inherit; }
   .slot-panel { top: 92px; }
   .stage:has(.slot-detail aside) .sch-zoom { bottom: calc(55% + 8px); }
 }
+
+/* 변경 표식 (F19 · DESIGN §6) — 모든 화면이 같은 모양을 쓴다. 글자를 늘 함께 쓴다(색에만 기대지 않는다). */
+.chg-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.chg-badge[data-kind="new"] { background: var(--new); color: var(--on-new); }
+.chg-badge[data-kind="changed"] { background: var(--chg); color: var(--on-chg); }
+.chg-badge[data-kind="removed"] { border: 1px solid var(--warn); color: var(--warn); }
+.chg-badge[data-kind="candidate"] { border: 1px dashed var(--muted); color: var(--muted); }
+.chg-badge[data-kind="draft"] { border: 1px dashed var(--new); color: var(--new); font-weight: 600; }
+
+/* 변경 소식 띠 (F17) — 지도 위쪽 가운데. 제목(.slot-title) 밑 · 옆에 겹치지 않게 둔다 */
+.slot-banner {
+  /* 제목 줄(위 12~44px) 아래, 왼쪽 표시 설정과 오른쪽 구간 상세 사이 */
+  top: 52px;
+  left: calc(var(--edge-left) + 262px);
+  right: calc(var(--edge-right) + 352px);
+  max-width: 760px;
+  box-sizing: border-box;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--new);
+  border-radius: 6px;
+  padding: 8px 12px;
+  pointer-events: auto;
+}
+/* 띠를 닫으면 ChangeBanner 가 아무것도 그리지 않는다 — 빈 칸도 남기지 않는다 */
+.slot-banner:empty { display: none; }
+/* 좁은 화면: 제목 아래 한 줄(제목 + 단추). 날짜와 개수는 변경 목록에 있으므로 숨긴다. 표시 설정은 띠 아래로 내린다 */
+@media (max-width: 760px) {
+  .slot-banner {
+    top: 52px;
+    left: var(--edge-left);
+    right: var(--edge-right);
+    max-width: none;
+    padding: 6px 10px;
+  }
+  .slot-banner { overflow: hidden; }
+  .slot-banner > aside { flex-wrap: nowrap; width: 100%; min-width: 0; }
+  .slot-banner > aside > .year,
+  .slot-banner > aside > .chg-badge { display: none; }
+  .slot-banner > aside > strong { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .slot-banner > aside > button { flex: none; }
+  .stage:has(.slot-banner > aside) .slot-panel { top: 104px; }
+}
+/* 변경 목록도 구간 상세와 같은 바탕을 쓴다 (불투명) */
+.slot-detail > section { background: var(--bg); }

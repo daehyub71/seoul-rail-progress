@@ -4,10 +4,24 @@
  * 무엇을 그릴지(보임 판정), 어떤 선 모양으로 그릴지, 설명 상자·역 이름표를 어디에 둘지를 정한다.
  * 색·굵기 값은 `@/lib/colors`, 보임 판정은 `@/lib/layers` 의 계약을 그대로 쓴다.
  */
-import { COLORS, existingLineColor, existingLineNameOf, LINE_STYLE, OTHER_RAIL_NAME, TIER_STYLE } from "@/lib/colors";
+import {
+  CHANGE_COLORS,
+  CHANGE_HALO,
+  COLORS,
+  existingLineColor,
+  existingLineNameOf,
+  LINE_STYLE,
+  OTHER_RAIL_NAME,
+  TIER_STYLE,
+} from "@/lib/colors";
 import { isSectionVisible, type LayerState } from "@/lib/layers";
 import { formatTargetOpen, hasGeometry, sectionIdsOfFeature, tierName } from "@/lib/lines";
-import type { ExistingStation, FlatSection, LonLat, SectionFeature, SectionFeatureCollection, Tier } from "@/lib/types";
+import type {
+  ChangeMark,
+  ExistingStation,
+  FlatSection, LonLat, SectionFeature, SectionFeatureCollection,
+  Tier,
+} from "@/lib/types";
 
 /** Leaflet 좌표 — [위도, 경도]. */
 export type LatLng = [number, number];
@@ -44,6 +58,12 @@ export interface Drawable {
   selected: boolean;
   /** 선형이 구간의 일부만 있다(osm-partial) — 설명 상자에 밝힌다. */
   partial: boolean;
+  /** 개략 선형(approx) — 설명 상자에 「개략」을 밝힌다. */
+  approx?: boolean;
+  /** 이 선형이 그리는 구간의 변경 표식 가운데 가장 강한 것. 없으면 null 또는 키 없음. */
+  change?: ChangeMark | null;
+  /** 이 선형이 그리는 구간 가운데 수립안(plan_status draft)이 있으면 true — 변경 띠가 내려가도 설명 상자에 남긴다. */
+  draft: boolean;
   positions: LatLng[][];
 }
 
@@ -56,6 +76,8 @@ export interface StationMark {
   name: string;
   tier: Tier;
   selected: boolean;
+  /** 수립안(고시 전) 구간이면 true — 표식 이름에 밝힌다. */
+  draft: boolean;
   /** Leaflet 좌표 [위도, 경도]. */
   at: LatLng;
 }
@@ -121,10 +143,33 @@ export function buildDrawables(
       tier: Math.min(...tiers) as Tier,
       selected: props.line_id === state.selectedLineId,
       partial: props.geometry_kind === "osm-partial",
+      approx: props.geometry_kind === "approx",
+      change: strongestChange(flats),
+      draft: flats.some((flat) => flat.section.plan_status === "draft"),
       positions: toLatLngs(feature.geometry.coordinates),
     });
   }
   return [...list.filter((d) => !d.selected), ...list.filter((d) => d.selected)];
+}
+
+/** 구간들의 변경 표식 가운데 가장 강한 것 — NEW 가 바뀜보다 앞선다. */
+function strongestChange(flats: readonly FlatSection[]): ChangeMark | null {
+  if (flats.some((flat) => flat.change === "new")) return "new";
+  if (flats.some((flat) => flat.change === "changed")) return "changed";
+  return null;
+}
+
+/**
+ * 변경 표식의 번짐 선 — 등급 선 밑에 까는 굵고 옅은 선. 표식이 없으면 null.
+ * 고른 구간이면 더 진하게 한다. 선 모양(실선·파선·점선)은 등급 선이 그대로 정한다.
+ */
+export function haloStyleOf(change: ChangeMark | null | undefined, pickedSection: boolean): PathStyle | null {
+  if (!change) return null;
+  return {
+    color: CHANGE_COLORS[change].halo,
+    weight: CHANGE_HALO.weight,
+    opacity: pickedSection ? CHANGE_HALO.selectedOpacity : CHANGE_HALO.opacity,
+  };
 }
 
 /**
@@ -151,6 +196,7 @@ export function buildStationMarks(
       name: flat.section.from,
       tier: flat.tier,
       selected: flat.lineId === state.selectedLineId,
+      draft: flat.section.plan_status === "draft",
       at: [lat, lon],
     });
   }
@@ -300,6 +346,8 @@ export interface CalloutText {
   title: string;
   detail: string;
   className: string;
+  /** 수립안(고시 전) 표시를 달지. */
+  draft: boolean;
 }
 
 const CALLOUT_CLASS: Record<Tier, string> = { 1: "callout", 2: "callout plan", 3: "callout idea" };
@@ -310,18 +358,24 @@ const CALLOUT_CLASS: Record<Tier, string> = { 1: "callout", 2: "callout plan", 3
  * 선형이 일부만 있으면(osm-partial) 그 사실도 적는다.
  */
 export function calloutText(
-  drawable: Pick<Drawable, "lineName" | "tier" | "shared" | "flats" | "totalSections"> & { partial?: boolean },
+  drawable: Pick<Drawable, "lineName" | "tier" | "shared" | "flats" | "totalSections"> & {
+    partial?: boolean;
+    approx?: boolean;
+    draft?: boolean;
+  },
 ): CalloutText {
   const targets = [...new Set(drawable.flats.map((flat) => flat.section.target_open))];
   const target = targets.length === 1 ? formatTargetOpen(targets[0]) : "구간마다 다름";
   const base = drawable.shared
     ? `구간 ${drawable.totalSections}개가 함께 쓰는 선형 · 개통 목표 ${target}`
     : `개통 목표 ${target}`;
-  const detail = drawable.partial ? `${base} · 선형 일부만 있습니다` : base;
+  const partialDetail = drawable.partial ? `${base} · 선형 일부만 있습니다` : base;
+  const detail = drawable.approx ? `개략 선형 · ${partialDetail}` : partialDetail;
   return {
     title: `${drawable.lineName} · ${tierName(drawable.tier)}`,
     detail,
     className: CALLOUT_CLASS[drawable.tier],
+    draft: drawable.draft ?? false,
   };
 }
 

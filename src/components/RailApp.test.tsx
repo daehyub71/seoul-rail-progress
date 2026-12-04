@@ -93,11 +93,71 @@ describe("RailApp", () => {
   it("고른 노선의 최근 소식을 구간 상세에 싣고, 도식 보기에서는 '지도 없음' 표시를 달지 않는다", async () => {
     render(<RailApp data={TEST_DATA} />);
     const picker = screen.getByRole("navigation", { name: "신규 노선 고르기" });
-    await userEvent.click(within(picker).getByRole("button", { name: "가람선" }));
+    await userEvent.click(within(picker).getByRole("button", { name: /^가람선/ }));
     const news = within(screen.getByRole("complementary", { name: "구간 상세" })).getByRole("list", { name: "최근 소식" });
     expect(within(news).getByRole("link", { name: /가람선 착공 소식/ })).toBeInTheDocument();
 
     await userEvent.click(within(screen.getByRole("group", { name: "보기 방식" })).getByRole("button", { name: "도식 노선도" }));
-    expect(within(screen.getByRole("navigation", { name: "신규 노선 고르기" })).getByRole("button", { name: "마루선" })).not.toHaveTextContent("지도 없음");
+    expect(within(screen.getByRole("navigation", { name: "신규 노선 고르기" })).getByRole("button", { name: /^마루선/ })).not.toHaveTextContent("지도 없음");
+  });
+
+  describe("변경 소식 (F17~F20)", () => {
+    it("기준일이 변경일 60일 안이면 띠가 뜬다", () => {
+      render(<RailApp data={TEST_DATA} />);
+      expect(screen.getByRole("status", { name: "변경 소식" })).toHaveTextContent("가상 철도망 수립안 공개");
+    });
+
+    it("「변경 보기」를 누르면 변경 목록이 구간 상세 자리에 뜬다", async () => {
+      render(<RailApp data={TEST_DATA} />);
+      const user = userEvent.setup();
+      await user.click(screen.getByRole("button", { name: "변경 보기" }));
+      expect(screen.getByRole("region", { name: "변경 목록" })).toBeInTheDocument();
+      expect(screen.queryByRole("complementary", { name: "구간 상세" })).toBeNull();
+    });
+
+    it("변경 목록에서 구간 항목을 누르면 구간 상세가 뜨고, 상세를 닫으면 목록으로 돌아온다", async () => {
+      render(<RailApp data={TEST_DATA} />);
+      const user = userEvent.setup();
+      await user.click(screen.getByRole("button", { name: "변경 보기" }));
+      await user.click(screen.getByRole("button", { name: /가람선 · 마 연장/ }));
+      expect(screen.getByRole("complementary", { name: "구간 상세" })).toBeInTheDocument();
+      expect(screen.queryByRole("region", { name: "변경 목록" })).toBeNull();
+
+      await user.click(within(screen.getByRole("complementary", { name: "구간 상세" })).getByRole("button", { name: "닫기" }));
+      expect(screen.getByRole("region", { name: "변경 목록" })).toBeInTheDocument();
+    });
+
+    it("구간 상세가 열려 있어도 「변경 보기」는 상세를 닫고 변경 목록을 연다", async () => {
+      render(<RailApp data={TEST_DATA} />);
+      const user = userEvent.setup();
+      await user.click(within(screen.getByRole("region", { name: "개통 일정" })).getByRole("button", { name: /garam-2 시점/ }));
+      expect(screen.getByRole("complementary", { name: "구간 상세" })).toBeInTheDocument();
+      await user.click(screen.getByRole("button", { name: "변경 보기" }));
+      expect(screen.getByRole("region", { name: "변경 목록" })).toBeInTheDocument();
+      expect(screen.queryByRole("complementary", { name: "구간 상세" })).toBeNull();
+    });
+
+    it("띠를 닫은 뒤에도 표시 설정의 「변경 목록 보기」로 변경 목록이 열린다", async () => {
+      render(<RailApp data={TEST_DATA} />);
+      const user = userEvent.setup();
+      await user.click(screen.getByRole("button", { name: "변경 소식 닫기" }));
+      expect(screen.queryByRole("status", { name: "변경 소식" })).toBeNull();
+      await user.click(screen.getByRole("button", { name: "변경 목록 보기" }));
+      expect(screen.getByRole("region", { name: "변경 목록" })).toBeInTheDocument();
+    });
+
+    it("표시 설정의 「변경 목록 보기」는 열린 구간 상세를 닫고 목록을 연다", async () => {
+      render(<RailApp data={TEST_DATA} />);
+      const user = userEvent.setup();
+      await user.click(within(screen.getByRole("region", { name: "개통 일정" })).getByRole("button", { name: /garam-2 시점/ }));
+      await user.click(screen.getByRole("button", { name: "변경 목록 보기" }));
+      expect(screen.getByRole("region", { name: "변경 목록" })).toBeInTheDocument();
+      expect(screen.queryByRole("complementary", { name: "구간 상세" })).toBeNull();
+    });
+
+    it("기준일이 변경일에서 60일을 넘으면 띠가 없다", () => {
+      render(<RailApp data={{ ...TEST_DATA, buildDate: "2027-03-01" }} />);
+      expect(screen.queryByRole("status", { name: "변경 소식" })).toBeNull();
+    });
   });
 });

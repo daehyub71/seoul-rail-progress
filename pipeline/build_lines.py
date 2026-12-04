@@ -35,6 +35,7 @@ from pathlib import Path
 from typing import Any, Final, Literal
 
 from pipeline import lines_schema
+from pipeline.approx import approx_line
 from pipeline.export import (
     dumps_stable,
     feature_collection,
@@ -187,7 +188,10 @@ SLUGS: Final[dict[str, str]] = {
     "성남 도시철도 1호선": "seongnam1", "성남 도시철도 2호선": "seongnam2",
     "우이신설선 연장": "ui-sinseol-ext", "5호선 연장": "line5-ext",
     "인천 1호선 연장": "incheon1-ext",
-    "서부권 광역급행철도": "seobu-express", "위례과천선": "wirye-gwacheon",
+    "GTX-D": "gtx-d", "GTX-E": "gtx-e", "GTX-F": "gtx-f", "경기남부광역철도": "gyeonggi-nambu",
+    "수서고속선 2복선화": "suseo-hsr-quad", "경부선 3복선화": "gyeongbu-triple",
+    "경강선 2복선화": "gyeonggang-quad", "경원선 전철화": "gyeongwon-elec",
+    "위례과천선": "wirye-gwacheon",
     "위례삼동선": "wirye-samdong", "용문홍천선": "yongmun-hongcheon",
     "수인분당선 연장": "suin-bundang-ext", "수서광주선": "suseo-gwangju",
     "경강선 연장": "gyeonggang-ext", "포승평택선": "poseung-pyeongtaek",
@@ -451,7 +455,7 @@ def _check_link(row: Mapping[str, Any], link: OsmLink, lines: MultiLine | None) 
 class _Geometry:
     """구간 하나의 선형 판정 (none·point 는 여기 두지 않는다)."""
 
-    kind: Literal["osm", "osm-partial", "osm-line"]
+    kind: Literal["osm", "osm-partial", "osm-line", "approx"]
     lines: MultiLine
     group: tuple[str, tuple[str, ...]]
 
@@ -495,6 +499,24 @@ def _nearby(lines: MultiLine, operating: Sequence[Station]) -> list[dict[str, An
             grouped[key] = (key, set())
         grouped[key][1].update(station.lines)
     return [{"station": name, "lines": sorted(names)} for name, names in grouped.values() if names]
+
+
+def _nearby_at_vertices(
+    lines: MultiLine, operating: Sequence[Station]
+) -> list[dict[str, Any]]:
+    """개략 선(approx)의 꼭짓점(경유지) NEARBY_M 안의 운영 역만 본다.
+
+    두 경유지 사이 직선이 우연히 지나가는 역은 경유역이 아니므로 뺀다.
+    순서는 꼭짓점 순서, 같은 역은 한 번만 낸다.
+    """
+    grouped: dict[str, set[str]] = {}
+    for line in lines:
+        for vertex in line:
+            for station in operating:
+                if dist_m(vertex, station.at) <= NEARBY_M:
+                    key = normalize_station_name(station.name)
+                    grouped.setdefault(key, set()).update(station.lines)
+    return [{"station": name, "lines": sorted(names)} for name, names in grouped.items() if names]
 
 
 def _is_single_station(row: Mapping[str, Any]) -> bool:
@@ -636,11 +658,21 @@ def build(inputs: BuildInputs, config: BuildConfig = DEFAULT_CONFIG) -> BuildRes
             for n in members:
                 geometry[n] = _Geometry("osm", split[n], key)
 
+    # 2b) 대응표가 없는 행의 개략 선형(approx) — 다리마다 경유 좌표를 준 순서대로 직선으로 잇는다
+    for n, row in by_row.items():
+        if n in config.links or "approx" not in row:
+            continue
+        bridges: MultiLine = [approx_line(bridge) for bridge in row["approx"]]
+        geometry[n] = _Geometry("approx", bridges, ("", ()))
+
     def kind_of(n: int) -> str:
         return geometry[n].kind if n in geometry else "none"
 
     # 3) OSM 선이 구간을 실제로 덮는지 — 시·종점 역이 선 가까이에 있는지
     for n, geo in list(geometry.items()):
+        if geo.kind == "approx":
+            report.append(f"approx    {ids[n][1]}: 개략 선형 {len(geo.lines)}개 다리 (OSM 에 없음)")
+            continue
         row = by_row[n]
         link = config.links[n]
         section_id = ids[n][1]
@@ -728,18 +760,23 @@ def build(inputs: BuildInputs, config: BuildConfig = DEFAULT_CONFIG) -> BuildRes
             "sources": [{"title": s["title"], "url": s["url"]} for s in row["sources"]],
             "as_of": row["as_of"],
         }
+        if "plan_status" in row:
+            section["plan_status"] = row["plan_status"]
         kind = kind_of(n)
         if kind == "none" and point_rows.get(n) is not None:
             kind = "point"
         geo_or_none = geometry.get(n)
         section["geometry_kind"] = kind
-        if geo_or_none is not None:
+        if geo_or_none is not None and kind in ("osm", "osm-partial", "osm-line"):
             section["osm_name"] = geo_or_none.group[0]
-        section["nearby_stations"] = (
-            _nearby(geo_or_none.lines, inputs.operating)
-            if geo_or_none is not None and kind in ("osm", "osm-partial")
-            else []
-        )
+        if geo_or_none is not None and kind == "approx":
+            section["nearby_stations"] = _nearby_at_vertices(geo_or_none.lines, inputs.operating)
+        else:
+            section["nearby_stations"] = (
+                _nearby(geo_or_none.lines, inputs.operating)
+                if geo_or_none is not None and kind in ("osm", "osm-partial")
+                else []
+            )
         section["research_row"] = n
         line["sections"].append(section)
     doc: dict[str, Any] = {"as_of": inputs.as_of, "note": _NOTE, "lines": list(lines_out.values())}
@@ -747,7 +784,7 @@ def build(inputs: BuildInputs, config: BuildConfig = DEFAULT_CONFIG) -> BuildRes
     # 5) sections.geojson — osm·osm-partial 은 구간마다, osm-line 은 묶음마다, point 는 구간마다
     features: list[tuple[str, dict[str, Any]]] = []
     for n, geo in geometry.items():
-        if geo.kind in ("osm", "osm-partial"):
+        if geo.kind in ("osm", "osm-partial", "approx"):
             line_id, section_id = ids[n]
             properties = {"line_id": line_id, "section_id": section_id, "geometry_kind": geo.kind}
             features.append((section_id, multiline_feature(geo.lines, properties)))

@@ -1,0 +1,265 @@
+{
+ "updated": "2026-12-04",
+ "sets": [
+  {
+   "id": "rail-plan-5-draft",
+   "date": "2026-12-04",
+   "title": "제5차 국가철도망 구축계획 수립안 공개",
+   "status": "draft",
+   "sources": [
+    {
+     "title": "국토교통부 — 제5차 국가철도망 구축계획 공청회 생중계 (2026-12-04, 발표 자료 39~51쪽)",
+     "url": "https://www.youtube.com/watch?v=pRo-OrAladI"
+    },
+    {
+     "title": "경기도 보도자료 — 경기남부광역철도 등 숙원사업 29개 국가철도망 반영 (2026-12-04)",
+     "url": "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s017&number=72171"
+    },
+    {
+     "title": "국토교통부 제공 GTX-D·E·F 노선도 (한국경제 게재본, 2026-12-04)",
+     "url": "https://img.hankyung.com/photo/202612/01.46635738.1.jpg"
+    },
+    {
+     "title": "국토교통부 보도자료 — 제5차 국가철도망 구축계획 공청회 12월 4일 개최 (2026-12-02)",
+     "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092683&lcmspage=1"
+    }
+   ],
+   "items": [
+    {
+     "kind": "scope",
+     "line_id": "gtx-d",
+     "section_id": "gtx-d-1",
+     "label": "GTX-D · 김포 장기 ~ 부천종합운동장",
+     "before": "서부권 광역급행철도 · 김포 장기 ~ 부천종합운동장 (제4차 계획)",
+     "after": "GTX-D 1단계의 김포 쪽 가지 · 장기 – 검단 – 계양 – 대장 – 부천종합운동장",
+     "note": "단계는 그대로(예타 통과). 노선 이름은 국토부 제공 노선도 기준이며, 사업명이 합쳐졌는지는 고시에서 확인한다."
+    },
+    {
+     "kind": "new",
+     "line_id": "gtx-d",
+     "section_id": "gtx-d-2",
+     "label": "GTX-D · 인천공항 ~ 대장",
+     "before": "제4차 계획에 없음",
+     "after": "1단계 · 인천공항 – 영종 – 청라 – 가정 – 작전 – 대장",
+     "note": null
+    },
+    {
+     "kind": "new",
+     "line_id": "gtx-d",
+     "section_id": "gtx-d-3",
+     "label": "GTX-D · 부천종합운동장 ~ 삼성",
+     "before": "제4차 계획에 없음",
+     "after": "1단계 · 광명시흥 – 가산 – 신림 – 사당 – 강남 – 삼성",
+     "note": null
+    },
+    {
+     "kind": "new",
+     "line_id": "gtx-d",
+     "section_id": "gtx-d-4",
+     "label": "GTX-D · 삼성 ~ 교산",
+     "before": "제4차 계획에 없음",
+     "after": "1단계 · 삼성 – 잠실 – 강동 – 교산",
+     "note": null
+    },
+    {
+     "kind": "new",
+     "line_id": "gtx-d",
+     "section_id": "gtx-d-5",
+     "label": "GTX-D · 삼성 ~ 원주",
+     "before": "제4차 계획에 없음",
+     "after": "1단계 · 수서 – 모란 – 경기광주 – 이천 – 여주 – 원주",
+     "note": null
+    },
+    {
+     "kind": "new",
+     "line_id": "gtx-d",
+     "section_id": "gtx-d-6",
+     "label": "GTX-D · 교산 ~ 팔당",
+     "before": "제4차 계획에 없음",
+     "after": "2단계 · 교산 – 팔당",
+     "note": null
+    },
+    {
+     "kind": "new",
+     "line_id": "gtx-e",
+     "section_id": "gtx-e-1",
+     "label": "GTX-E · 인천공항 ~ 덕소",
+     "before": "제4차 계획에 없음",
+     "after": "1단계 · 인천공항 – 대장 – DMC – 연신내 – 신내 – 구리 – 왕숙2 – 덕소",
+     "note": "인천공항 ~ 대장은 GTX-D와 같은 선"
+    },
+    {
+     "kind": "new",
+     "line_id": "gtx-f",
+     "section_id": "gtx-f-1",
+     "label": "GTX-F · 교산 ~ 왕숙2",
+     "before": "제4차 계획에 없음",
+     "after": "1단계 · 교산 – 덕소 – 왕숙2",
+     "note": null
+    },
+    {
+     "kind": "new",
+     "line_id": "gtx-f",
+     "section_id": "gtx-f-2",
+     "label": "GTX-F · 순환 나머지 구간",
+     "before": "제4차 계획에 없음",
+     "after": "2단계 · 의정부 – 대곡 – 부천 – 시흥 – 안산 – 동탄 – 기흥 – 정자를 도는 순환",
+     "note": null
+    },
+    {
+     "kind": "new",
+     "line_id": "gyeonggi-nambu",
+     "section_id": "gyeonggi-nambu-1",
+     "label": "경기남부광역철도 · 서울 잠실 ~ 화성 봉담",
+     "before": "제4차 계획에 없음",
+     "after": "서울 잠실 – 성남 판교 – 용인 수지 – 수원 광교 – 화성 봉담",
+     "note": "경유지는 경기도 보도자료 기준. 노선과 정거장은 정해지지 않았다."
+    },
+    {
+     "kind": "new",
+     "line_id": "suseo-hsr-quad",
+     "section_id": "suseo-hsr-quad-1",
+     "label": "수서고속선 2복선화 · 수서 ~ 평택",
+     "before": null,
+     "after": "복선 → 2복선",
+     "note": null
+    },
+    {
+     "kind": "new",
+     "line_id": "gyeongbu-triple",
+     "section_id": "gyeongbu-triple-1",
+     "label": "경부선 3복선화 · 의왕 ~ 천안",
+     "before": null,
+     "after": "3복선으로 확충",
+     "note": null
+    },
+    {
+     "kind": "new",
+     "line_id": "gyeonggang-quad",
+     "section_id": "gyeonggang-quad-1",
+     "label": "경강선 2복선화 · 삼동 ~ 부발",
+     "before": null,
+     "after": "복선 → 2복선",
+     "note": null
+    },
+    {
+     "kind": "new",
+     "line_id": "gyeongwon-elec",
+     "section_id": "gyeongwon-elec-1",
+     "label": "경원선 전철화 · 연천 ~ 백마고지",
+     "before": null,
+     "after": "비전철 구간을 전철로",
+     "note": null
+    },
+    {
+     "kind": "new",
+     "line_id": null,
+     "section_id": null,
+     "label": "위례신사선 하남 연장",
+     "before": null,
+     "after": null,
+     "note": "국토부 제공 노선도에는 위례신사선에서 갈라져 하남감일 · 교산지구로 가는 정거장 3곳이 그려져 있다. 시점 · 종점 이름이 확인되면 구간으로 싣는다."
+    },
+    {
+     "kind": "new",
+     "line_id": null,
+     "section_id": null,
+     "label": "위례과천선 의왕 연장",
+     "before": null,
+     "after": null,
+     "note": "수립안에 사업 이름만 나와 있다. 시점 · 종점이 확인되면 구간으로 싣는다."
+    },
+    {
+     "kind": "new",
+     "line_id": null,
+     "section_id": null,
+     "label": "서울 8호선 의정부 연장",
+     "before": null,
+     "after": null,
+     "note": "수립안에 사업 이름만 나와 있다. 시점 · 종점이 확인되면 구간으로 싣는다."
+    },
+    {
+     "kind": "new",
+     "line_id": null,
+     "section_id": null,
+     "label": "고양은평선 일산 연장",
+     "before": null,
+     "after": null,
+     "note": "수립안에 사업 이름만 나와 있다. 시점 · 종점이 확인되면 구간으로 싣는다."
+    },
+    {
+     "kind": "new",
+     "line_id": null,
+     "section_id": null,
+     "label": "광명시흥선",
+     "before": null,
+     "after": null,
+     "note": "수립안에 사업 이름만 나와 있다. 시점 · 종점이 확인되면 구간으로 싣는다."
+    },
+    {
+     "kind": "new",
+     "line_id": null,
+     "section_id": null,
+     "label": "서울 2호선 신정지선 김포 연장",
+     "before": null,
+     "after": null,
+     "note": "수립안에 사업 이름만 나와 있다. 시점 · 종점이 확인되면 구간으로 싣는다."
+    },
+    {
+     "kind": "new",
+     "line_id": null,
+     "section_id": null,
+     "label": "서울 6호선 남양주 연장",
+     "before": null,
+     "after": null,
+     "note": "수립안에 사업 이름만 나와 있다. 시점 · 종점이 확인되면 구간으로 싣는다."
+    },
+    {
+     "kind": "new",
+     "line_id": null,
+     "section_id": null,
+     "label": "인천발 KTX 인천공항 연장",
+     "before": null,
+     "after": null,
+     "note": "수립안에 사업 이름만 나와 있다. 시점 · 종점이 확인되면 구간으로 싣는다."
+    },
+    {
+     "kind": "new",
+     "line_id": null,
+     "section_id": null,
+     "label": "경부선 ~ 포승평택선 연결선",
+     "before": null,
+     "after": null,
+     "note": "수립안에 사업 이름만 나와 있다. 시점 · 종점이 확인되면 구간으로 싣는다."
+    },
+    {
+     "kind": "new",
+     "line_id": null,
+     "section_id": null,
+     "label": "포승평택선 ~ 서해선 연결선",
+     "before": null,
+     "after": null,
+     "note": "수립안에 사업 이름만 나와 있다. 시점 · 종점이 확인되면 구간으로 싣는다."
+    },
+    {
+     "kind": "rename",
+     "line_id": "sinbundang-ext",
+     "section_id": "sinbundang-ext-4",
+     "label": "고양신사선",
+     "before": "신분당선 연장 · 용산 ~ 삼송 (신분당선 서북부 연장)",
+     "after": "고양신사선 — 이월 사업",
+     "note": "발표 자료 40쪽의 이월 사업이다. 발표자는 신분당선 서북부 연장을 대체하는 사업이라고 설명했다(생중계 기준). 구간은 고시 뒤 확인해 고친다."
+    },
+    {
+     "kind": "candidate",
+     "line_id": null,
+     "section_id": null,
+     "label": "추가검토 사업 18건 (수도권)",
+     "before": null,
+     "after": null,
+     "note": "신천신림선 · 위례과천선 안양 연장 · 대장홍대선 청라 연장 · 교외선 · 경인구로선 평창동 연장 · 경강선 연장 · 숭의송우선 · 신분당선 군포안산의왕 연장 · 통일로선 · 신안산선 대부도 연장 · 위례문산선 · 한반도 KTX · 인천신항선 · 위례과천선 송파 연장 · KTX 파주 연장 · 경기남부동서횡단선 · 서울 서부선 안양 연장 · 서울 3호선 양주 연장. 계획에 반영된 사업이 아니어서 노선으로 싣지 않는다."
+    }
+   ]
+  }
+ ]
+}

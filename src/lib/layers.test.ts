@@ -22,6 +22,7 @@ const ids = (state: LayerState) => visibleSections(state, FLAT).map((f) => f.sec
 describe("처음 상태", () => {
   it("기존 노선 전부 켬 · 등급 3종 켬 · 연도 상한 없음 · 미정 포함 · 고른 것 없음", () => {
     expect(createLayerState()).toEqual({
+      changedOnly: false,
       existingOff: [],
       tiers: { 1: true, 2: true, 3: true },
       yearMax: null,

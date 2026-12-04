@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { COLORS, LINE_STYLE } from "@/lib/colors";
+import { CHANGE_COLORS, CHANGE_HALO, COLORS, LINE_STYLE } from "@/lib/colors";
 import { createLayerState } from "@/lib/layers";
 import { flattenSections } from "@/lib/lines";
 import { TEST_DATA, TEST_LINES, makeSection } from "@/lib/testdata";
@@ -18,6 +18,7 @@ import {
   distanceToLinesM,
   estimateTextWidth,
   existingPathStyle,
+  haloStyleOf,
   fitPadding,
   LABEL_MIN_ZOOM,
   midpointOf,
@@ -253,7 +254,17 @@ describe("calloutText", () => {
       title: "가람선 · 공사 중",
       detail: "개통 목표 2028년 12월",
       className: "callout",
+      draft: false,
     });
+  });
+
+  it("수립안(plan_status draft) 구간이면 설명 상자에 수립안 표시를 단다 — 변경 표식과 별개", () => {
+    const draftLines = [{ ...TEST_LINES[0], sections: [{ ...TEST_LINES[0].sections[0], plan_status: "draft" as const }] }];
+    const draftSections = flattenSections(draftLines);
+    const [draftDrawable] = buildDrawables(draftSections, FEATURES, createLayerState({ selectedLineId: "garam" }));
+    expect(draftDrawable.draft).toBe(true);
+    expect(calloutText(draftDrawable).draft).toBe(true);
+    expect(garam.draft).toBe(false);
   });
 
   it("개통 목표가 없으면 미정", () => {
@@ -480,5 +491,47 @@ describe("placeStationLabels", () => {
   it("이미 차지한 자리(설명 상자)와 겹치지 않는다", () => {
     const placed = placeStationLabels([st("가나다", 1, 100, 100)], size, 12, [{ x: 105, y: 80, w: 200, h: 50 }]);
     expect(placed.get("가나다")).toBe("left");
+  });
+});
+
+describe("변경 표식 번짐 선 (F19)", () => {
+  it("표식이 없으면 번짐 선을 그리지 않는다", () => {
+    expect(haloStyleOf(null, false)).toBeNull();
+    expect(haloStyleOf(undefined, true)).toBeNull();
+  });
+
+  it("표식 색·굵기로 번짐 선을 만들고, 고른 구간이면 불투명도를 높인다", () => {
+    expect(haloStyleOf("new", false)).toEqual({
+      color: CHANGE_COLORS.new.halo,
+      weight: CHANGE_HALO.weight,
+      opacity: CHANGE_HALO.opacity,
+    });
+    expect(haloStyleOf("changed", true)).toEqual({
+      color: CHANGE_COLORS.changed.halo,
+      weight: CHANGE_HALO.weight,
+      opacity: CHANGE_HALO.selectedOpacity,
+    });
+  });
+
+  it("buildDrawables 는 구간 표식 가운데 가장 강한 것(NEW)을 싣는다", () => {
+    const marked = SECTIONS.map((flat) => {
+      if (flat.section.id === "garam-1") return { ...flat, change: "changed" as const };
+      if (flat.section.id === "garam-2") return { ...flat, change: "new" as const };
+      return flat;
+    });
+    const garam = buildDrawables(marked, FEATURES, createLayerState()).find((d) => d.key === "garam-1");
+    expect(garam?.change).toBe("changed");
+  });
+
+  it("개략 선형이면 설명 상자에 「개략」을 밝힌다", () => {
+    const text = calloutText({
+      lineName: "가람선",
+      tier: 1,
+      shared: false,
+      flats: SECTIONS.slice(0, 1),
+      totalSections: 1,
+      approx: true,
+    });
+    expect(text.detail).toContain("개략");
   });
 });
