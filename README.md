@@ -50,7 +50,7 @@ No progress percentages are shown. Only the stage is shown.
 
 ## Data principles
 
-- Current snapshot (as of 2026-12-04): 64 lines and 87 sections, of which 25 are under construction, 9 are confirmed plans and 53 are concepts. 23 sections have an opening target stated in an official document.
+- Current snapshot (as of 2026-12-04): 65 lines and 87 sections, of which 25 are under construction, 9 are confirmed plans and 53 are concepts. 23 sections have an opening target stated in an official document.
 - 13 of the concept sections come from the draft of the 5th National Rail Network Plan (public hearing on 2026-12-04, not yet finalized). They are labelled as draft, drawn as approximate lines where the route is known, and highlighted with a change banner, a change list and NEW / changed marks.
 - Each section carries its stage, opening target, source links and an as-of date. A section without a source is not included.
 - The opening target is shown only when an official document states it. Otherwise it is shown as "미정" (undecided). No estimates are made.

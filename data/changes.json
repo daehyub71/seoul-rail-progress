@@ -22,22 +22,30 @@
     {
      "title": "국토교통부 보도자료 — 제5차 국가철도망 구축계획 공청회 12월 4일 개최 (2026-12-02)",
      "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092683&lcmspage=1"
+    },
+    {
+     "title": "김포시 보도자료 — 김포-강남 30분대 진입 현실로 (2026-12-04)",
+     "url": "https://gimpo.go.kr/news/selectBbsNttView.do?bbsNo=466&key=9377&nttNo=1040005"
+    },
+    {
+     "title": "부천시 — GTX-D·E·F 노선 반영, '부천 3·4·5 프로젝트' 완성 눈앞 (2026-12-04)",
+     "url": "https://news.bucheon.go.kr/home/kor/M337742440/board.do?act=detail&deleteAt=N&idx=cb00d1a0008a85e71a41b8741facbffe2670b859b5abe13fe0fc2170b8ac3273"
     }
    ],
    "items": [
     {
      "kind": "scope",
-     "line_id": "gtx-d",
-     "section_id": "gtx-d-1",
-     "label": "GTX-D · 김포 장기 ~ 부천종합운동장",
-     "before": "서부권 광역급행철도 · 김포 장기 ~ 부천종합운동장 (제4차 계획)",
-     "after": "GTX-D 1단계의 김포 쪽 가지 · 장기 – 검단 – 계양 – 대장 – 부천종합운동장",
-     "note": "단계는 그대로(예타 통과). 노선 이름은 국토부 제공 노선도 기준이며, 사업명이 합쳐졌는지는 고시에서 확인한다."
+     "line_id": "seobu-express",
+     "section_id": "seobu-express-1",
+     "label": "서부권 광역급행철도 · 김포 장기 ~ 부천종합운동장",
+     "before": "제4차 계획의 사업 · 김포 장기 ~ 부천종합운동장 (예타 통과, 기본계획 수립을 앞둠)",
+     "after": "5차 수립안 노선도에서 GTX-D 1단계의 김포 쪽 가지와 같은 자리로 그려짐 · 장기 – 검단 – 계양 – 대장 – 부천종합운동장",
+     "note": "김포시와 부천시는 서부권 광역급행철도를 GTX-D와 따로 적는다. 두 사업의 관계는 고시에서 확인한다. 단계는 그대로다."
     },
     {
      "kind": "new",
      "line_id": "gtx-d",
-     "section_id": "gtx-d-2",
+     "section_id": "gtx-d-1",
      "label": "GTX-D · 인천공항 ~ 대장",
      "before": "제4차 계획에 없음",
      "after": "1단계 · 인천공항 – 영종 – 청라 – 가정 – 작전 – 대장",
@@ -46,7 +54,7 @@
     {
      "kind": "new",
      "line_id": "gtx-d",
-     "section_id": "gtx-d-3",
+     "section_id": "gtx-d-2",
      "label": "GTX-D · 부천종합운동장 ~ 삼성",
      "before": "제4차 계획에 없음",
      "after": "1단계 · 광명시흥 – 가산 – 신림 – 사당 – 강남 – 삼성",
@@ -55,7 +63,7 @@
     {
      "kind": "new",
      "line_id": "gtx-d",
-     "section_id": "gtx-d-4",
+     "section_id": "gtx-d-3",
      "label": "GTX-D · 삼성 ~ 교산",
      "before": "제4차 계획에 없음",
      "after": "1단계 · 삼성 – 잠실 – 강동 – 교산",
@@ -64,7 +72,7 @@
     {
      "kind": "new",
      "line_id": "gtx-d",
-     "section_id": "gtx-d-5",
+     "section_id": "gtx-d-4",
      "label": "GTX-D · 삼성 ~ 원주",
      "before": "제4차 계획에 없음",
      "after": "1단계 · 수서 – 모란 – 경기광주 – 이천 – 여주 – 원주",
@@ -73,7 +81,7 @@
     {
      "kind": "new",
      "line_id": "gtx-d",
-     "section_id": "gtx-d-6",
+     "section_id": "gtx-d-5",
      "label": "GTX-D · 교산 ~ 팔당",
      "before": "제4차 계획에 없음",
      "after": "2단계 · 교산 – 팔당",
