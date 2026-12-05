@@ -70,7 +70,14 @@ export default function RailApp({ data }: RailAppProps) {
   const attribution = (
     <>
       노선: © <a href={data.meta.osm.copyright_url}>OpenStreetMap</a> 기여자 · 데이터 기준일{" "}
-      {formatAsOf(data.meta.as_of)}
+      {formatAsOf(data.meta.as_of)} · 함께 보기:{" "}
+      <a href="https://seoul-redev-progress.50vibelog.workers.dev" target="_blank" rel="noopener noreferrer">
+        서울 정비사업 지도
+      </a>{" "}
+      ·{" "}
+      <a href="https://sudogwon-onbid-web.50vibelog.workers.dev" target="_blank" rel="noopener noreferrer">
+        공매 물건 지도
+      </a>
     </>
   );
 
