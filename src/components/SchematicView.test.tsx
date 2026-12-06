@@ -262,5 +262,17 @@ describe("SchematicView 변경 표식 (F19)", () => {
     expect(container.querySelectorAll(".sch-halo").length).toBe(0);
     expect(container.querySelectorAll("text.sch-chg").length).toBe(0);
   });
-});
 
+  it("위치 미정 노드는 점선 고리와 「위치 미정」 이름표", () => {
+    const schematic = {
+      ...TEST_SCHEMATIC,
+      nodes: TEST_SCHEMATIC.nodes.map((n) => (n.id === "나" ? { ...n, label: "나들", lines: [], undecided: true } : n)),
+    };
+    const { container } = render(
+      <SchematicView schematic={schematic} sections={sections} state={createLayerState({ selectedLineId: "garam" })} dispatch={vi.fn()} />,
+    );
+    const node = container.querySelector(".sch-node.sch-undecided");
+    expect(node).not.toBeNull();
+    expect(node).toHaveTextContent("나들 · 위치 미정");
+  });
+});

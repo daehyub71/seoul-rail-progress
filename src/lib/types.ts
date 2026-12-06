@@ -48,6 +48,13 @@ export interface Video {
 export interface NearbyStation {
   station: string;
   lines: string[];
+  /**
+   * 수립안 노선도에 이름만 있고 역 위치가 정해지지 않은 경유지(청라 등). 개략 선은 이 운영 역 좌표를
+   * 임시로 지난다. 확정 고시본 대조(T8-11) 때 실제 위치로 바꾸거나 지운다.
+   */
+  position?: "undecided";
+  /** 노선도에 적힌 이름 (position 이 있을 때만). */
+  plan_name?: string;
 }
 
 /** 구간 — 데이터와 화면의 기본 단위 (SPEC §1.2). */
@@ -225,6 +232,8 @@ export interface SchematicNode {
   lines: string[];
   /** 수도권 밖 끝점 — 가장자리에 "○○ 방면"으로 붙인다. */
   outside: boolean;
+  /** 위치 미정 경유지 노드 (노선도 이름만 있음, 자리는 임시). */
+  undecided?: boolean;
 }
 
 /** 도식 노선도의 구간 — 역 id 의 나열이다. 한 역짜리면 역 하나만 그린다. */

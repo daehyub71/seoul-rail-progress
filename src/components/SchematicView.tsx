@@ -10,7 +10,7 @@ import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointer
 import { CHANGE_MARK_BADGE } from "@/lib/changes";
 import { CHANGE_COLORS, CHANGE_HALO } from "@/lib/colors";
 import { isSectionVisible, type LayerAction, type LayerState } from "@/lib/layers";
-import { formatTargetOpen, stageName, targetYear } from "@/lib/lines";
+import { formatTargetOpen, stageName, targetYear, undecidedLabel } from "@/lib/lines";
 import {
   boundsOfNodes,
   dotColorOf,
@@ -333,7 +333,7 @@ export default function SchematicView({ schematic, sections, state, dispatch }: 
               return (
                 <g
                   key={node.id}
-                  className={`sch-node ${node.kind}${dim ? " sch-dim" : ""}`}
+                  className={`sch-node ${node.kind}${node.undecided ? " sch-undecided" : ""}${dim ? " sch-dim" : ""}`}
                   transform={`translate(${node.gx * grid} ${node.gy * grid})`}
                 >
                   <circle
@@ -359,7 +359,7 @@ export default function SchematicView({ schematic, sections, state, dispatch }: 
                       y={-6 * upp}
                       style={{ fontSize: (isEnd ? 12 : 11) * upp, strokeWidth: 3 * upp }}
                     >
-                      {node.label}
+                      {node.undecided ? undecidedLabel(node.label) : node.label}
                     </text>
                   )}
                 </g>

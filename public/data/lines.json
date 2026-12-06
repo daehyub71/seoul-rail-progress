@@ -3347,7 +3347,9 @@
               "station": "청라국제도시",
               "lines": [
                 "공항철도 1호선"
-              ]
+              ],
+              "position": "undecided",
+              "plan_name": "청라"
             }
           ],
           "research_row": 75
@@ -3647,7 +3649,9 @@
               "station": "청라국제도시",
               "lines": [
                 "공항철도 1호선"
-              ]
+              ],
+              "position": "undecided",
+              "plan_name": "청라"
             },
             {
               "station": "연신내",

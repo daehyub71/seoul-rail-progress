@@ -9,6 +9,7 @@ import type {
   GeometryKind,
   Line,
   LinesDoc,
+  NearbyStation,
   Section,
   SectionFeatureProps,
   Stage,
@@ -238,4 +239,26 @@ export function parseLinesDoc(raw: unknown): LinesDoc {
     for (const section of line.sections as unknown[]) checkSection(section, lineId, seenSections);
   }
   return raw as unknown as LinesDoc;
+}
+
+/** 위치 미정 경유지(수립안 노선도에 이름만)의 이름표 — 노선도 이름 뒤에 「위치 미정」. */
+export function undecidedLabel(planName: string): string {
+  return `${planName} · 위치 미정`;
+}
+
+/** 받침이 있으면 "으로", 없거나 ㄹ 받침이면 "로". 한글이 아닌 끝 글자는 "로". */
+export function withRo(word: string): string {
+  const code = word.charCodeAt(word.length - 1) - 0xac00;
+  if (code < 0 || code > 11171) return `${word}로`;
+  const jong = code % 28;
+  return jong === 0 || jong === 8 ? `${word}로` : `${word}으로`;
+}
+
+/**
+ * 위치 미정 경유지의 안내 한 줄. 사실만 쓴다 — 노선도에 이름만 있고, 지도의 점은 임시라는 것.
+ * @param stop 위치 미정 표식이 붙은 가까운 역 항목
+ */
+export function undecidedNote(stop: NearbyStation): string {
+  const plan = stop.plan_name ?? stop.station;
+  return `수립안 노선도에는 '${plan}'${withRo(plan).slice(plan.length)}만 나와 정확한 역 위치는 정해지지 않았습니다. 지도는 기존 ${stop.station}역 근처에 임시로 그렸습니다.`;
 }

@@ -520,6 +520,28 @@ def _nearby_at_vertices(
     return [{"station": name, "lines": sorted(names)} for name, names in grouped.items() if names]
 
 
+def _mark_undecided(
+    nearby: list[dict[str, Any]], stops: Sequence[Mapping[str, Any]], where: str
+) -> None:
+    """수립안 노선도에 이름만 있고 역 위치가 정해지지 않은 경유지에 「위치 미정」을 붙인다.
+
+    개략 선은 그 경유지를 가까운 운영 역 좌표로 임시로 지나가게 그렸다. 그 운영 역 항목에
+    position="undecided" 와 노선도에 적힌 이름(plan_name)을 단다. 새 위치 사실은 넣지 않는다.
+
+    Raises:
+        ValueError: 적은 운영 역이 nearby_stations 에 없을 때(경유 좌표가 바뀌었는지 확인해야 한다).
+    """
+    for stop in stops:
+        target = normalize_station_name(str(stop["near_station"]))
+        hit = next((item for item in nearby if item["station"] == target), None)
+        if hit is None:
+            raise ValueError(
+                f"{where}: 위치 미정 경유지의 운영 역 {stop['near_station']!r} 이 가까운 역에 없다"
+            )
+        hit["position"] = "undecided"
+        hit["plan_name"] = str(stop["plan_name"])
+
+
 def _is_single_station(row: Mapping[str, Any]) -> bool:
     """시점과 종점이 같은 역 하나인지 본다 — "…역"으로 적힌 한 이름일 때만."""
     tokens = _station_tokens(row["from"])
@@ -778,6 +800,8 @@ def build(inputs: BuildInputs, config: BuildConfig = DEFAULT_CONFIG) -> BuildRes
                 if geo_or_none is not None and kind in ("osm", "osm-partial")
                 else []
             )
+        if row.get("undecided_stops"):
+            _mark_undecided(section["nearby_stations"], row["undecided_stops"], section_id)
         section["research_row"] = n
         line["sections"].append(section)
     doc: dict[str, Any] = {"as_of": inputs.as_of, "note": _NOTE, "lines": list(lines_out.values())}

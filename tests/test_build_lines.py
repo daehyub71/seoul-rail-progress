@@ -872,3 +872,24 @@ def test_build_lines_approx_section_does_not_drop_plan_status() -> None:
     row = _approx_row(0, "가상선", "가람역", "다솔역", [[[37.0, 131.0], [37.0, 131.04]]])
     doc = build(_inputs([row]), _config()).doc
     assert lines_schema.validate(doc) == []
+
+
+def test_build_lines_undecided_stop_marks_nearby_station() -> None:
+    # 수립안 노선도에 이름만 있고 역 위치가 정해지지 않은 경유지(청라 같은 곳) — 개략 선이 지나는
+    # 운영 역 항목에 「위치 미정」 표식과 노선도 이름을 붙인다. 위치에 대한 새 사실은 넣지 않는다.
+    row = _approx_row(0, "가상선", "가람역", "다솔역", [[[37.0, 131.0], [37.0, 131.04]]])
+    row["undecided_stops"] = [{"near_station": "꼭짓점", "plan_name": "꼭지"}]
+    operating = [Station("꼭짓점역", 37.0003, 131.0, ("기존1호선",))]
+    section = _sections(build(_approx_inputs(row, operating), _config()).doc)[0]
+    assert section["nearby_stations"] == [
+        {"station": "꼭짓점", "lines": ["기존1호선"], "position": "undecided", "plan_name": "꼭지"}
+    ]
+    assert "undecided_stops" not in section
+
+
+def test_build_lines_undecided_stop_without_matching_station_raises() -> None:
+    row = _approx_row(0, "가상선", "가람역", "다솔역", [[[37.0, 131.0], [37.0, 131.04]]])
+    row["undecided_stops"] = [{"near_station": "없는역", "plan_name": "없음"}]
+    operating = [Station("꼭짓점역", 37.0003, 131.0, ("기존1호선",))]
+    with pytest.raises(ValueError):
+        build(_approx_inputs(row, operating), _config())

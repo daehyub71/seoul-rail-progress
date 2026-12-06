@@ -101,7 +101,9 @@ _SECTION_KEYS: Final[frozenset[str]] = frozenset(
 _PLAN_STATUSES: Final[tuple[str, ...]] = ("draft",)
 _SOURCE_KEYS: Final[frozenset[str]] = frozenset({"title", "url"})
 _VIDEO_KEYS: Final[frozenset[str]] = frozenset({"title", "channel", "url", "published"})
-_NEARBY_KEYS: Final[frozenset[str]] = frozenset({"station", "lines"})
+# position="undecided" + plan_name: 수립안 노선도에 이름만 있고
+# 역 위치가 정해지지 않은 경유지(청라 등)
+_NEARBY_KEYS: Final[frozenset[str]] = frozenset({"station", "lines", "position", "plan_name"})
 
 
 def tier_of(stage: int) -> int | None:
@@ -263,6 +265,13 @@ def _check_nearby_stations(section: dict[str, Any], where: str) -> list[str]:
         lines = item.get("lines")
         if not isinstance(lines, list) or not lines or not all(_is_text(x) for x in lines):
             errors.append(f"{at}: nearby_stations 의 lines 는 노선 이름 1개 이상이어야 한다")
+        if "position" in item or "plan_name" in item:
+            if item.get("position") != "undecided":
+                errors.append(f"{at}: position 은 \"undecided\" 만 쓴다")
+            if not _is_text(item.get("plan_name")):
+                errors.append(f"{at}: 위치 미정 경유지는 plan_name(노선도 이름)이 있어야 한다")
+            if section.get("plan_status") != "draft":
+                errors.append(f"{at}: 위치 미정 경유지는 수립안 구간(plan_status=draft)에만 둔다")
     return errors
 
 

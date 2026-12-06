@@ -415,7 +415,23 @@ describe("resolveStations", () => {
 
   it("고른 노선의 nearby_stations 를 운영 역 좌표와 잇고, 만나는 기존 노선을 센다", () => {
     expect(resolveStations(selected, TEST_DATA.stations.existing)).toEqual([
-      { name: "다솔", lat: 37.0, lon: 131.02, lineNames: ["1호선", "2호선"] },
+      { name: "다솔", label: "다솔", undecided: false, lat: 37.0, lon: 131.02, lineNames: ["1호선", "2호선"] },
+    ]);
+  });
+
+  it("위치 미정 경유지는 노선도 이름 + 「위치 미정」 이름표를 단다 (자리는 임시로 운영 역)", () => {
+    const marked = selected.map((d) => ({
+      ...d,
+      flats: d.flats.map((f) => ({
+        ...f,
+        section: {
+          ...f.section,
+          nearby_stations: f.section.nearby_stations.map((n) => ({ ...n, position: "undecided" as const, plan_name: "다솔들" })),
+        },
+      })),
+    }));
+    expect(resolveStations(marked, TEST_DATA.stations.existing)).toEqual([
+      { name: "다솔", label: "다솔들 · 위치 미정", undecided: true, lat: 37.0, lon: 131.02, lineNames: ["1호선", "2호선"] },
     ]);
   });
 
@@ -447,7 +463,7 @@ describe("resolveStations", () => {
       },
     ];
     expect(resolveStations(twice, TEST_DATA.stations.existing)).toEqual([
-      { name: "다솔", lat: 37.0, lon: 131.02, lineNames: ["1호선", "2호선", "수인분당선"] },
+      { name: "다솔", label: "다솔", undecided: false, lat: 37.0, lon: 131.02, lineNames: ["1호선", "2호선", "수인분당선"] },
     ]);
   });
 });

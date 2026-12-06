@@ -15,7 +15,7 @@ import {
   TIER_STYLE,
 } from "@/lib/colors";
 import { isSectionVisible, type LayerState } from "@/lib/layers";
-import { formatTargetOpen, hasGeometry, sectionIdsOfFeature, tierName } from "@/lib/lines";
+import { formatTargetOpen, hasGeometry, sectionIdsOfFeature, tierName, undecidedLabel } from "@/lib/lines";
 import type {
   ChangeMark,
   ExistingStation,
@@ -523,6 +523,10 @@ export function distanceToLinesM(lat: number, lon: number, positions: readonly (
 /** 고른 노선 가까이의 운영 역 — 이름표를 붙일 자리. */
 export interface MapStation {
   name: string;
+  /** 이름표 글자 — 위치 미정 경유지는 「노선도 이름 · 위치 미정」. */
+  label: string;
+  /** 위치 미정 경유지인지 (자리는 임시로 운영 역 좌표). */
+  undecided: boolean;
   lat: number;
   lon: number;
   /** 이 역에서 만나는 기존 노선 이름(existing.geojson 의 name). 모르는 표기는 뺀다. */
@@ -560,7 +564,9 @@ export function resolveStations(
             }
           }
           if (best === null || bestDistance > STATION_MATCH_MAX_M) continue;
-          entry = { name: best.name, lat: best.lat, lon: best.lon, lineNames: [] };
+          const undecided = nearby.position === "undecided";
+          const label = undecided ? undecidedLabel(nearby.plan_name ?? best.name) : best.name;
+          entry = { name: best.name, label, undecided, lat: best.lat, lon: best.lon, lineNames: [] };
           found.set(nearby.station, entry);
         }
         for (const csvName of nearby.lines) {

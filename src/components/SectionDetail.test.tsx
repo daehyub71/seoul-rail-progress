@@ -228,6 +228,27 @@ describe("SectionDetail", () => {
     expect(list).toHaveTextContent("없는선");
   });
 
+  it("위치 미정 경유지는 노선도 이름 · 「위치 미정」 표식 · 임시 위치 설명을 보인다", () => {
+    const line: Line = {
+      id: "ud",
+      name: "미정선",
+      videos: [],
+      sections: [
+        makeSection("ud-1", 1, null, {
+          plan_status: "draft",
+          nearby_stations: [{ station: "청라국제도시", lines: ["공항철도 1호선"], position: "undecided", plan_name: "청라" }],
+        }),
+      ],
+    };
+    setup(line, "ud-1");
+    const list = within(detail()).getByRole("list", { name: "선형 가까이에 있는 기존 역" });
+    expect(list).toHaveTextContent("청라");
+    expect(within(list).getByText("위치 미정")).toBeInTheDocument();
+    expect(detail()).toHaveTextContent(
+      "수립안 노선도에는 '청라'로만 나와 정확한 역 위치는 정해지지 않았습니다. 지도는 기존 청라국제도시역 근처에 임시로 그렸습니다.",
+    );
+  });
+
   it("가까운 기존 역이 없으면 그 영역을 그리지 않는다", () => {
     setup(GARAM, "garam-2");
     expect(within(detail()).queryByText("선형 가까이에 있는 기존 역")).not.toBeInTheDocument();

@@ -243,3 +243,45 @@ def test_schematic_norm_name_whole_name_alias_wins() -> None:
     aliases = {"다솔(남부)": "다솔 남부"}
     assert norm_name("다솔(남부)", aliases) == "다솔 남부"
     assert norm_name("다솔(북부)", aliases) == "다솔"
+
+
+def test_schematic_undecided_stop_gets_own_node_not_station_node() -> None:
+    # 위치 미정 경유지는 운영 역 노드(감마)를 쓰지 않고 노선도 이름의 따로 된 노드가 된다.
+    # 같은 운영 역을 지나는 다른 구간(a-1)은 원래 노드를 그대로 쓴다.
+    lines_doc = {
+        "as_of": "2026-11-28",
+        "lines": [
+            *LINES_DOC["lines"],
+            {
+                "id": "line-c",
+                "name": "다선",
+                "sections": [
+                    {
+                        "id": "c-1",
+                        "from": "알파",
+                        "to": "델타",
+                        "nearby_stations": [
+                            {
+                                "station": "감마",
+                                "lines": ["가선"],
+                                "position": "undecided",
+                                "plan_name": "감마들",
+                            },
+                        ],
+                    }
+                ],
+            },
+        ],
+    }
+    doc = build_schematic(lines_doc, STATIONS, HINTS)
+    assert validate_schematic(doc, lines_doc) == []
+    c1 = next(s for s in doc["sections"] if s["section_id"] == "c-1")
+    a1 = next(s for s in doc["sections"] if s["section_id"] == "a-1")
+    assert "감마" not in c1["path"]
+    assert a1["path"][-1] == "감마"
+    node = next(n for n in doc["nodes"] if n["id"] == c1["path"][1])
+    assert node["label"] == "감마들"
+    assert node["undecided"] is True
+    assert node["lines"] == []
+    gamma = next(n for n in doc["nodes"] if n["id"] == "감마")
+    assert "undecided" not in gamma

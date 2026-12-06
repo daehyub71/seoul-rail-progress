@@ -18,6 +18,7 @@ import {
   stageName,
   tierName,
   tierOf,
+  undecidedNote,
 } from "@/lib/lines";
 import type { GeometryKind, NearbyStation, Section, Stage, TierOrOpen } from "@/lib/types";
 
@@ -296,7 +297,17 @@ export default function SectionDetail({ line, sectionId, state, dispatch, news, 
                 const { known, unknown } = splitLines(station);
                 return (
                   <li key={station.station} className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="font-semibold">{station.station}</span>
+                    {station.position === "undecided" ? (
+                      <>
+                        <span className="font-semibold">{station.plan_name ?? station.station}</span>
+                        <span className="chg-badge" data-kind="draft">
+                          위치 미정
+                        </span>
+                        <span className="text-[12px] text-muted">임시로 {station.station}역 자리</span>
+                      </>
+                    ) : (
+                      <span className="font-semibold">{station.station}</span>
+                    )}
                     {known.map((name) => {
                       const on = isExistingVisible(state, name);
                       return (
@@ -329,6 +340,16 @@ export default function SectionDetail({ line, sectionId, state, dispatch, news, 
                 );
               })}
             </ul>
+            {section.nearby_stations
+              .filter((station) => station.position === "undecided")
+              .map((station) => (
+                <p
+                  key={`undecided-${station.station}`}
+                  className="m-0 mt-1.5 border-l-2 border-dashed border-[var(--new)] pl-2 text-[12px] leading-relaxed"
+                >
+                  {undecidedNote(station)}
+                </p>
+              ))}
             <p className="m-0 mt-1.5 text-[11.5px] text-muted">
               선형에서 가까운 운영 역입니다. 환승역으로 확정된 것은 아닙니다. 노선 이름을 누르면 지도에 그 노선을
               켭니다.

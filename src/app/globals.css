@@ -237,6 +237,8 @@ a { color: inherit; }
   box-shadow: none;
 }
 .leaflet-tooltip.pill.new { background: var(--amber-pale); }
+/* 위치 미정 경유지 (수립안 노선도에 이름만) — 수립안 표식과 같은 점선 · 청록 */
+.leaflet-tooltip.pill.undecided { background: var(--map); color: var(--new); border: 1px dashed var(--new); }
 
 /* 가까운 기존 역 · 점 구간 표식 (Leaflet divIcon) — 흰 점, 고리는 여러 노선과 만남, 점 구간은 등급 모양 고리 */
 .stn-hit { background: transparent; border: 0; }
@@ -276,6 +278,8 @@ a { color: inherit; }
 .leaflet-tooltip.callout.idea { border-style: dotted; border-color: var(--amber-pale); }
 .leaflet-tooltip.callout b { display: block; font-size: 14px; }
 .leaflet-tooltip.callout span { color: var(--muted); font-size: 12px; }
+/* 위치 미정 경유지 안내 — 줄을 나눠 좁게 (긴 한 줄로 지도를 가리지 않게) */
+.leaflet-tooltip.callout.station-box .undecided-note { display: block; max-width: 240px; white-space: normal; color: var(--new); margin-bottom: 2px; }
 
 /* 지도 구간 가운데의 작은 연도 표식 (F13) */
 .leaflet-tooltip.year-mark {
@@ -395,6 +399,8 @@ a { color: inherit; }
 /* 역 — 끝점은 큰 고리와 이름, 만나는 역은 작은 고리 */
 .sch-ring { fill: var(--map); stroke: var(--ink); stroke-width: 2; }
 .sch-node.meet .sch-ring { stroke: var(--muted); stroke-width: 1.5; }
+.sch-node.sch-undecided .sch-ring { stroke: var(--new); stroke-dasharray: 2 2; }
+.sch-node.sch-undecided .sch-label { fill: var(--new); }
 .sch-label {
   fill: var(--ink);
   font-family: var(--sans);

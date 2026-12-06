@@ -253,6 +253,35 @@ class _Layout:
         }
         return key
 
+    def undecided_node(self, plan_name: str, near_station: str) -> str | None:
+        """위치 미정 경유지의 노드 — 운영 역 노드와 따로 둔다.
+
+        같은 역을 지나는 다른 구간과 섞지 않는다.
+
+        자리는 개략 선이 임시로 지나는 운영 역 근처 빈 칸.
+        이름표는 노선도 이름, 만나는 노선은 없다.
+        """
+        key = f"{plan_name} (위치 미정)"
+        if key in self.nodes:
+            return key
+        entry = self.index.get(norm_name(near_station, self.aliases))
+        if entry is None:
+            return None
+        x, y, outside = project(entry.lat, entry.lon)
+        cell = self.fixed[key] if key in self.fixed else place(x, y, self.taken)
+        self.taken.add(cell)
+        self.nodes[key] = {
+            "id": key,
+            "label": plan_name,
+            "gx": cell[0],
+            "gy": cell[1],
+            "kind": "meet",
+            "lines": [],
+            "outside": outside,
+            "undecided": True,
+        }
+        return key
+
     def cell_of(self, node_id: str) -> Cell:
         """노드의 격자 칸."""
         node = self.nodes[node_id]
@@ -277,6 +306,13 @@ def _section_path(
     mids: list[tuple[int, str]] = []
     seen: set[str] = set()
     for near in section.get("nearby_stations", []):
+        if near.get("position") == "undecided":
+            mid = layout.undecided_node(str(near["plan_name"]), near["station"])
+            if mid is not None and mid not in seen:
+                seen.add(mid)
+                mx, my = layout.cell_of(mid)
+                mids.append(((mx - ax) ** 2 + (my - ay) ** 2, mid))
+            continue
         key = norm_name(near["station"], aliases)
         if key in (a, b) or key not in layout.index or key in seen:
             continue

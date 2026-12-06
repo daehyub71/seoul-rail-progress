@@ -185,7 +185,7 @@ function MapLayers({ sections, sectionFeatures, existing, stations, state, dispa
   // 역 이름표 — 여러 기존 노선과 만나는 역이 먼저 자리를 잡고, 겹치면 숨긴다.
   const labelSides = placeStationLabels(
     selectedStations.map((station) => ({
-      name: station.name,
+      name: station.label,
       lineCount: station.lineNames.length,
       point: map.latLngToContainerPoint([station.lat, station.lon]),
     })),
@@ -286,12 +286,12 @@ function MapLayers({ sections, sectionFeatures, existing, stations, state, dispa
       {/* 고른 노선 가까이의 운영 역 — 흰 점, 여러 기존 노선과 만나면 주황 고리. 누르면 만나는 노선을 켠다. */}
       {selectedStations.map((station) => {
         const ring = station.lineNames.length >= 2;
-        const side = labelSides.get(station.name) ?? null;
+        const side = labelSides.get(station.label) ?? null;
         return (
           <Marker
             key={`station-${station.name}-${side}`}
             position={[station.lat, station.lon]}
-            icon={stationIcon(station.name, ring)}
+            icon={stationIcon(station.label, ring)}
             eventHandlers={onPress(() => pressStation(station))}
           >
             {side !== null && (
@@ -299,9 +299,9 @@ function MapLayers({ sections, sectionFeatures, existing, stations, state, dispa
                 permanent
                 direction={side}
                 offset={[side === "right" ? STATION_LABEL_GAP : -STATION_LABEL_GAP, 0]}
-                className="pill"
+                className={station.undecided ? "pill undecided" : "pill"}
               >
-                {station.name}
+                {station.label}
               </Tooltip>
             )}
           </Marker>
@@ -310,7 +310,12 @@ function MapLayers({ sections, sectionFeatures, existing, stations, state, dispa
       {opened !== null && (
         <Anchor key={`station-box-${opened.name}`} at={[opened.lat, opened.lon]}>
           <Tooltip permanent direction="top" offset={[0, -12]} className="callout station-box">
-            <b>{opened.name}</b>
+            <b>{opened.label}</b>
+            {opened.undecided && (
+              <span className="undecided-note">
+                수립안 노선도에 이름만 있고 역 위치는 정해지지 않았습니다. 점은 기존 {opened.name}역 자리에 임시로 그렸습니다.
+              </span>
+            )}
             <span>
               {opened.lineNames.length > 0
                 ? `만나는 노선 ${opened.lineNames.join(" · ")} — 지도에 켰습니다`

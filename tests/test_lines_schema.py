@@ -511,3 +511,38 @@ def test_lines_schema_approx_needs_exactly_one_feature() -> None:
     empty = {"type": "FeatureCollection", "features": []}
     assert lines_schema.validate_section_features(doc, empty) != []
     assert lines_schema.validate_section_features(doc, two) != []
+
+
+def _draft_approx(**nearby_over: object) -> dict[str, Any]:
+    item: dict[str, Any] = {"station": "청라국제도시", "lines": ["공항철도 1호선"]}
+    item.update(nearby_over)
+    return _section(
+        geometry_kind="approx",
+        plan_status="draft",
+        stage=1,
+        target_open=None,
+        nearby_stations=[item],
+    )
+
+
+def test_lines_schema_undecided_nearby_ok() -> None:
+    doc = _doc(_draft_approx(position="undecided", plan_name="청라"))
+    assert validate(doc) == []
+
+
+def test_lines_schema_undecided_needs_plan_name() -> None:
+    assert _has(validate(_doc(_draft_approx(position="undecided"))), "plan_name")
+
+
+def test_lines_schema_position_only_undecided() -> None:
+    assert _has(validate(_doc(_draft_approx(position="fixed", plan_name="청라"))), "position")
+
+
+def test_lines_schema_plan_name_needs_undecided() -> None:
+    assert _has(validate(_doc(_draft_approx(plan_name="청라"))), "position")
+
+
+def test_lines_schema_undecided_only_in_draft_section() -> None:
+    section = _draft_approx(position="undecided", plan_name="청라")
+    del section["plan_status"]
+    assert _has(validate(_doc(section)), "수립안")
