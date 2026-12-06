@@ -757,6 +757,18 @@ def test_build_lines_real_data_geometry_kinds() -> None:
     assert types["gtx-b-1"] == "MultiLineString"
 
 
+@pytest.mark.skipif(not CSV.exists(), reason="운영 역 CSV(../basic_data2)가 없다")
+def test_build_lines_real_data_gtx_f_south_passes_suwon() -> None:
+    # 국토부 제공 노선도(2026-12-04): GTX-F 2단계 남쪽은 오목천 – 수원 – 동탄 – 기흥 순이다.
+    # 개략 선이 수원을 건너뛰어 지도에서 빠졌던 것을 고정한다(유튜브 댓글 지적, 2026-12-06).
+    # 동탄은 운영 역 CSV 에 없어 nearby_stations 로는 볼 수 없다(꼭짓점으로만 지난다).
+    doc = json.loads((REPO / "data" / "lines.json").read_text(encoding="utf-8"))
+    section = next(s for s in _sections(doc) if s["id"] == "gtx-f-2")
+    names = [n["station"] for n in section["nearby_stations"]]
+    assert "수원" in names
+    assert names.index("오목천") < names.index("수원") < names.index("기흥")
+
+
 def test_build_lines_default_links_point_to_known_slugs() -> None:
     for row, link in DEFAULT_CONFIG.links.items():
         assert link.line in DEFAULT_CONFIG.slugs, row
