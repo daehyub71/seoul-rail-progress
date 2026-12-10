@@ -7,6 +7,18 @@
       "name": "GTX-A",
       "videos": [
         {
+          "title": "GTX-A 삼성역 개통은 언제?",
+          "channel": "정론직설TV",
+          "url": "https://www.youtube.com/watch?v=TctnrY4CSjo",
+          "published": "2026-12-09"
+        },
+        {
+          "title": "GTX-A 어떻게 지었을까 | 땅속 50m 대심도 터널 공법",
+          "channel": "레서판다건축경제학",
+          "url": "https://www.youtube.com/watch?v=ERwdwkw8-Jw",
+          "published": "2026-11-13"
+        },
+        {
           "title": "감사원이 5년 전 예언한 GTX-A 두 토막",
           "channel": "째깍 타임머신",
           "url": "https://www.youtube.com/watch?v=ThbwPRwGzyc",
@@ -23,18 +35,6 @@
           "channel": "개발현장 리포트",
           "url": "https://www.youtube.com/watch?v=ULkphZmDh08",
           "published": "2026-11-18"
-        },
-        {
-          "title": "GTX-A·B·C 1기 진짜 개통 타임라인 지도 총정리｜2028년은 왜 사라졌나? 트리플 환승 거점 TOP 5",
-          "channel": "그래프와 숫자로 보는 경제",
-          "url": "https://www.youtube.com/watch?v=3yNgcmd70ec",
-          "published": "2026-12-01"
-        },
-        {
-          "title": "GTX-A 서울역~수서 2027년 상반기로…철근 2,570개, 손실 보전금 750억",
-          "channel": "우리네 복덕방",
-          "url": "https://www.youtube.com/watch?v=VojK7OtNW2I",
-          "published": "2026-11-19"
         }
       ],
       "sections": [
@@ -166,6 +166,12 @@
       "name": "GTX-B",
       "videos": [
         {
+          "title": "[5분 자유발언] 김미주 의원 \"안전진단 중인 고척돔, 바로 옆 GTX-B 굴착? 환기구 공사 부지 사용료 3억 6천만원 감면해준 서울시, 안전은 ‘나 몰라라’?\"",
+          "channel": "서울시의회",
+          "url": "https://www.youtube.com/watch?v=xfzj8sBtjP4",
+          "published": "2026-11-24"
+        },
+        {
           "title": "GTX-B 인천대입구역 공사현장 밤산책 🚧 회차구간부터 수직구 메인 공사까지 [4K]",
           "channel": "원화채굴중입니다",
           "url": "https://www.youtube.com/watch?v=NQ7yR2rnJZs",
@@ -194,12 +200,6 @@
           "channel": "부동산가이드",
           "url": "https://www.youtube.com/watch?v=i5NhIn_l_cg",
           "published": "2026-11-11"
-        },
-        {
-          "title": "GTX-A·B·C 1기 진짜 개통 타임라인 지도 총정리｜2028년은 왜 사라졌나? 트리플 환승 거점 TOP 5",
-          "channel": "그래프와 숫자로 보는 경제",
-          "url": "https://www.youtube.com/watch?v=3yNgcmd70ec",
-          "published": "2026-12-01"
         }
       ],
       "sections": [
@@ -971,6 +971,12 @@
       "id": "wirye",
       "name": "위례선",
       "videos": [
+        {
+          "title": "위례선 트램 개통 지연 '수도권 트램 안 되는 이유'",
+          "channel": "뉴브NEWVE",
+          "url": "https://www.youtube.com/watch?v=QKm4y5ThEDk",
+          "published": "2026-11-10"
+        },
         {
           "title": "먼지 쌓여가는 위례 트램…내년 상반기 개통도 미지수 [MBN 뉴스7]",
           "channel": "MBN News",
