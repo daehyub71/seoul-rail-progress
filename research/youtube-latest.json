@@ -1,6 +1,18 @@
 {
   "gtx-a": [
     {
+      "title": "GTX-A 삼성역 철근 누락 총정리, 2027년 무정차·2028년 완전 개통 가능할까?",
+      "channel": "ToToMong",
+      "url": "https://www.youtube.com/watch?v=QQ3ot6e0kyo",
+      "published": "2026-12-13"
+    },
+    {
+      "title": "영동대로 지하 1.7조 공사, 6번 유찰되고 결국 5년이 밀린 이유",
+      "channel": "신비한 건축사전",
+      "url": "https://www.youtube.com/watch?v=bTdQSgOhH5Y",
+      "published": "2026-12-13"
+    },
+    {
       "title": "GTX-A 삼성역 무정차 통과 지연, 기둥 보강 공사와 개통 일정 정리 (2026.11)",
       "channel": "개발현장 리포트",
       "url": "https://www.youtube.com/watch?v=ULkphZmDh08",
@@ -23,21 +35,15 @@
       "channel": "우리네 복덕방",
       "url": "https://www.youtube.com/watch?v=VojK7OtNW2I",
       "published": "2026-11-19"
-    },
-    {
-      "title": "GTX-A 삼성역 개통은 언제?",
-      "channel": "정론직설TV",
-      "url": "https://www.youtube.com/watch?v=TctnrY4CSjo",
-      "published": "2026-12-09"
-    },
-    {
-      "title": "GTX-A 어떻게 지었을까 | 땅속 50m 대심도 터널 공법",
-      "channel": "레서판다건축경제학",
-      "url": "https://www.youtube.com/watch?v=ERwdwkw8-Jw",
-      "published": "2026-11-13"
     }
   ],
   "gtx-b": [
+    {
+      "title": "GTX-A·B·C 1기 진짜 개통 타임라인 지도 총정리｜2028년은 왜 사라졌나? 트리플 환승 거점 TOP 5",
+      "channel": "그래프와 숫자로 보는 경제",
+      "url": "https://www.youtube.com/watch?v=3yNgcmd70ec",
+      "published": "2026-12-01"
+    },
     {
       "title": "GTX-B 마석에서 끝날까? 가평 연장의 갈림길",
       "channel": "경제를 캐다",
@@ -67,15 +73,15 @@
       "channel": "거북이지도",
       "url": "https://www.youtube.com/watch?v=GEqLtOQe2lg",
       "published": "2026-11-28"
-    },
-    {
-      "title": "인천대입구역 GTX-B 공사 현장 모습",
-      "channel": "우리 동네 복덕방",
-      "url": "https://www.youtube.com/watch?v=JIYIJUaKuzU",
-      "published": "2026-11-19"
     }
   ],
   "gtx-c": [
+    {
+      "title": "영동대로 지하 1.7조 공사, 6번 유찰되고 결국 5년이 밀린 이유",
+      "channel": "신비한 건축사전",
+      "url": "https://www.youtube.com/watch?v=bTdQSgOhH5Y",
+      "published": "2026-12-13"
+    },
     {
       "title": "착공식만 하고 2년 넘게 멈췄던 GTX C, 개통 일정과 역세권 집값은 어떻게 될까?",
       "channel": "부동산백반",
@@ -105,12 +111,6 @@
       "channel": "인덕원서박사의 똑똑한 부동산세상",
       "url": "https://www.youtube.com/watch?v=jeCKpw7uy44",
       "published": "2026-11-20"
-    },
-    {
-      "title": "GTX-A·B·C 1기 진짜 개통 타임라인 지도 총정리｜2028년은 왜 사라졌나? 트리플 환승 거점 TOP 5",
-      "channel": "그래프와 숫자로 보는 경제",
-      "url": "https://www.youtube.com/watch?v=3yNgcmd70ec",
-      "published": "2026-12-01"
     }
   ],
   "sinansan": [
@@ -191,6 +191,12 @@
   ],
   "dongbuk": [
     {
+      "title": "공정률 80%넘긴 동북선 은행사거리역 직접 가보니?",
+      "channel": "레일지기",
+      "url": "https://www.youtube.com/watch?v=bb0S5-3vlr8",
+      "published": "2026-11-24"
+    },
+    {
       "title": "동북선 은행사거리, 81% 지었는데 2년 넘게 밀렸다… 정거장 옆 집값은 먼저 움직였다",
       "channel": "경제저격수",
       "url": "https://www.youtube.com/watch?v=LC5DNV8a7Ss",
@@ -219,15 +225,15 @@
       "channel": "방구석 세계탐사",
       "url": "https://www.youtube.com/watch?v=kU-7hLmZqHk",
       "published": "2026-11-17"
-    },
-    {
-      "title": "동북선 경전철 2028년 8월로 개통 재연기! 공사 지연 이유와 수혜 지역 최종 점검\"",
-      "channel": "부동산알라딘",
-      "url": "https://www.youtube.com/watch?v=LPGvf4AanJQ",
-      "published": "2026-11-07"
     }
   ],
   "wirye": [
+    {
+      "title": "위례 트램, 97% 다 지어놓고도 못 달리는 진짜 이유",
+      "channel": "갈아탈ZIP",
+      "url": "https://www.youtube.com/watch?v=QkAfXMbqTt8",
+      "published": "2026-12-05"
+    },
     {
       "title": "위례선 트램, 공사 97%인데 개통 날짜는 왜 미정일까",
       "channel": "트래커",
@@ -257,15 +263,15 @@
       "channel": "여행몬",
       "url": "https://www.youtube.com/watch?v=si0COQ7tCX8",
       "published": "2026-12-01"
-    },
-    {
-      "title": "\"3000억 애물단지 됐다\" 다 지어놓고 2028년 개통설까지 터진 위례 트램ㅣ현장의온도",
-      "channel": "땅집고",
-      "url": "https://www.youtube.com/watch?v=tS6UIbx0HMc",
-      "published": "2026-11-30"
     }
   ],
   "daejang-hongdae": [
+    {
+      "title": "대장홍대선 진짜 수혜지는 어디? 12개 역 총정리",
+      "channel": "우리네 복덕방",
+      "url": "https://www.youtube.com/watch?v=yxLAL1uuyg4",
+      "published": "2026-12-10"
+    },
     {
       "title": "`대장홍대선 2031년 개통, 그때까지 출근길은? 부천 오정구 교통 현실 | 오정구 리포트 2편`",
       "channel": "구름여행자",
@@ -295,15 +301,15 @@
       "channel": "뉴브NEWVE",
       "url": "https://www.youtube.com/watch?v=JJPZZUYbS9s",
       "published": "2026-11-26"
-    },
-    {
-      "title": "대장홍대선 청라연장 탈락 확정? 12월 4일 공청회 전 반드시 알아야 할 사실 #Shorts",
-      "channel": "굿모닝재무플러스",
-      "url": "https://www.youtube.com/watch?v=ohqKcI2tttc",
-      "published": "2026-12-03"
     }
   ],
   "dongtan-indeogwon": [
+    {
+      "title": "GTX-C·인덕원동탄선·동탄 트램, 셋 다 '착공'인데 왜 속도가 다를까?",
+      "channel": "도면 너머 세상",
+      "url": "https://www.youtube.com/watch?v=uSkWW4ZUSBM",
+      "published": "2026-12-10"
+    },
     {
       "title": "화성 동탄2, 동탄역 옆 땅과 2030년 | 6단계 어디까지 왔나",
       "channel": "경기남부개발계획",
@@ -333,12 +339,6 @@
       "channel": "경기남부개발계획",
       "url": "https://www.youtube.com/watch?v=XzX3wnMVIQc",
       "published": "2026-11-05"
-    },
-    {
-      "title": "동탄인덕원선 공정률 19.9%, 언제 탈 수 있나 | [동탄인덕원선]",
-      "channel": "경기남부개발계획",
-      "url": "https://www.youtube.com/watch?v=bIL7dnu78H8",
-      "published": "2026-11-04"
     }
   ],
   "wolgot-pangyo": [
@@ -381,6 +381,12 @@
   ],
   "line7-ext": [
     {
+      "title": "“서울7호선 청라연장 공기 5개월 단축”… 주민 공청회 [인천]",
+      "channel": "B tv 뉴스",
+      "url": "https://www.youtube.com/watch?v=01HTkw3mVig",
+      "published": "2026-11-19"
+    },
+    {
       "title": "7호선 청라 연장 지연…이달 중 대책 발표 [인천]",
       "channel": "B tv 뉴스",
       "url": "https://www.youtube.com/watch?v=KzCvaWf_D3s",
@@ -409,15 +415,15 @@
       "channel": "SBS 뉴스",
       "url": "https://www.youtube.com/watch?v=UXluplqM4zc",
       "published": "2026-11-13"
-    },
-    {
-      "title": "청라 7호선 개통 앞당긴다지만…추가 비용 1천억 원대 [인천]",
-      "channel": "B tv 뉴스",
-      "url": "https://www.youtube.com/watch?v=ax6fx9iCzeQ",
-      "published": "2026-11-23"
     }
   ],
   "line9-ext": [
+    {
+      "title": "9호선(남양주)·3호선(하남)·대장홍대선 서울 직결 노선도 총정리｜이미 착공한 1순위부터 3년 공백기까지",
+      "channel": "그래프와 숫자로 보는 경제",
+      "url": "https://www.youtube.com/watch?v=PoJAl1ur7VY",
+      "published": "2026-12-05"
+    },
     {
       "title": "우리 동네 새 지하철, 진짜 공사 중일까? 노선 8개의 지도·역·환승 한눈에 | 2026년 12월호",
       "channel": "백발개발자의 바이브코딩",
@@ -447,15 +453,15 @@
       "channel": "지식펌프",
       "url": "https://www.youtube.com/watch?v=o4rNpsIwgDM",
       "published": "2026-10-29"
-    },
-    {
-      "title": "미사 9호선 연장, 2031년 개통한다더니… 아직 남은 문제가 있다?",
-      "channel": "우리동네 개발지도",
-      "url": "https://www.youtube.com/watch?v=Rs78ZyWGhug",
-      "published": "2026-10-20"
     }
   ],
   "sinbundang-ext": [
+    {
+      "title": "꽃노선 : 신분당선, 연장 어디까지 될까요?(제5차국가철도망 포함)",
+      "channel": "싸부TV",
+      "url": "https://www.youtube.com/watch?v=b5iE2_rTy7s",
+      "published": "2026-11-19"
+    },
     {
       "title": "제5차 국가철도망에서 봉담 신분당선은 이월, 경기남부광역철도는 신규입니다. 이월은 밀렸다는 뜻일까요?",
       "channel": "부동산 굿즈 & 경매 투자",
@@ -485,12 +491,6 @@
       "channel": "부동산 요긴남",
       "url": "https://www.youtube.com/watch?v=lKFyr5dvK2Y",
       "published": "2026-11-17"
-    },
-    {
-      "title": "신분당선은 왜 한강을 못 건너나 — 용산·삼송 연장 현황 #shorts",
-      "channel": "집트너 GIPTner",
-      "url": "https://www.youtube.com/watch?v=4yoojrrCXG8",
-      "published": "2026-12-08"
     }
   ],
   "ui-sinseol-ext": [
@@ -597,6 +597,24 @@
   ],
   "incheon-ktx": [
     {
+      "title": "올해 마지막 시리즈 1탄 / 초지역 생생한 현장",
+      "channel": "레일지기",
+      "url": "https://www.youtube.com/watch?v=egVTqgA4vio",
+      "published": "2026-12-03"
+    },
+    {
+      "title": "20261201 수인선 KTX산천 시운전",
+      "channel": "steamloco",
+      "url": "https://www.youtube.com/watch?v=me40gqX869s",
+      "published": "2026-12-01"
+    },
+    {
+      "title": "인천발 KTX, 송도역에 열차는 들어왔는데 아직 아무도 못 타는 이유",
+      "channel": "방구석 세계탐사",
+      "url": "https://www.youtube.com/watch?v=_YJbhxFCv3w",
+      "published": "2026-11-21"
+    },
+    {
       "title": "86% 짓고 네 번 밀린 인천 KTX, 307만 시민 발 묶인 선로 포화의 함정",
       "channel": "지도의 속사정",
       "url": "https://www.youtube.com/watch?v=EFzO5A3wGMg",
@@ -613,24 +631,6 @@
       "channel": "경기남부개발계획",
       "url": "https://www.youtube.com/watch?v=SydbHQUgfRY",
       "published": "2026-11-12"
-    },
-    {
-      "title": "[철도투데이] 결국 연내 개통 못한 인천발KTX, 2027년 상반기까지 지연",
-      "channel": "인투TV",
-      "url": "https://www.youtube.com/watch?v=WMAEPerdoJM",
-      "published": "2026-12-10"
-    },
-    {
-      "title": "인천발 KTX는 왜 아직 탈 수 없을까",
-      "channel": "터무니",
-      "url": "https://www.youtube.com/watch?v=S7_pUjzZFb0",
-      "published": "2026-12-08"
-    },
-    {
-      "title": "인천 송도역 KTX 개통 지연- DJI AIR3s",
-      "channel": "콩이네집",
-      "url": "https://www.youtube.com/watch?v=-LECb8CZIO0",
-      "published": "2026-11-15"
     }
   ],
   "suwon-ktx": [
@@ -673,6 +673,12 @@
   ],
   "gyeongbu-hsr-quad": [
     {
+      "title": "제5차 국가철도망 반영, 동탄 실수요자가 알아야 할 3가지",
+      "channel": "미세스머니",
+      "url": "https://www.youtube.com/watch?v=jeHcAfY7K_I",
+      "published": "2026-12-05"
+    },
+    {
       "title": "3조 7천억 KTX 지하터널, 오송역 때문에 열차가 줄어드는 함정",
       "channel": "지도의 속사정",
       "url": "https://www.youtube.com/watch?v=A7nQr3KX8H4",
@@ -701,12 +707,6 @@
       "channel": "미도구리 더홍 Midoguri The Hong",
       "url": "https://www.youtube.com/watch?v=sT2Kp9fhHKk",
       "published": "2026-06-03"
-    },
-    {
-      "title": "[4K 60fps] 20260414 085937 경부고속선 평택~오송 2복선화 공사현황 관찰",
-      "channel": "철도채널",
-      "url": "https://www.youtube.com/watch?v=sTYEFixe10s",
-      "published": "2026-04-25"
     }
   ]
 }
