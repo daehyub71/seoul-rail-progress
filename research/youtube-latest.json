@@ -1,6 +1,12 @@
 {
   "gtx-a": [
     {
+      "title": "GTX-A 서울역~수서 연결 총정리｜2027년 전 구간 개통, 삼성역 정차는 언제?",
+      "channel": "ToToMong",
+      "url": "https://www.youtube.com/watch?v=QXNfPjG0wg4",
+      "published": "2026-12-11"
+    },
+    {
       "title": "[궁금한 건축] GTX-A는 왜 아직 삼성역을 지나가지 못할까? 삼성역 부실공사",
       "channel": "궁금한 건축",
       "url": "https://www.youtube.com/watch?v=lVGomsCLjAw",
@@ -29,15 +35,21 @@
       "channel": "ToToMong",
       "url": "https://www.youtube.com/watch?v=QQ3ot6e0kyo",
       "published": "2026-12-13"
-    },
-    {
-      "title": "영동대로 지하 1.7조 공사, 6번 유찰되고 결국 5년이 밀린 이유",
-      "channel": "신비한 건축사전",
-      "url": "https://www.youtube.com/watch?v=bTdQSgOhH5Y",
-      "published": "2026-12-13"
     }
   ],
   "gtx-b": [
+    {
+      "title": "GTX-B 노선 총정리｜송도~마석 노선도·공정률, 2031년 개통 가능할까?",
+      "channel": "ToToMong",
+      "url": "https://www.youtube.com/watch?v=36drCHPlSpI",
+      "published": "2026-12-17"
+    },
+    {
+      "title": "GTX-B '착공'했다는데, 어느 착공일까 — 다섯 가지 날짜",
+      "channel": "트래커",
+      "url": "https://www.youtube.com/watch?v=hJp-U-bvEj8",
+      "published": "2026-12-02"
+    },
     {
       "title": "GTX-B 인천대입구역 공사현장 밤산책 🚧 회차구간부터 수직구 메인 공사까지 [4K]",
       "channel": "원화채굴중입니다",
@@ -61,21 +73,21 @@
       "channel": "우리 동네 복덕방",
       "url": "https://www.youtube.com/watch?v=JIYIJUaKuzU",
       "published": "2026-11-19"
-    },
-    {
-      "title": "GTX-A·B·C 1기 진짜 개통 타임라인 지도 총정리｜2028년은 왜 사라졌나? 트리플 환승 거점 TOP 5",
-      "channel": "그래프와 숫자로 보는 경제",
-      "url": "https://www.youtube.com/watch?v=3yNgcmd70ec",
-      "published": "2026-12-01"
-    },
-    {
-      "title": "GTX-B 마석에서 끝날까? 가평 연장의 갈림길",
-      "channel": "경제를 캐다",
-      "url": "https://www.youtube.com/watch?v=ccysjcZ13NM",
-      "published": "2026-11-14"
     }
   ],
   "gtx-c": [
+    {
+      "title": "착공식만 하고 2년 넘게 멈췄던 GTX C, 개통 일정과 역세권 집값은 어떻게 될까?",
+      "channel": "부동산백반",
+      "url": "https://www.youtube.com/watch?v=yZSROOQr_Xw",
+      "published": "2026-12-10"
+    },
+    {
+      "title": "영동대로 지하 1.7조 공사, 6번 유찰되고 결국 5년이 밀린 이유",
+      "channel": "신비한 건축사전",
+      "url": "https://www.youtube.com/watch?v=bTdQSgOhH5Y",
+      "published": "2026-12-13"
+    },
     {
       "title": "GTX-C 착공 2년 8개월 만에 첫 삽…2031년 개통, 정말 지켜질까 (덕정~삼성~수원)",
       "channel": "정론직설TV",
@@ -99,18 +111,6 @@
       "channel": "인덕원서박사의 똑똑한 부동산세상",
       "url": "https://www.youtube.com/watch?v=jeCKpw7uy44",
       "published": "2026-11-20"
-    },
-    {
-      "title": "GTX A~F 지금 어디까지 왔나｜A 운행 · B·C 공사 · D·E·F 계획안",
-      "channel": "성남재개발 더스카이 공인중개",
-      "url": "https://www.youtube.com/watch?v=WGN8gebdrxs",
-      "published": "2026-12-13"
-    },
-    {
-      "title": "GTX-A·B·C 1기 진짜 개통 타임라인 지도 총정리｜2028년은 왜 사라졌나? 트리플 환승 거점 TOP 5",
-      "channel": "그래프와 숫자로 보는 경제",
-      "url": "https://www.youtube.com/watch?v=3yNgcmd70ec",
-      "published": "2026-12-01"
     }
   ],
   "sinansan": [
@@ -229,6 +229,18 @@
   ],
   "wirye": [
     {
+      "title": "위례선 트램 총정리｜노선도·정차역·개통 시기, 수혜 아파트는 어디일까?",
+      "channel": "ToToMong",
+      "url": "https://www.youtube.com/watch?v=msnsORwpr0Q",
+      "published": "2026-12-17"
+    },
+    {
+      "title": "전선 없이 달리는 위례선 트램, 왜 아직 못 탈까?",
+      "channel": "Headline",
+      "url": "https://www.youtube.com/watch?v=4ZZxS0pKG10",
+      "published": "2026-11-23"
+    },
+    {
       "title": "\"3000억 애물단지 됐다\" 다 지어놓고 2028년 개통설까지 터진 위례 트램ㅣ현장의온도",
       "channel": "땅집고",
       "url": "https://www.youtube.com/watch?v=tS6UIbx0HMc",
@@ -251,21 +263,15 @@
       "channel": "갈아탈ZIP",
       "url": "https://www.youtube.com/watch?v=QkAfXMbqTt8",
       "published": "2026-12-05"
-    },
-    {
-      "title": "위례선 트램, 공사 97%인데 개통 날짜는 왜 미정일까",
-      "channel": "트래커",
-      "url": "https://www.youtube.com/watch?v=mEy2UjIt2_Y",
-      "published": "2026-11-27"
-    },
-    {
-      "title": "위례 트램은 왜 97% 짓고도 못 달릴까?",
-      "channel": "숨은 건축",
-      "url": "https://www.youtube.com/watch?v=KYkcy9OPntA",
-      "published": "2026-11-21"
     }
   ],
   "daejang-hongdae": [
+    {
+      "title": "대장홍대선·GTX-D·GTX-E, 왜 다 부천 대장으로 모일까 | 부천 미래 교통망 지도 (12.4 철도망·12.8 광역교통 계획안 반영)",
+      "channel": "3D로보는세상",
+      "url": "https://www.youtube.com/watch?v=p9eJO-LEMMM",
+      "published": "2026-12-16"
+    },
     {
       "title": "대장홍대선 부천→홍대 27분, 언제 타나…착공 1년 그 후",
       "channel": "정론직설TV",
@@ -295,12 +301,6 @@
       "channel": "황금부동산의 비밀노트",
       "url": "https://www.youtube.com/watch?v=f1I7H7_Tzcw",
       "published": "2026-11-23"
-    },
-    {
-      "title": "9호선(남양주)·3호선(하남)·대장홍대선 서울 직결 노선도 총정리｜이미 착공한 1순위부터 3년 공백기까지",
-      "channel": "그래프와 숫자로 보는 경제",
-      "url": "https://www.youtube.com/watch?v=PoJAl1ur7VY",
-      "published": "2026-12-05"
     }
   ],
   "dongtan-indeogwon": [
@@ -381,6 +381,12 @@
   ],
   "line7-ext": [
     {
+      "title": "“청라 7호선 연장, 이 때 반드시 끝낸다!” 인천시, 2028년 9월 완공 선언!",
+      "channel": "경인방송",
+      "url": "https://www.youtube.com/watch?v=bqrneTQo1x0",
+      "published": "2026-12-17"
+    },
+    {
       "title": "[철도투데이] 인천시, '반복 지연' 서울7호선 청라연장선 공기 단축 ··· 2029년 7월 개통",
       "channel": "인투TV",
       "url": "https://www.youtube.com/watch?v=OEHXgYWuVw4",
@@ -409,15 +415,15 @@
       "channel": "OBS뉴스",
       "url": "https://www.youtube.com/watch?v=dRVzWwW1I-Y",
       "published": "2026-12-16"
-    },
-    {
-      "title": "청라 7호선 개통 앞당긴다지만…추가 비용 1천억 원대 [인천]",
-      "channel": "B tv 뉴스",
-      "url": "https://www.youtube.com/watch?v=ax6fx9iCzeQ",
-      "published": "2026-11-23"
     }
   ],
   "line9-ext": [
+    {
+      "title": "서울 지하철 9호선 4단계 연장 총정리｜고덕강일 정차역·공정률 45%, 2028년 개통할까?",
+      "channel": "ToToMong",
+      "url": "https://www.youtube.com/watch?v=FnTXC53zvJs",
+      "published": "2026-12-17"
+    },
     {
       "title": "미사·교산·감일·위례, 하남 철길의 다음 10년 | 하남 3호선·9호선·GTX-D 총정리",
       "channel": "3D로보는세상",
@@ -447,12 +453,6 @@
       "channel": "여그로(역으로)",
       "url": "https://www.youtube.com/watch?v=I7rfXIcZ728",
       "published": "2026-11-20"
-    },
-    {
-      "title": "9호선 연장 두 구간은 왜 네 번 유찰됐나",
-      "channel": "지도의 속사정",
-      "url": "https://www.youtube.com/watch?v=hH6Zu_P-6eU",
-      "published": "2026-11-08"
     }
   ],
   "sinbundang-ext": [
