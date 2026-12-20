@@ -7,6 +7,12 @@
       "name": "GTX-A",
       "videos": [
         {
+          "title": "운정에서 동탄까지 50분이라더니… GTX A는 언제쯤 하나로 연결될까?",
+          "channel": "부동산백반",
+          "url": "https://www.youtube.com/watch?v=_gfq1P_MUFk",
+          "published": "2026-12-19"
+        },
+        {
           "title": "GTX-A 서울역~수서 연결 총정리｜2027년 전 구간 개통, 삼성역 정차는 언제?",
           "channel": "ToToMong",
           "url": "https://www.youtube.com/watch?v=QXNfPjG0wg4",
@@ -35,12 +41,6 @@
           "channel": "거대한 설계",
           "url": "https://www.youtube.com/watch?v=yxSSwLU9hgU",
           "published": "2026-12-08"
-        },
-        {
-          "title": "GTX-A 삼성역 철근 누락 총정리, 2027년 무정차·2028년 완전 개통 가능할까?",
-          "channel": "ToToMong",
-          "url": "https://www.youtube.com/watch?v=QQ3ot6e0kyo",
-          "published": "2026-12-13"
         }
       ],
       "sections": [
@@ -172,6 +172,12 @@
       "name": "GTX-B",
       "videos": [
         {
+          "title": "[5분 자유발언] 김미주 의원 \"안전진단 중인 고척돔, 바로 옆 GTX-B 굴착? 환기구 공사 부지 사용료 3억 6천만원 감면해준 서울시, 안전은 ‘나 몰라라’?\"",
+          "channel": "서울시의회",
+          "url": "https://www.youtube.com/watch?v=xfzj8sBtjP4",
+          "published": "2026-11-24"
+        },
+        {
           "title": "GTX-B '착공'했다는데, 어느 착공일까 — 다섯 가지 날짜",
           "channel": "트래커",
           "url": "https://www.youtube.com/watch?v=hJp-U-bvEj8",
@@ -194,12 +200,6 @@
           "channel": "거북이지도",
           "url": "https://www.youtube.com/watch?v=GEqLtOQe2lg",
           "published": "2026-11-28"
-        },
-        {
-          "title": "인천대입구역 GTX-B 공사 현장 모습",
-          "channel": "우리 동네 복덕방",
-          "url": "https://www.youtube.com/watch?v=JIYIJUaKuzU",
-          "published": "2026-11-19"
         }
       ],
       "sections": [
@@ -432,6 +432,18 @@
       "name": "GTX-C",
       "videos": [
         {
+          "title": "GTX-C 총정리! 개통 일정부터 운행계획, 환승센터까지",
+          "channel": "거북이지도",
+          "url": "https://www.youtube.com/watch?v=H7IYkK5PSlE",
+          "published": "2026-12-20"
+        },
+        {
+          "title": "GTX-C 노선 총정리｜착공 지연 이유·14개 정차역·2031년 개통 가능할까?",
+          "channel": "ToToMong",
+          "url": "https://www.youtube.com/watch?v=aVBSnnTK-gk",
+          "published": "2026-12-19"
+        },
+        {
           "title": "착공식만 하고 2년 넘게 멈췄던 GTX C, 개통 일정과 역세권 집값은 어떻게 될까?",
           "channel": "부동산백반",
           "url": "https://www.youtube.com/watch?v=yZSROOQr_Xw",
@@ -454,18 +466,6 @@
           "channel": "딜라이브 뉴스",
           "url": "https://www.youtube.com/watch?v=A8Qul5xgwNw",
           "published": "2026-12-16"
-        },
-        {
-          "title": "GTX-C 천안아산 연장 발표…성공이냐 실패냐 [충남·세종]",
-          "channel": "B tv 뉴스",
-          "url": "https://www.youtube.com/watch?v=O7U5AZPIwVY",
-          "published": "2026-12-08"
-        },
-        {
-          "title": "인덕원사거리 공사 235일 단축 | GTX-C·인텐스퀘어 상수도관 한 번에 옮긴다",
-          "channel": "인덕원서박사의 똑똑한 부동산세상",
-          "url": "https://www.youtube.com/watch?v=jeCKpw7uy44",
-          "published": "2026-11-20"
         }
       ],
       "sections": [
@@ -880,6 +880,12 @@
       "name": "동북선",
       "videos": [
         {
+          "title": "동북선 경전철 총정리｜왕십리~상계 노선도·정차역 2028년 개통 가능할까?",
+          "channel": "ToToMong",
+          "url": "https://www.youtube.com/watch?v=_duW69faRDw",
+          "published": "2026-12-19"
+        },
+        {
           "title": "동북선 개통시기 2028년 8월에 바로 못 타는 이유 상계 왕십리 경전철",
           "channel": "방구석 세계탐사",
           "url": "https://www.youtube.com/watch?v=kU-7hLmZqHk",
@@ -896,12 +902,6 @@
           "channel": "루메",
           "url": "https://www.youtube.com/watch?v=2QVTyYKsCtM",
           "published": "2026-11-19"
-        },
-        {
-          "title": "서울 동북선 개통 또 연기…2028년 8월로 9개월 늦춰져",
-          "channel": "딜라이브 뉴스",
-          "url": "https://www.youtube.com/watch?v=zye2sdep11A",
-          "published": "2026-11-10"
         }
       ],
       "sections": [
@@ -1067,6 +1067,12 @@
       "id": "daejang-hongdae",
       "name": "대장홍대선",
       "videos": [
+        {
+          "title": "현대건설 대장홍대선 계약금 337억원 증액, 실제 매출에 반영되는 규모는?",
+          "channel": "깅약사 김기범",
+          "url": "https://www.youtube.com/watch?v=TRISR-BpeUA",
+          "published": "2026-12-18"
+        },
         {
           "title": "대장홍대선·GTX-D·GTX-E, 왜 다 부천 대장으로 모일까 | 부천 미래 교통망 지도 (12.4 철도망·12.8 광역교통 계획안 반영)",
           "channel": "3D로보는세상",
@@ -1322,6 +1328,12 @@
       "name": "7호선 연장",
       "videos": [
         {
+          "title": "인천시 “7호선 청라 연장 1단계, 2028년 9월 준공”",
+          "channel": "NIB남인천방송",
+          "url": "https://www.youtube.com/watch?v=Kp_1gK8MDp8",
+          "published": "2026-12-17"
+        },
+        {
           "title": "“청라 7호선 연장, 이 때 반드시 끝낸다!” 인천시, 2028년 9월 완공 선언!",
           "channel": "경인방송",
           "url": "https://www.youtube.com/watch?v=bqrneTQo1x0",
@@ -1349,12 +1361,6 @@
           "title": "인천시, 서울7호선 청라 연장 종합대책 발표",
           "channel": "미디어타임즈",
           "url": "https://www.youtube.com/watch?v=IX7Am0emlxE",
-          "published": "2026-12-16"
-        },
-        {
-          "title": "스타필드 청라 코앞인데 7호선은?... 1단계는 속도전, 2단계는 '안갯속'",
-          "channel": "OBS뉴스",
-          "url": "https://www.youtube.com/watch?v=dRVzWwW1I-Y",
           "published": "2026-12-16"
         }
       ],
@@ -2622,6 +2628,12 @@
       "name": "경강선 연장",
       "videos": [
         {
+          "title": "경강선 용인 연장사업 총정리, 38km 노선·예상역·개통 가능성은?",
+          "channel": "ToToMong",
+          "url": "https://www.youtube.com/watch?v=lUT52Y1Bysc",
+          "published": "2026-12-15"
+        },
+        {
           "title": "반도체 산단은 첫 삽 떴는데… 용인 경강선 연장, 또 추가 검토?",
           "channel": "경제를 캐다",
           "url": "https://www.youtube.com/watch?v=b0WMDRkhPIo",
@@ -2650,12 +2662,6 @@
           "channel": "B tv 뉴스",
           "url": "https://www.youtube.com/watch?v=DyrnC7hFsFM",
           "published": "2026-12-07"
-        },
-        {
-          "title": "경기 철도망 확충 '청신호'…남은 과제는? [경기]",
-          "channel": "B tv 뉴스",
-          "url": "https://www.youtube.com/watch?v=IQeCrxC80ZI",
-          "published": "2026-12-04"
         }
       ],
       "sections": [
