@@ -60,11 +60,14 @@ trap 'rm -rf -- "$LOCK_DIR"' EXIT
 # 이번 실행 전에 이미 있던 미추적 파일 — 되돌릴 때와 커밋 전 검사에서 건드리지 않는다
 PRE_UNTRACKED="$(git ls-files --others --exclude-standard)"
 
+. "$ROOT/scripts/ego_space.sh"
 # codex 를 읽기 전용 샌드박스 · 빈 임시 폴더에서 돌린다 (프롬프트는 stdin, 답은 $1 파일)
 run_codex() {
-  local out="$1" dir rc=0
+  local out="$1" dir rc=0 space
+  space="seoul-rail $(date +%Y%m%d-%H%M%S)"
   dir="$(mktemp -d)"
-  codex exec --skip-git-repo-check -s read-only -C "$dir" -c tools.web_search=true - > "$out" || rc=$?
+  with_ego_rule "$space" | codex exec --skip-git-repo-check -s read-only -C "$dir" -c tools.web_search=true - > "$out" || rc=$?
+  close_ego_space "$space"
   rm -rf -- "$dir"
   return "$rc"
 }

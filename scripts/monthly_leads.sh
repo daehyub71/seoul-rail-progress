@@ -12,11 +12,14 @@ cd "$ROOT"
 
 log() { printf '%s %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*"; }
 
+. "$ROOT/scripts/ego_space.sh"
 # codex 를 읽기 전용 샌드박스 · 빈 임시 폴더에서 돌린다 (프롬프트는 stdin, 답은 $1 파일)
 run_codex() {
-  local out="$1" dir rc=0
+  local out="$1" dir rc=0 space
+  space="seoul-rail $(date +%Y%m%d-%H%M%S)"
   dir="$(mktemp -d)"
-  codex exec --skip-git-repo-check -s read-only -C "$dir" -c tools.web_search=true - > "$out" || rc=$?
+  with_ego_rule "$space" | codex exec --skip-git-repo-check -s read-only -C "$dir" -c tools.web_search=true - > "$out" || rc=$?
+  close_ego_space "$space"
   rm -rf -- "$dir"
   return "$rc"
 }
