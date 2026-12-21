@@ -1,6 +1,18 @@
 {
   "gtx-a": [
     {
+      "title": "GTX-A 삼성역 철근 누락 총정리, 2027년 무정차·2028년 완전 개통 가능할까?",
+      "channel": "ToToMong",
+      "url": "https://www.youtube.com/watch?v=QQ3ot6e0kyo",
+      "published": "2026-12-13"
+    },
+    {
+      "title": "GTX-A 삼성역 개통은 언제?",
+      "channel": "정론직설TV",
+      "url": "https://www.youtube.com/watch?v=TctnrY4CSjo",
+      "published": "2026-12-09"
+    },
+    {
       "title": "운정에서 동탄까지 50분이라더니… GTX A는 언제쯤 하나로 연결될까?",
       "channel": "부동산백반",
       "url": "https://www.youtube.com/watch?v=_gfq1P_MUFk",
@@ -23,18 +35,6 @@
       "channel": "우리네 복덕방",
       "url": "https://www.youtube.com/watch?v=VojK7OtNW2I",
       "published": "2026-11-19"
-    },
-    {
-      "title": "GTX-A 삼성역 보강공법 MTN \"합성보강공법 가닥\", 국토부 \"확정된 바 없습니다\" | 같은 날 나온 기사와 설명자료, 공식 확인된 단계까지",
-      "channel": "GTX구성플랫폼시티",
-      "url": "https://www.youtube.com/watch?v=Mkja4G3sZDY",
-      "published": "2026-12-14"
-    },
-    {
-      "title": "서울역 밑 60m, 기둥 하나 없는 방은 왜 만들었을까? | 세계 터널학회 금상 GTX-A",
-      "channel": "거대한 설계",
-      "url": "https://www.youtube.com/watch?v=yxSSwLU9hgU",
-      "published": "2026-12-08"
     }
   ],
   "gtx-b": [
@@ -229,6 +229,18 @@
   ],
   "wirye": [
     {
+      "title": "오늘자 위례트램 시운전",
+      "channel": "feltham studio",
+      "url": "https://www.youtube.com/watch?v=qwShooxTs8s",
+      "published": "2026-12-15"
+    },
+    {
+      "title": "위례 트램, 97% 다 지어놓고도 못 달리는 진짜 이유",
+      "channel": "갈아탈ZIP",
+      "url": "https://www.youtube.com/watch?v=QkAfXMbqTt8",
+      "published": "2026-12-05"
+    },
+    {
       "title": "위례선 트램, 공사 97%인데 개통 날짜는 왜 미정일까",
       "channel": "트래커",
       "url": "https://www.youtube.com/watch?v=mEy2UjIt2_Y",
@@ -251,18 +263,6 @@
       "channel": "땅집고",
       "url": "https://www.youtube.com/watch?v=tS6UIbx0HMc",
       "published": "2026-11-30"
-    },
-    {
-      "title": "서울 트램 위례선, 97% 지었는데 왜 아직 못 달릴까",
-      "channel": "여행몬",
-      "url": "https://www.youtube.com/watch?v=si0COQ7tCX8",
-      "published": "2026-12-01"
-    },
-    {
-      "title": "위례선 트램, 레일은 다 깔았는데 왜 못 달릴까 — 범인은 신호등 하나",
-      "channel": "왜그럴지도",
-      "url": "https://www.youtube.com/watch?v=EYLGMC6rjPA",
-      "published": "2026-11-21"
     }
   ],
   "daejang-hongdae": [
@@ -381,6 +381,12 @@
   ],
   "line7-ext": [
     {
+      "title": "[뉴스'함'] '3공구 제외하고 개통하자' 청라 간청에 현장 점검하니",
+      "channel": "OBS뉴스",
+      "url": "https://www.youtube.com/watch?v=kfWIDc5kl4Q",
+      "published": "2026-11-24"
+    },
+    {
       "title": "인천시 “7호선 청라 연장 1단계, 2028년 9월 준공”",
       "channel": "NIB남인천방송",
       "url": "https://www.youtube.com/watch?v=Kp_1gK8MDp8",
@@ -408,12 +414,6 @@
       "title": "박찬대 인천시장 \"7호선 청라 연장 1단계 공사, 2028년 완료\"ㅣ#헬로tv뉴스",
       "channel": "헬로tv뉴스",
       "url": "https://www.youtube.com/watch?v=dORKa35E7MQ",
-      "published": "2026-12-16"
-    },
-    {
-      "title": "인천시, 서울7호선 청라 연장 종합대책 발표",
-      "channel": "미디어타임즈",
-      "url": "https://www.youtube.com/watch?v=IX7Am0emlxE",
       "published": "2026-12-16"
     }
   ],
