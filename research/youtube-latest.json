@@ -381,6 +381,18 @@
   ],
   "line7-ext": [
     {
+      "title": "'2027년 개통' 목표 달성 실패..'청라 7호선' 새 개통 시기는? / SBS 12시뉴스",
+      "channel": "SBS 뉴스",
+      "url": "https://www.youtube.com/watch?v=UCX5gDQ_JV8",
+      "published": "2026-12-17"
+    },
+    {
+      "title": "인천시, 서울7호선 청라 연장 종합대책 발표",
+      "channel": "미디어타임즈",
+      "url": "https://www.youtube.com/watch?v=IX7Am0emlxE",
+      "published": "2026-12-16"
+    },
+    {
       "title": "[뉴스'함'] '3공구 제외하고 개통하자' 청라 간청에 현장 점검하니",
       "channel": "OBS뉴스",
       "url": "https://www.youtube.com/watch?v=kfWIDc5kl4Q",
@@ -402,18 +414,6 @@
       "title": "[철도투데이] 인천시, '반복 지연' 서울7호선 청라연장선 공기 단축 ··· 2029년 7월 개통",
       "channel": "인투TV",
       "url": "https://www.youtube.com/watch?v=OEHXgYWuVw4",
-      "published": "2026-12-16"
-    },
-    {
-      "title": "'7호선 청라 연장' 공사 5개월 단축…개통 빨라야 2029년 7월 [인천]",
-      "channel": "B tv 뉴스",
-      "url": "https://www.youtube.com/watch?v=gAUKyXzbyjw",
-      "published": "2026-12-16"
-    },
-    {
-      "title": "박찬대 인천시장 \"7호선 청라 연장 1단계 공사, 2028년 완료\"ㅣ#헬로tv뉴스",
-      "channel": "헬로tv뉴스",
-      "url": "https://www.youtube.com/watch?v=dORKa35E7MQ",
       "published": "2026-12-16"
     }
   ],
@@ -521,6 +521,12 @@
   ],
   "suseo-gwangju": [
     {
+      "title": "수서~광주 복선전철 총정리｜노선도·정차역·착공 현황, 2031년 개통할까?",
+      "channel": "ToToMong",
+      "url": "https://www.youtube.com/watch?v=M82rlyjTUvM",
+      "published": "2026-12-21"
+    },
+    {
       "title": "경기광주역 사업 4개, 공사 중은 1곳뿐 | 수서광주선·GTX-D·역세권 2단계 현황",
       "channel": "시티빌더 | 개발 · 건축 · 부동산",
       "url": "https://www.youtube.com/watch?v=Ci1INASy5NA",
@@ -549,15 +555,15 @@
       "channel": "시민프레스",
       "url": "https://www.youtube.com/watch?v=3xKpF5ZSGUc",
       "published": "2026-11-20"
-    },
-    {
-      "title": "경기 광주→강남 수서 10분대? 수서~광주 복선전철 공사 시작 #shorts",
-      "channel": "최강백서",
-      "url": "https://www.youtube.com/watch?v=wKf8120Ew3o",
-      "published": "2026-10-31"
     }
   ],
   "gyeonggang-ext": [
+    {
+      "title": "경강선 연장 추가 검토 분류 이유 있다?",
+      "channel": "YSB용인시민방송",
+      "url": "https://www.youtube.com/watch?v=-07krooLPzE",
+      "published": "2026-12-18"
+    },
     {
       "title": "경강선 용인 연장사업 총정리, 38km 노선·예상역·개통 가능성은?",
       "channel": "ToToMong",
@@ -587,15 +593,15 @@
       "channel": "뉴브NEWVE",
       "url": "https://www.youtube.com/watch?v=eeSrExhsZGM",
       "published": "2026-12-08"
-    },
-    {
-      "title": "후순위 밀린 '경강선 연장'… JTX에 쏠리는 관심 [경기/기남]",
-      "channel": "B tv 뉴스",
-      "url": "https://www.youtube.com/watch?v=DyrnC7hFsFM",
-      "published": "2026-12-07"
     }
   ],
   "incheon-ktx": [
+    {
+      "title": "인천발 KTX는 왜 아직 탈 수 없을까",
+      "channel": "터무니",
+      "url": "https://www.youtube.com/watch?v=S7_pUjzZFb0",
+      "published": "2026-12-08"
+    },
     {
       "title": "\"아직 시운전도 못하고 있다고?\" / 내년 개통 확정된 인천발 KTX 근황..",
       "channel": "교덕이",
@@ -625,12 +631,6 @@
       "channel": "steamloco",
       "url": "https://www.youtube.com/watch?v=me40gqX869s",
       "published": "2026-12-01"
-    },
-    {
-      "title": "인천발 KTX, 송도역에 열차는 들어왔는데 아직 아무도 못 타는 이유",
-      "channel": "방구석 세계탐사",
-      "url": "https://www.youtube.com/watch?v=_YJbhxFCv3w",
-      "published": "2026-11-21"
     }
   ],
   "suwon-ktx": [
