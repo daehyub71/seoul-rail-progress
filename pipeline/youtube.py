@@ -7,8 +7,7 @@
 
 입력 (읽기만 한다):
     data/lines.json                 — 단계 5·6 구간이 있는 노선만 대상
-    ../utube-trend-tracer/.env      — YOUTUBE_API_KEY (다른 운영 프로젝트와 하루 한도를 같이 쓴다)
-    .env.local                      — GEMINI_API_KEY
+    .env.local                      — YOUTUBE_API_KEY, GEMINI_API_KEY
 
 산출물:
     research/youtube-<기준일>.json   — {"<노선 id>": [{title, channel, url, published}]}
@@ -1044,7 +1043,7 @@ def main(
     """
     args = _parse_args(argv)
     root: Path = args.root
-    youtube_env: Path = args.youtube_env or root.resolve().parent / "utube-trend-tracer" / ".env"
+    youtube_env: Path = args.youtube_env or root / ".env.local"
     try:
         doc = json.loads((root / "data" / "lines.json").read_text(encoding="utf-8"))
         client = Client(

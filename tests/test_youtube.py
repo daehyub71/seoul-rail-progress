@@ -782,6 +782,22 @@ def test_youtube_main_writes_json_and_markdown(tmp_path: Path) -> None:
     assert YT_KEY not in md and GM_KEY not in md
 
 
+def test_youtube_main_reads_both_keys_from_project_env(tmp_path: Path) -> None:
+    """--youtube-env 가 없으면 프로젝트의 .env.local 하나에서 두 키를 읽는다."""
+    root = tmp_path / "proj"
+    (root / "data").mkdir(parents=True)
+    (root / "research").mkdir()
+    (root / "data" / "lines.json").write_text(
+        json.dumps({"lines": [{"id": "line-a", "name": "가선", "sections": [{"stage": 5}]}]}),
+        encoding="utf-8",
+    )
+    (root / ".env.local").write_text(f"GEMINI_API_KEY={GM_KEY}\nYOUTUBE_API_KEY={YT_KEY}\n")
+    stub = _Stub(
+        search=[(200, _search_body("a1"))], gemini=[(200, _gemini_body({"line-a": ["a1"]}))]
+    )
+    assert main(["--as-of", "2026-11-28", "--root", str(root)], transport=stub) == 0
+
+
 def test_youtube_main_rejects_bad_as_of(tmp_path: Path) -> None:
     with pytest.raises(SystemExit):
         main(["--as-of", "20261128", "--root", str(tmp_path)], transport=_Stub())
